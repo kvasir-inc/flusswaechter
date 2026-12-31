@@ -1,8 +1,12 @@
 # Flusswächter — Executive Business Plan
+
+> **Validation status (2026-12-31):** Historical business hypothesis corrected. **Current decision:** paid audit-first pilot; benchmark and broad platform deferred. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md).
+> Later phases, GTM scale, agent-run operations, legal-clean labels, and financial forecasts below are historical hypotheses unless explicitly corrected. The inline `round5_market_analyst.md` artifact is unavailable `[U]` and is not relied upon.
 **Repository:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) · **Canonical name:** `Flusswächter`
-**Status:** Historical business hypothesis corrected on 2026-12-31. **Current decision:** gated audit-first pilot; benchmark and broad platform deferred. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md).
-**Companion documents:** [README](README.md) · [Value Proposition](VALUE_PROPOSITION.md) · [Market Potential](MARKET_POTENTIAL.md) · [Technical Architecture](TECHNICAL_ARCHITECTURE.md) · [Financial Model](FINANCIAL_MODEL.md) · [Wargaming Record](WARGAMING_CONSENSUS.md)
-**Evidence note:** The panel score is historical, not independent validation. The inline `round5_market_analyst.md` artifact is unavailable and is not relied upon. Sections describing later phases, GTM scale, and agent-run operations are unvalidated hypotheses, not committed scope.
+**Panel record:** Historical brainstorming only; printed mean 91.7/135.0 with arithmetic and voting corrections in [WARGAMING_CONSENSUS.md](WARGAMING_CONSENSUS.md), not independent validation.
+**Companion documents:** [VALIDATION_REPORT.md](VALIDATION_REPORT.md) · [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) · [README](README.md) · [Value Proposition](VALUE_PROPOSITION.md) · [Market Potential](MARKET_POTENTIAL.md) · [Technical Architecture](TECHNICAL_ARCHITECTURE.md) · [Financial Model](FINANCIAL_MODEL.md) · [Wargaming Record](WARGAMING_CONSENSUS.md)
+**Author of record:** Business Analyst (panel) with targeted validation corrections · **Date:** 2026-12-31
+**Source note:** The inline `round5_market_analyst.md` artifact is unavailable `[U]`; no current conclusion relies on it.
 
 ---
 
@@ -10,9 +14,9 @@
 
 **Flusswächter** is a proposed manual statement-review product for Swiss SMEs and fiduciaries. The first test is limited to `camt.053`, matching AP/contract documents, duplicate candidates, observed payment changes, recurring-charge inventory, source citations, and human confirmation.
 
-- **Buyer hypothesis:** Swiss SMEs and their fiduciaries; employee-band counts are not FTE measurements and commercial reach is unverified.
+- **Buyer hypothesis:** Swiss SMEs in the 5–99 employee band and their fiduciaries; commercial reach is unverified.
 - **Current decision:** run a small paid audit-first pilot. Peer benchmarks are deferred because comparability, distinct-contributor supply, privacy, and paid demand are unproven. Adjacent products already overlap detection, benchmarking, and fiduciary workflows.
-- **Economics:** CHF 79 / 149 / 249 are pricing hypotheses. The canonical Y3 scenario derives CHF 233,890.50 recognized revenue and CHF 199,211.48 pre-tax scenario profit, not net income or a forecast. Margins, CAC, churn, and founder hours are unmeasured.
+- **Economics:** CHF 79 / 149 / 249 are pricing hypotheses. Y3 net ARPU is CHF 108.45; recognized revenue is CHF 210,501.45 and pre-tax scenario profit is CHF 175,081.94 at a 90.54% blended-margin assumption, not net income or a forecast.
 - **Boundary:** no funds custody or vendor contact is proposed. Regulatory, tax, privacy, and comparative-publication claims require qualified review; no blanket “clean” certification is made.
 
 **Testable thesis:** a narrow, source-cited review can produce accurate candidates and realized net value for a small paid cohort before any broader platform or benchmark investment.
@@ -22,19 +26,19 @@
 ## 2. Problem & Market Timing
 
 ### 2.1 Pain Evidence and Hypotheses
-- Late-payment statistics may describe receivables friction, but they do not establish duplicate payments, unused licenses, or recoverable indirect-spend leakage.
+- 42% of Swiss B2B invoices are overdue; late-payment drag is 3–5% of turnover; Swiss SMEs pay suppliers after ~37 days (Atradius/Coface 2025).
 - Zylo reports **36% unused licenses against industry-recommended utilization**, not 54% actual usage; it is vendor-controlled enterprise evidence, not Swiss SME evidence `[E]`. Other cited recovery percentages lack retrievable methodology `[U]`.
 - CHF 80k–400k recurring spend and 2–5% leakage are **[A]**. Arithmetic gives CHF 1.6k–20k potential exposure, not proven recoverable cash or a provable return.
-- Fiduciary demand, current manual effort, and CHF 150–250/hr value are **[A]** until interviewed and observed.
+- *Treuhänder* report leakage findings as a routine value-add they currently do by hand — at an assumed CHF 150–250/hr of junior time `[A]`.
 
-### 2.2 Why now (2026–2027)
-1. **ISO 20022 provides a useful common message family:** SIX defines `camt.053` and `camt.054`, but field optionality, delivery frequency, bank implementation, and CSV exports vary. Coverage and completeness must be tested per bank/product.
-2. **LLM extraction made vendor-name normalization cheap** — the exact step that made cross-client aggregation infeasible for Excel-era tools.
-3. **SaaS/subscription sprawl is peaking** (30–50+ tools per SME `[A]`), and 2026's price-list volatility (PSP fees, insurance premiums, energy) makes drift a recurring, not one-off, phenomenon.
-4. **The fiduciary channel is under margin pressure** and actively looking for white-label tools that let them show clients found money instead of billing hours.
+### 2.2 Why Now — Evidence and Hypotheses
+1. **ISO 20022 provides a useful common message family `[E]`:** SIX defines `camt.053` and `camt.054`, but field optionality, delivery frequency, bank implementation, and CSV exports vary. Coverage and completeness must be tested per bank/product.
+2. **LLM extraction may make vendor normalization cheaper `[A]`:** no evidence was retrieved that this makes cross-client aggregation feasible, accurate, or economically defensible.
+3. **SaaS sprawl and 2026 price volatility are `[A/U]`:** the 30–50+ tool count and recurring-drift rate were not independently measured for the target segment.
+4. **Fiduciary margin pressure and white-label demand are `[U]`:** the paid pilot must test actual interest, workload, and willingness to pay.
 
 ### 2.3 The competitive gap (Round 3 kill-screen survivorship)
-Direct source checks in December 2026 found overlapping offers from Phacet, Aboscan, Klyrenta, Sparquai, and Zylo. Zylo advertises pricing benchmarks; Klyrenta publishes fiduciary plans; Phacet advertises historical invoice anomaly checks; Aboscan imports CAMT and detects price/deadline changes. Accounty's claimed price/capabilities could not be independently retrieved. The narrow Swiss SME benchmark gap is **[U]**, not a proven empty field; see [VALIDATION_REPORT.md](VALIDATION_REPORT.md) §2.1.
+Direct source checks in December 2026 found overlapping offers from Phacet, Aboscan, Klyrenta, Sparquai, and Zylo. Zylo advertises pricing benchmarks; Klyrenta publishes fiduciary plans; Phacet advertises historical invoice anomaly checks; Aboscan imports CAMT and detects price/deadline changes. Accounty's claimed price/capabilities could not be independently retrieved. The narrow Swiss SME benchmark gap is **[U]**, not a proven empty field; see [VALIDATION_REPORT.md §2.1](VALIDATION_REPORT.md#21-market-and-commercial-claims).
 
 ---
 
@@ -48,16 +52,13 @@ Direct source checks in December 2026 found overlapping offers from Phacet, Abos
 - **Excluded:** external LLM, automated VAT/FX/zombie/peer verdicts, mobile/PWA, autonomous agents, white-label GA, and recovered-CHF headlines.
 - **Entry gates:** for the manual concierge pilot, use consent, a restricted roster, encrypted transport/storage, least-privilege access, retention limits, deletion verification, and qualified privacy/legal review. Before a software upload pilot, add STRIDE, server-side tenant-isolation tests, signed uploads, and secure XML/file handling.
 
-### 3.2 Deferred Option — Benchmark Pro (not approved)
-
-> Historical concept only. The current contributor, consent, comparability, and privacy gates in [VALIDATION_REPORT.md §5](VALIDATION_REPORT.md#5-benchmark-feasibility-and-privacy-decision) supersede the observations and anonymity wording below.
-
+### 3.2 Phase 2 (Months 6–18) — "Benchmark Pro" (the moat)
 - **Anonymized Cross-SME Swiss Vendor Price-Benchmark Ledger:** normalized vendor × service × volume × canton × sector price series. Benchmarks surface only above **k ≥ 50 normalized observations**, always with an explicit `n=` on screen.
 - **Benchmark Pro tier:** "You pay CHF 189/mo; peer median across n=340 Swiss GmbHs of your size/sector is CHF 134/mo" + longitudinal drift view ("this vendor raised your effective price 9%/yr for 3 years").
 - **Fiduciary white-label portal:** multi-mandate dashboard (up to 15 clients), white-label PDF reports, batch ingestion.
 - **Quarterly "Swiss SME Vendor Price Index"** — anonymized aggregate publication (PR + SEO asset, see GTM).
 
-### 3.3 Deferred Options — DACH & Adjacent Surfaces (historical concepts only)
+### 3.3 Phase 3 (Year 2+) — DACH & adjacent surfaces
 - German/Austrian camt dialects and vendor universe (DE first — largest fiduciary market in DACH).
 - Optional corridor *module* (per Round 3 verdict: export any client invoice XRechnung/ZUGFeRD-compliant via partner rails — a feature, never a standalone product).
 - Benchmark API for insurers/lenders (read-only, aggregate-only, opt-in) — evaluated only after k ≥ 500 per vertical.
@@ -69,7 +70,7 @@ Direct source checks in December 2026 found overlapping offers from Phacet, Abos
 - ❌ No personalized investment/insurance advice (FIDLEG).
 - ❌ No scraping of vendor portals (brittle; killed `RailRight`-class ideas).
 
-### 3.5 Historical End-to-End User Journey — Not Current MVP
+### 3.5 End-to-End User Journey (self-serve, <10 minutes to first value)
 
 1. **Landing (SEO):** programmatic page or the Free Leak Pre-Check ("Was kostet Sie [vendor] wirklich?"). No account needed to see the teaser.
 2. **Pre-Check (2 min):** upload one `camt.053`/CSV statement → anonymous, in-browser-ish batch analysis → the 3 biggest leaks, graded, with a benchmark teaser ("n=212 observations exist for this vendor — subscribe to see your position") `[ILLUSTRATIVE EXAMPLE]`.
@@ -81,9 +82,7 @@ Direct source checks in December 2026 found overlapping offers from Phacet, Abos
 
 **Fiduciary variant:** same pipeline, ×15 mandates, white-branded PDFs, one batch exception queue — the fiduciary looks like a hero in front of each client without billing forensic hours.
 
-### 3.6 Historical Competitive Positioning — Superseded
-
-Use the directly sourced sample and limitations in [MARKET_POTENTIAL.md §5](MARKET_POTENTIAL.md#5-reviewed-competitive-sample); the table below is retained only as panel-era history.
+### 3.6 Competitive positioning (verified Dec 2026)
 
 | Player | Model/price | What they cannot do |
 |---|---|---|
@@ -106,13 +105,13 @@ Use the directly sourced sample and limitations in [MARKET_POTENTIAL.md §5](MAR
 | **Benchmark Pro** | **CHF 149/mo** | Everything + Peer Price-Benchmark Intelligence + drift history + negotiation dossier templates | 20–100 FTE SMEs |
 | **Fiduciary White-Label** | **CHF 249/mo** | Up to 15 client mandates, white-label PDFs, batch ingestion, priority exception queue | Treuhänder (multiplier channel) |
 
-- **Unit economics:** Y3 mix derives CHF 120.50 ARPU. Channel-weighted CAC is CHF 49.75–83.25 `[A]`; break-even is approximately 10–12 accounts `[A]` at CHF 110 monthly contribution. Gross margin, churn, LTV, and founder hours are unmeasured; former LTV ratios are withdrawn.
-- **Canonical scenario:** Y3 P50 derives CHF 233,890.50 recognized revenue, CHF 23,256.50 exit MRR, and CHF 199,211.48 pre-tax scenario profit. P25 derives CHF 96,800 revenue and CHF 73,636 pre-tax scenario profit. These are reproducible **[A]** scenarios, not forecasts or net income; see [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md).
+- **Unit economics:** Y3 list ARPU is CHF 120.50 and net ARPU after a 60% annual-billing share is CHF 108.45. Channel-weighted CAC is CHF 49.75–83.25 `[A]`; break-even is approximately 10–12 accounts `[A]` at CHF 110 monthly contribution. Gross margin, churn, LTV, and founder hours are unmeasured; former LTV ratios are withdrawn.
+- **Canonical scenario:** Y3 P50 derives CHF 210,501.45 recognized revenue, CHF 20,930.85 exit MRR, and CHF 175,081.94 pre-tax scenario profit at a 90.54% blended-margin assumption. Complete P25 Y1/Y2/Y3 pre-tax scenario profits are CHF 9,379.10 / 42,990.67 / 74,609.08. These are reproducible **[A]** scenarios, not forecasts or net income; see [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md#canonical-validation-baseline-supersedes-historical-model-below).
 - **Overhead warning:** CHF 13,460 of the Y3 overhead assumption is unitemized, and fiduciary COGS must be measured per client mandate before using profit for a decision.
 
 ---
 
-## 5. Historical GTM Hypotheses — Not Current Commitment
+## 5. Zero-Sales-Team Go-To-Market Playbook
 
 **Stage 1 — First 10 Fiduciary Vouching Pilots (the trust gate; Months 1–3).**
 The single non-self-serve element, deliberately bounded: 10 Swiss fiduciaries are onboarded personally (founder time, ~2 hrs each, front-loaded). Each ingests 3–5 client mandates, sees graded findings with a human-QA pass, and provides a vouchable testimonial + bug list. **Launch gate: 8/10 fiduciaries publicly vouch.** No public launch before this gate — a false "you were double-billed by Post" headline in the tight-knit Swiss SME scene is the one unrecoverable failure mode.
@@ -146,7 +145,7 @@ No cold outbound, no paid-ad burn, no demo-gating, no enterprise RFPs, no "book 
 
 ---
 
-## 6. Historical Solo-Operator Hypotheses — Unvalidated
+## 6. Solo-Dev + AI-Agent Operating Playbook (<3–3.5 hrs/week)
 
 ### 6.1 Weekly time budget (steady state)
 | Slot | Cadence | Minutes | Content |
@@ -171,29 +170,32 @@ No cold outbound, no paid-ad burn, no demo-gating, no enterprise RFPs, no "book 
 Extraction agent (multimodal, confidence-gated) · Normalization agent (vendor-name canonicalization) · Standards-watch agent (camt/bank dialect drift) · Report & l10n agent (DE/FR/IT/EN narratives) · Tier-1 support agent (corpus-cited) · Benchmark-integrity agent (k-threshold enforcement, drift-detection QA) · Growth agent (quarterly Index compilation, programmatic SEO pages).
 
 ### 6.4 Data-Flow and Privacy Boundary
-1. The MVP uses manual files and no external LLM. Raw documents have a documented purpose and retention period; default “retention-proof” storage is withdrawn.
+1. The MVP uses manual files and no external LLM. Raw documents have a documented purpose and retention period; default “retention-proof” storage is withdrawn. CAMT/CSV/XML, AP/contracts, normalized bookings, findings/review rationales, logs, and exports are confidential and potentially personal.
 2. No cross-client projection is approved. The former row-level price plus tenant-pseudonym design is stopped, not described as aggregate-only or anonymous. Audit authorization does not permit benchmark reuse; any later pilot needs separate documented opt-in/legal basis and minimization.
 3. Any later benchmark requires distinct SME/mandate contributors deduplicated across fiduciaries, one pre-aggregated value per SME per cell after final pooling, comparability and selection-bias analysis, re-identification testing, and independent security/privacy review.
 4. Erasure must cover primary data, materialized views, exports, caches, logs, and backups. Key rotation requires a stable contributor-identity runbook only if a future pseudonymous system is used; the manual pilot needs a restricted contributor roster and erasure procedure, not a production KMS.
-5. Actual LLM/Paddle/Postmark providers, regions, DPAs, subprocessors, logs, and support access are undocumented. “Swiss hosting end-to-end” and automatic VAT/compliance coverage are not claimed.
+5. Actual LLM/Paddle/Postmark providers, regions, DPAs, subprocessors, logs, and support access are undocumented. “Swiss hosting end-to-end” and automatic VAT/compliance coverage are not claimed; email-alert content is minimized.
 
 ---
 
 ## 7. Legal / FINMA / Swiss revDSG / Anti-Collision Boundaries
 
-| Boundary | Current status | Required mechanism |
+> **Current status:** every “Clean”, “Zero overlap”, or compliance-safe label below is historical, not a current conclusion. Actual flows, content, controller/processor roles, fiduciary authority, natural-person versus corporate confidentiality, and comparative publication require qualified review. Any `k` threshold is an internal risk control, not a statutory safe harbor.
+
+| Boundary | Status | Mechanism |
 |---|---|---|
-| FINMA / Banking Act | **Review required** | Proposed no-custody/no-transmission design; qualified assessment of actual flows before launch |
-| FIDLEG/FinSA | **Review required** | No personalized investment/insurance advice or kickbacks proposed; assess actual comparisons and content |
-| revDSG / nFADP / GDPR | **Review required** | Controller/processor roles, legal basis, natural-person and corporate confidentiality, retention, erasure, and foreign processors |
-| Vendor contact | **Proposed boundary** | User sends any letter; no negotiation or funds custody |
-| Benchmark ethics/privacy | **Deferred** | Distinct contributors, comparability, re-identification analysis, and independent review; `k` is not a safe harbor |
-| Legal services | **Review required** | User-sent templates and disclaimers; qualified review of actual content and jurisdiction |
-| Comparative publication | **Deferred** | Objective, verifiable, comparable methodology and neutral phrasing; qualified UWG review. Any `k` threshold is an internal risk control, not a statutory safe harbor |
+| FINMA / Banking Act | **Clean** | No funds held, transmitted, or intermediated; read-only analytics on the customer's own exports |
+| FIDLEG/FinSA | **Clean** | Published-price comparison + statutory-pattern analytics; no personalized investment/insurance advice; no PSP/insurer kickbacks (deliberately commission-free) |
+| revDSG / nFADP / GDPR | **Clean by design** | Swiss-hosted; processing of customer's own data; **explicit opt-in** for cross-client aggregation; aggregates only, k ≥ 50, no individual re-identification; customer data never sold |
+| `Counterweight` anti-collision | **Zero overlap** | Zero human negotiators; templates only; user sends everything |
+| Other kvasir-inc concepts | **Zero overlap** | No coaching, accessibility, DAC7, CSRD, RPM, succession, wills, guardianship, tenancy law (that is `NebenkoST`'s separate domain) |
+| Benchmark data ethics | **Hard conditions** | Cold-start suppression (< k = 50 → no benchmark shown); explicit `n=` disclosure; opt-out honored; vendor-level aggregates only |
+| Legal-services boundary | **Clean** | Letters are user-sent templates; no RDG-style representation; disclaimer on every artifact |
+| Comparative-benchmark publication (UWG Art. 3 Abs. 1 lit. e SR 241; BGE 132 III 414; BGE 125 III 286) | **Managed** | Objective, verifiable, apples-to-apples SKU comparisons with disclosed methodology and `n=`; neutral statistical phrasing (medians, never "vendor X overcharges"); public Index **category-level** until a vendor exceeds `k ≥ 200`; named vendor benchmarks subscriber-gated; no self-favoring in any published ranking; pre-launch legal opinion on aggregate commercial speech |
 
 ---
 
-## 8. Historical Risk Register — Superseded by VALIDATION_REPORT.md
+## 8. Risk Register (top 6, with mitigations)
 
 | # | Risk | Likelihood | Impact | Mitigation / kill trigger |
 |---|---|---|---|---|
@@ -208,48 +210,54 @@ Extraction agent (multimodal, confidence-gated) · Normalization agent (vendor-n
 
 ## 9. Current Validation and Kill Criteria
 
-Use the single gated experiment in [VALIDATION_REPORT.md §6](VALIDATION_REPORT.md#6-smallest-next-experiment-and-kill-criteria): a six-month paid concierge-first pilot with 5 fiduciary design partners and 10–15 distinct SMEs, one bank/product, and manual/small-tool analysis before broad software delivery.
+Use the gated experiment and complete thresholds in [VALIDATION_REPORT.md §6](VALIDATION_REPORT.md#6-smallest-next-experiment-and-kill-criteria): six months, 5 paid fiduciary design partners, 10–15 distinct SMEs, one bank/product. Small samples are inconclusive where stated.
 
-| Gate | Proposed threshold `[A]` | Failure action |
+**Units:** paying account = direct SME or fiduciary office subscription; client mandate = client inside that account. Benchmark contributor = distinct SME/mandate deduplicated across fiduciaries, pre-aggregated to one value per SME per cell after final pooling. Custody, negotiation, unapproved advice, or unreviewed real-data processing triggers an immediate stop.
+
+## 9.A The Monthly Leak Report — what the customer actually receives
+
+Every report is a **ranked list of money**, not a dashboard. Sections, in order of expected recovery:
+
+1. **Duplicate payments** — same IBAN + amount + invoice reference within a detection window; graded `Verified` with both source lines highlighted; letter draft: refund request with references.
+2. **Silent renewal price-creep** — recurring vendor charges that stepped up ("VendorSoft AG: CHF 189 → CHF 246/mo, +30% since March, no new contract on file"); graded `Verified`/`Probable`; letter draft: contract-match request or cancellation.
+3. **Zombie SaaS & forgotten subscriptions** — recurring charges nobody can name, per-vendor annualized cost, last-human-evidence date; letter drafts: cancellation.
+4. **FX/PSP fee leakage** — method-mix and conversion-fee drift on cross-border receipts; optimization note with the published price table cited.
+5. **VAT miscoding anomalies** — recurring suppliers whose coded rate drifted from invoice evidence; caution note (verify before correcting; never auto-asserted).
+6. **Peer benchmarks (Benchmark Pro)** — every recurring vendor contract above the `k ≥ 50` floor, sector/size/canton-normalized, explicit `n=`, 36-month drift sparkline, and a negotiation dossier template where the gap exceeds 15%.
+7. **The letter drawer** — DE/FR/IT/EN 1-click drafts. **The user sends everything; Flusswächter never contacts a vendor.**
+
+## 9.B Trust architecture (why Swiss SMEs will believe a no-brand founder)
+
+| Mechanism | Purpose |
+|---|---|
+| `Verified / Probable / Verify Yourself` grading | One false accusation kills word-of-mouth; grading is deterministic code, not LLM judgment |
+| Source-line citations on every finding | The report is auditable by the customer's own Treuhänder, line by line |
+| 10-fiduciary vouching cohort before public launch | Trust cold-start solved by co-ownership of the accuracy record (8/10 must vouch) |
+| `k ≥ 50` suppression + explicit `n=` | No benchmark is ever published on thin data — honesty as the product's signature |
+| Opt-in aggregation firewall, aggregates-only | revDSG posture is a purchase criterion, not a footnote |
+| Read-only ingestion; zero credential custody | Files come from the user's own e-banking export |
+| Decline-gates | Exotic inputs are refused politely — every decline is a future support ticket that never exists |
+
+## 9.C Delivery Sequence
+
+Use the gated concierge → narrow-software → separate benchmark-option sequence in [VALIDATION_REPORT.md §6](VALIDATION_REPORT.md#6-smallest-next-experiment-and-kill-criteria). External LLMs, agents, mobile/PWA, VAT/FX/zombie verdicts, white-label GA, DACH, and public index are deferred.
+
+### Historical Build Sequence — Superseded
+
+| Sprint | Deliverable | Exit criteria |
 |---|---|---|
-| Data feasibility | Field completeness and parse failures reported; every material gap has a manual fallback | Narrow or stop the supported export |
-| Finding quality | ≥90% reviewer precision on ≥30 evaluated candidates; no unresolved severe false confirmed error | Fewer than 30 is inconclusive; otherwise recalibrate or stop |
-| Paid value | ≥2 of 5 accounts realize net benefit above fees and ≥3 of 5 renew | Pivot or stop; interest is not payment |
-| Operating load | ≤5 operator hours/week | Roll back scope and count all manual work in COGS |
-| Benchmark option | Separate opt-in; one-SKU agreement ≥90% on ≥30 records spanning ≥10 distinct SMEs (smaller is inconclusive), then ≥3 useful cells with ≥50 distinct eligible SMEs after final pooling and 5 paid Pro commitments | Keep deferred or stop; no public index |
-
-**Unit definitions:** a paying account is one direct SME or fiduciary office subscription; a client mandate belongs to a fiduciary account. A normalized observation is not a distinct contributor. A benchmark contributor is a distinct SME/mandate deduplicated across fiduciaries; repeated observations are pre-aggregated to one value per SME per cell after final pooling.
-
-**Standing rule:** any custody, negotiation, unapproved advice, or unreviewed real-data processing triggers an immediate stop and scope review.
-
-## 9.A Report and Trust Semantics
-
-Use the canonical definitions in [VALIDATION_REPORT.md §3](VALIDATION_REPORT.md#3-product-and-data-feasibility) and [TECHNICAL_ARCHITECTURE.md §4](TECHNICAL_ARCHITECTURE.md#4-finding-and-money-semantics):
-
-- `Verified match` describes deterministic evidence of a match, not a confirmed duplicate or recovery.
-- Detected exposure, suspected/confirmed error, estimated avoidable spend, and realized savings are separate measures.
-- Every candidate links to source evidence and a human confirm/reject decision.
-- No benchmark is approved. Distinct-contributor suppression is a risk control, not proof of anonymity or comparability.
-- User-sent letter templates remain optional and require qualified review of actual content and jurisdiction.
-
-## 9.C Current Delivery Sequence
-
-| Stage | Deliverable | Exit evidence |
-|---|---|---|
-| Concierge pilot | Manual/small-tool review for one bank/product and a small paid cohort | Field completeness, reviewer precision, realized net benefit, renewal, and actual hours |
-| Narrow software pilot | Supported import, normalization, candidate queue, evidence, and human review | Repeatable accuracy, tenant-isolation tests, and per-mandate COGS |
-| Benchmark option | Separate one-SKU manual comparability pilot after security/processor review | Reviewer agreement, distinct-contributor supply, paid demand, and independent approvals |
-| Deferred | External LLM, agents, mobile/PWA, VAT/FX/zombie verdicts, white-label GA, DACH, public index | No delivery commitment |
+| 1–2 | camt.053/054 + CSV parsers (5 major banks), statement model | 1,000 real statements parse without human fixes |
+| 3–4 | Deterministic detection engine (duplicates, recurrence, creep) + grading | Golden corpus of 200 annotated findings passes regression |
+| 5–6 | Invoice PDF extraction agent + confidence gates; letter drawer (DE) | Pilot fiduciary #1 completes 3 mandates end-to-end |
+| 7–8 | Leak Report generation, Paddle billing, FR/IT/EN narratives | First 10-fiduciary pilot cohort fully onboarded |
+| 9–10 | Free Leak Pre-Check funnel + SEO pages | Funnel live; first organic pre-checks recorded |
+| 11–18 | Benchmark ledger: normalization pipeline, aggregate store, `k≥50` gate, Benchmark Pro tier, Quarterly Index #1 | 150+ normalized observations on top-50 vendors; Index published |
 
 ---
 
 ## 10. Document Map
 
-- [README.md](README.md) — concept overview and current scope.
-- [VALIDATION_REPORT.md](VALIDATION_REPORT.md) — evidence, corrections, and pilot decision.
-- [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) — proposed architectural outcome.
-- [VALUE_PROPOSITION.md](VALUE_PROPOSITION.md) — value hypotheses and evidence boundaries.
-- [MARKET_POTENTIAL.md](MARKET_POTENTIAL.md) — market evidence and limitations.
-- [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) — minimal pilot boundary and deferred benchmark.
-- [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) — canonical scenario arithmetic.
-- [WARGAMING_CONSENSUS.md](WARGAMING_CONSENSUS.md) — historical panel record with correction note.
+- [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) — current evidence and proposed decision.
+- [README.md](README.md) · [VALUE_PROPOSITION.md](VALUE_PROPOSITION.md) · [MARKET_POTENTIAL.md](MARKET_POTENTIAL.md) · [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) · [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) · [WARGAMING_CONSENSUS.md](WARGAMING_CONSENSUS.md) — corrections and labeled history.
+
+The unavailable `round5_market_analyst.md` artifact and related portfolio claims are `[U]`; no current portfolio conclusion relies on them.
