@@ -85,7 +85,7 @@ Bootstrap capital requirement: **< CHF 4,000** total pre-revenue (§7). Zero deb
 ### 4.1 Channel economics
 
 | Channel | Mechanics | CAC per *paying account* | Share of Y3 signups |
-|---|---|---|---|
+|---|---|---:|---:|
 | **Fiduciary white-label (primary B2B2C multiplier)** | 1 Treuhand seat = 10–15 SME mandates; the fiduciary onboards their own clients (they already hold the bank statements and the trust relationship). Founder cost: 10–20 h pilot/onboarding support per fiduciary ≈ CHF 500–800 effective effort cost, spread over 12 mandates ≈ **CHF 45–65/mandate**. Optional **20% partner rev-share** on mandate revenue as an alternative to the CHF 249 seat for fiduciaries who prefer commission-only — only activated where a partner demonstrably drives >15 mandates. | **CHF 45–65** | ~45% |
 | **SEO / programmatic content** | German-language long-tail cluster: "Doppelzahlungen finden", "Abos kündigen Firma", "Kosten senken KMU Schweiz", per-vendor renewal-deadline pages; quarterly "Swiss SME spend leak index" PR asset generated from anonymized ledger aggregates (k≥50 gate respected) | **CHF 70–120** (content production amortized over converting cohort) `[A]` | ~35% |
 | **Free Leak-Check funnel** | Free single-month Pre-Check → in-product upgrade prompt priced against the user's *own detected leak CHF* ("Your findings suggest CHF 1,860/yr recoverable — Audit is CHF 948/yr") | **CHF 25–60** (highest-converting: value proven on the user's own data) | ~20% |
