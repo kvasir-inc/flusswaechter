@@ -1,9 +1,60 @@
 # Flusswächter — FINANCIAL_MODEL.md
-**Repo:** `kvasir-inc/flusswaechter` · **Document class:** Institutional-grade financial model · **Date:** December 2026
-**Companion documents:** `README.md`, `BUSINESS_PLAN.md`, `VALUE_PROPOSITION.md`, `MARKET_POTENTIAL.md`, `TECHNICAL_ARCHITECTURE.md`, `WARGAMING_CONSENSUS.md`
-**Tagging:** `[E]` = empirical, externally verifiable benchmark (source named) · `[A]` = modeled assumption, sensitivity-tested below.
+
+> **Validation status (2026-12-31):** Pre-launch scenario arithmetic, not a validated forecast. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md). All commercial inputs are `[A]` assumptions; founder net income is not modeled. The canonical baseline below supersedes the historical model that follows it.
+**Repo:** `kvasir-inc/flusswaechter` · **Status:** Pre-launch scenario arithmetic, not a validated forecast · **Date:** 2026-12-31
+**Companion documents:** [VALIDATION_REPORT.md](VALIDATION_REPORT.md), [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md), `README.md`, `BUSINESS_PLAN.md`, `VALUE_PROPOSITION.md`, `MARKET_POTENTIAL.md`, `TECHNICAL_ARCHITECTURE.md`, `WARGAMING_CONSENSUS.md`
+**Tagging:** `[E]` = independently checked external evidence · `[A]` = planning assumption · `[U]` = unverified · `[C]` = contradicted. Derived arithmetic does not validate inputs.
 
 ---
+
+## Canonical Validation Baseline (Supersedes Historical Model Below)
+
+A **paying account** is one direct SME or fiduciary office subscription; a **client mandate** belongs to a fiduciary account. All inputs are `[A]`; derived arithmetic does not validate them.
+
+| Input | Y1 P50 | Y2 P50 | Y3 P50 | Y1 P25 | Y2 P25 | Y3 P25 |
+|---|---:|---:|---:|---:|---:|---:|
+| Audit / Pro / Fiduciary mix | 75/15/10% | 60/30/10% | 55/35/10% | 80/10/10% | 80/10/10% | 80/10/10% |
+| Monthly list price: Audit / Pro / Fiduciary (CHF) `[A]` | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 |
+| Annual list price: Audit / Pro / Fiduciary (CHF) `[A]` | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 |
+| Technical COGS per account-month: Audit / Pro / Fiduciary (CHF) `[A]` | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 |
+| Fiduciary included mandates / extra-mandate monthly price `[A]` | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 |
+| Fiduciary COGS per client mandate `[U]` | Measure in pilot | Measure in pilot | Measure in pilot | Measure in pilot | Measure in pilot | Measure in pilot |
+| Payment fee per transaction `[A]` | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 |
+| Channel CAC inputs: fiduciary / SEO / funnel (CHF) `[A]` | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 |
+| Channel weights: fiduciary / SEO / funnel `[A]` | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% |
+| Break-even contribution assumption (CHF/account-month) `[A]` | 110 | 110 | 110 | 110 | 110 | 110 |
+| Annual-billing share | 40% | 50% | 60% | 25% | 35% | 45% |
+| Account-months | 427.5 | 1,341 | 1,941 | 240 | 640 | 1,020 |
+| Exit accounts | 85 | 135 | 193 | 50 | 78 | 92 |
+| Fixed overhead (CHF) | 12,000 | 14,000 | 15,500 | 12,000 | 13,000 | 13,000 |
+| Annual churn | 24% | 18% | 16% | 28% | 28% | 28% |
+
+**Input sources and formulas:** prices are tier hypotheses `[A]`; technical COGS values are unvalidated `[A]` and fiduciary COGS must be measured per client mandate `[U]`; payment fee is `5% + CHF 0.40` `[A]` subject to provider/tax review; channel-weighted CAC is `45% × 45–65 + 35% × 70–120 + 20% × 25–60` = CHF 49.75–83.25 `[A]`; break-even is `fixed overhead ÷ (110 × 12)` = 9.09–11.74 accounts, rounded up to 10–12 `[A]`.
+
+| Derived output | Y1 P50 | Y2 P50 | Y3 P50 | Y1 P25 | Y2 P25 | Y3 P25 |
+|---|---:|---:|---:|---:|---:|---:|
+| List ARPU (CHF/month) | 106.50 | 117.00 | 120.50 | 103.00 | 103.00 | 103.00 |
+| Net ARPU after discount | 99.40 | 107.25 | 108.45 | 98.71 | 96.99 | 95.28 |
+| Recognized revenue (CHF) | 42,493.50 | 143,822.25 | 210,501.45 | 23,690.00 | 62,074.67 | 97,180.50 |
+| Exit MRR (CHF) | 8,449.00 | 14,478.75 | 20,930.85 | 4,935.42 | 7,565.35 | 8,765.30 |
+| Blended gross margin | 90.28% | 90.50% | 90.54% | 90.25% | 90.20% | 90.15% |
+| **Pre-tax scenario profit (CHF)** | **26,362.43** | **116,165.28** | **175,081.94** | **9,379.10** | **42,990.67** | **74,609.08** |
+
+**Formulas:** `net ARPU = annual share × weighted annual-price/12 + (1 − annual share) × weighted monthly price`; `revenue = account-months × net ARPU`; `pre-tax = account-months × (net ARPU − billing-weighted COGS) − fixed overhead`. COGS assumes technical CHF 3.65/4.75/9.90 plus 5% + CHF 0.40 per transaction. Y3 margin is **90.80% monthly**, **90.33% annual**, and **90.54% blended**, not 91.8%. Fiduciary COGS must be measured per client mandate. Displayed values are rounded to cents; formulas use unrounded values.
+
+**Other canonical corrections:** channel-weighted CAC is CHF 49.75–83.25 `[A]`; break-even is 10–12 accounts `[A]` at CHF 110 monthly contribution; itemized overhead is CHF 2,040/year, leaving CHF 13,460 of the Y3 assumption unitemized; LTV is withdrawn. Filtered TAM scenario is CHF 19.11M–23.89M using CHF 778.80 across all firms (payer-only ARPU CHF 1,298).
+
+| Y3 sensitivity (mechanical, margin and overhead held constant) | Revenue (CHF) | Pre-tax scenario profit (CHF) |
+|---|---:|---:|
+| Base | 210,501.45 | 175,081.94 |
+| ARPU −30% | 147,351.02 | 117,907.36 |
+| ARPU +20% | 252,601.74 | 213,198.33 |
+| Accounts −30% | 147,351.02 | 117,907.36 |
+| Accounts +25% | 263,126.81 | 222,727.42 |
+
+## Historical Model Below — Superseded
+
+> The original model is retained only for audit history. Its ARPU, margin, LTV, net-income, and forecast claims are not canonical; use the baseline above and [VALIDATION_REPORT.md §4](VALIDATION_REPORT.md#4-financial-baseline-and-corrections).
 
 ## 1. Model Summary (Board View)
 

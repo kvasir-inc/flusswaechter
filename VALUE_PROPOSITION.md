@@ -1,16 +1,19 @@
 # Flusswächter — Value Proposition
 
-**"Pay CHF 79–149/mo → Recover CHF 3,000–15,000/yr — verified against your own bank data and your own peer group."**
+> **Validation status (2026-12-31):** Pre-launch hypotheses, not measured outcomes. **Current decision:** paid audit-first pilot; benchmark deferred. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md).
+> No application, peer corpus, paying cohort, or realized savings exists. Recovery, competitor-absence, retention, and legal-clean claims below are historical hypotheses unless explicitly corrected; illustrative `n=` values are not real data.
 
-This document is the deep-dive Value Proposition for the two buyers Flusswächter is built for, the sub-2-minute "Aha!" experience that sells it, the quantified value equation with Swiss worked examples, and the structural reasons incumbents cannot follow — plus the legal guardrails that keep a solo operator out of every regulator's crosshair.
+> **Promise to test:** “Upload one supported statement and matching documents. Review source-cited payment candidates with a human, and learn which issues are real and what action recovered.”
+
+This document preserves the original value hypotheses with targeted corrections. Current evidence, feasibility limits, and the gated pilot decision are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md); no guaranteed recovery, “verified duplicate,” or “fair price” is claimed.
 
 ---
 
-## 1. Persona A — The Swiss SME Owner / Finance Lead (5–100 FTE)
+## 1. Persona A — The Swiss SME Owner / Finance Lead (5–99 Employees)
 
 ### 1.1 Who they are
 
-- The company is a GmbH/AG in trades, services, light manufacturing, agency work, or B2B SaaS. 5–100 FTE. No CFO. **567,551 of 631,801 Swiss enterprises (89.8%) are micro-enterprises with fewer than ten people** `[E: BFS STATENT 2024]` — there is no admin department; there is the owner in the evening, or the person who also answers the phone.
+- The proposed initial segment is a GmbH/AG with 5–99 employees and recurring supplier payments. **567,551 of 631,801 market-economy enterprises (89.8%) are micro-enterprises** `[E: BFS STATENT CSV 2024]`; these are employee/headcount bands, not FTE, and do not prove that every small firm lacks accounting help.
 - The books live in bexio, KLARA, AbaNinja, or a *Treuhänder*'s Abacus. Bank statements arrive as ISO 20022 `camt.053` exports because every Swiss bank produces them by default.
 - They run 30–50+ recurring vendor relationships: telecom (Swisscom/Sunrise), cloud & SaaS, insurance (AXA, Zurich, Vaudoise), energy, logistics (Swiss Post, DPD), vehicle fleets, PSPs (Stripe/TWINT/PostFinance).
 - Their financial visibility is fragmented: *"How much cash is available today? Which invoices still need approval? Are we paying more than our competitors for the same services?"* — the information exists, but across exports and versions of the truth.
@@ -36,7 +39,7 @@ Swiss SME owners are **risk-averse, precision-minded, and quietly proud of doing
 
 ### 2.1 Who they are
 
-- ≈12,800 Swiss accounting/fiduciary firms (NOGA 6920) `[E: BFS STATENT 2024]` serve the long tail of SMEs; the association-reachable core (TREUHAND|SUISSE ~4,300 members + EXPERTsuisse ~800 member firms) is where the white-label channel starts. Commodity bookkeeping (TVA declarations, annual close) is being commoditized by AI — Fiduza-class bexio apps already auto-extract `camt.053`/PDF/CSV. Their differentiation is under pressure from both AI tooling and fee compression.
+- **12,772 Swiss accounting/fiduciary firms** operate in NOGA 692000 `[E: BFS PXWeb 2024]`; this is not a commercially reachable count. The claimed ~5,100 association-reachable firms is `[U]`: TREUHAND|SUISSE reports individual and firm members, EXPERTsuisse was not verified, and overlap is unknown. AI fee pressure and white-label demand are hypotheses to test.
 - They hold the deepest single view of a Swiss SME's finances that exists — all bank feeds, all supplier invoices — but deliver it as historical bookkeeping, not forward-looking advisory.
 
 ### 2.2 Jobs-to-be-done, pains, gains
@@ -95,7 +98,7 @@ The difference is not the detection. It's that **detection became a weekly habit
 
 ---
 
-## 4. Quantified Value Equation — Worked Swiss Examples
+## 4. Historical Worked Examples — Not Empirical Outcomes
 
 **"Pay CHF 79–149/mo → Recover CHF 3,000–15,000/yr."** The math, using the recurring-leak classes the engine actually detects. **`[ILLUSTRATIVE EXAMPLES — not empirical outcomes; every customer's actual recovery is computed from their own statements within 30 days.]`**
 
@@ -108,9 +111,9 @@ The difference is not the detection. It's that **detection became a weekly habit
 | **Duplicate payments** | Supplier paid twice (portal + email invoice both processed), CHF 1,180 credit requested and received | **CHF 1,200–3,000/yr** (episodic but real) |
 | **Zombie subscriptions** | 23 forgotten recurring charges totalling CHF 11,460/yr — the illustrative Scyron-class run shows this is *normal*, not exceptional; Flusswächter's ledger keeps them dead | **CHF 1,000–4,000/yr** |
 
-**Blended: CHF 3,000–15,000/yr recovered against CHF 948–1,788/yr paid — a 3–10× first-year return, verified against the customer's own data.** After year one, the benchmark and radar layers carry the retention: drift returns, prices move, and the report keeps earning.
+**Scenario correction:** CHF 3,000–15,000 against annual fees of CHF 948–1,788 spans **1.68–15.82×**, not 3–10×. CHF 80k–400k × 2–5% gives CHF 1.6k–20k potential exposure `[A]`; the full range against those fees spans 0.89–21.10×. These are not realized returns. Separate detected exposure, confirmed error, estimated avoidable spend, and realized savings; see [VALIDATION_REPORT.md §3](VALIDATION_REPORT.md#3-product-and-data-feasibility).
 
-**Time value (the second currency):** the owner reclaims part of the admin drag that the German KfW-Mittelstandspanel benchmarks at ~32 hrs/month *per company* (median 15) — a German benchmark `[E: KfW Research 2025; Swiss impact not measured]`; the fiduciary gains a per-client advisory review that takes minutes, not hours.
+**Time value:** admin-time savings are a hypothesis. The KfW figure is German data, not measured Swiss impact.
 
 ---
 
@@ -126,18 +129,22 @@ The difference is not the detection. It's that **detection became a weekly habit
 
 ---
 
-### 6.5 Benchmark Ledger Integrity — the Cold-Start Contract
+### 6.5 Benchmark Integrity Boundary — Deferred
 
-The peer benchmark is the moat, and moats can be faked into oblivion. The ledger's integrity rules are product law, published on the marketing site itself:
+The benchmark is **deferred** and the current row-level design is stopped. Any later test must satisfy all of the following:
 
-1. **Opt-in only.** Benchmark participation is a separate, explicit consent — a customer can buy the Leak Audit without ever feeding the ledger.
-2. **Anonymization at the boundary.** Vendor-level observations are normalized (size/sector/language-region buckets) before they touch the corpus; no fiduciary, client, or counterparty is ever identifiable in an output.
-3. **The k ≥ 50 floor.** No benchmark renders below 50 normalized observations for that vendor × size × sector cell. A missing benchmark is shown as *"not yet enough peer data"* — honesty as a feature.
-4. **Explicit `n=` on every claim.** "n=340" is printed with the median, the p25–p75 band, and the vintage (quarter of observation).
-5. **Seeding without synthetic data.** The 10-fiduciary pilot cohort seeds the first cells; we never fabricate observations to make a benchmark look mature. Empty categories stay empty until real data exists.
-6. **Longitudinal drift tracking.** The ledger stores *sequences*, not snapshots — which is what enables "your vendor raised prices 30% since March" and what makes the asset appreciate: a corpus of *Swiss SME vendor price history* does not exist anywhere else, public or private.
+1. Separate explicit opt-in/legal basis; audit authorization does not permit benchmark reuse.
+2. One vendor, exact SKU/unit, and quarter for the first manual comparability test; two independent reviewers and no public percentile.
+3. Proposed `[A]` gate: at least 90% reviewer agreement on at least 30 records spanning at least 10 distinct SMEs; smaller samples are inconclusive.
+4. A contributor is a distinct SME/mandate deduplicated across fiduciaries. Pre-aggregate repeated observations to one value per SME per cell after final pooling; raw rows, fiduciary tenants, and repeated quarters do not count as new peers.
+5. Explicit `n=`, vintage, methodology, coverage, and selection-bias disclosure.
+6. Formal singling-out, linkability, and inference assessment. HMAC, rounding, and `k ≥ 50` are not anonymization or legal safe-harbor proof.
+7. If a future pseudonymous system is used, stable contributor identity through key rotation and erasure across base data, views, exports, caches, logs, and backups. The manual pilot needs only a restricted contributor roster and erasure procedure, not a production KMS/key hierarchy.
+8. Independent `@cyber-security` and qualified legal review before real projection or publication.
 
-### 6.6 Metrics We Publish About Ourselves
+No synthetic observations, illustrative `n=340`, or fabricated maturity may be presented as a real corpus.
+
+### 6.6 Historical Metrics — Not Current Dashboards
 
 | Metric | Published as | Why |
 |---|---|---|
@@ -150,17 +157,20 @@ A company whose product is "we tell you the truth about your money" must be cons
 
 ---
 
-## 7. Strict Guardrails (Non-Negotiable Product Law)
+## 7. Current Guardrails
 
-1. **Zero human negotiation.** No negotiators, no calls, no "we handle it for you" — the user sends every letter. This keeps us 100% inside "read-only analytics + document generation" and outside any agency/intermediation characterization (and out of `Counterweight` territory by design).
-2. **Zero funds custody.** We never hold, move, or touch client money. No payment intermediation, no refund forwarding → 100% outside FINMA/Banking Act.
-3. **revDSG/nFADP aggregation firewall.** Peer-benchmark participation is explicit opt-in; data is normalized and anonymized at the aggregation boundary; benchmarks are suppressed below **k ≥ 50 normalized observations**; every displayed benchmark carries its explicit `n=`. Swiss-hosted infrastructure.
-4. **False-positive trust gate.** Every finding graded `Verified` (deterministic hash/IBAN/invoice match) / `Probable` / `Verify Yourself`, with source-line citations. A single false accusation ("you were double-billed by Post" — wrong) can kill word-of-mouth in the tight-knit Swiss SME scene; the grading system and the 10-fiduciary vouching cohort are the engineered defense.
-5. **No personalized investment/insurance advice.** "Which PSP is cheaper" is factual published-price comparison and peer statistics — not regulated advice; deliberately commission-free so no VVG-style intermediary characterization can arise.
+1. **No funds custody or vendor contact:** the user decides and sends every communication; actual regulatory characterization requires qualified review.
+2. **No automated verdicts:** no external LLM or automated VAT/FX/zombie/peer conclusion in the MVP.
+3. **Human confirmation:** `Verified match` never means confirmed error or recovered money.
+4. **Minimal retention:** raw documents require a documented purpose and period; deletion includes derived stores and backups.
+5. **Proportionate security controls:** the manual concierge pilot uses a restricted roster, encrypted transport/storage, least-privilege access, retention limits, and deletion verification. STRIDE, server-side tenant-isolation tests, signed uploads, and secure XML/file handling are required before a software upload pilot, not before manual review. Fiduciary authorization and processor inventory apply at both stages.
+6. **Qualified review:** no blanket FINMA, FIDLEG, revDSG/nFADP, VAT, UWG, or legal-services “clean” claim. Assess actual flows, content, and jurisdiction.
 
 ---
 
-## 8. Competitive Position at a Glance
+## 8. Historical Competitive Position — Not Current Evidence
+
+> Panel-era comparison only. Flusswächter capabilities are proposed, not implemented; competitor absence and incentive claims are not independently proven. Use [MARKET_POTENTIAL.md](MARKET_POTENTIAL.md) for the reviewed sample.
 
 | Capability | Flusswächter | bexio/Abacus | Pleo/Moss/Yokoy | Chat agents (Scyron/Phacet) | Consulting (Sparquai-style) |
 |---|---|---|---|---|---|
@@ -174,7 +184,7 @@ A company whose product is "we tell you the truth about your money" must be cons
 
 The pattern is the moat thesis in one table: **every competitor owns one column; nobody owns the row that compounds.**
 
-## 9. Objection Handling (the first 10 sales conversations)
+## 9. Objections to Test in the Pilot — Not Completed Sales Conversations
 
 - *"ChatGPT can read my statement."* — It can read one statement once. It cannot remember that VendorSoft was CHF 189 in March, cannot hold a `Kündigungsfrist` calendar for 40 vendors, and has never seen what 340 peer GmbHs pay. The detection is the commodity; the continuity and the benchmark are the product.
 - *"We already have bexio."* — Perfect. Keep it. We read the same `camt.053` exports your fiduciary already downloads; nothing migrates, nothing changes hands.
@@ -182,7 +192,9 @@ The pattern is the moat thesis in one table: **every competitor owns one column;
 - *"What if your benchmark is wrong?"* — You'll see the `n=` on every claim, the normalization method, and your own raw statements side by side. Below 50 observations, we show nothing.
 - *"We're too small for this."* — The 5–20 FTE segment is exactly the unserved band: too small for consultants, too big for memory.
 
-## 10. Value Equation by Segment Size (Sanity Check)
+## 10. Segment Scenarios — Not Measured Returns
+
+The segment table below uses unverified spend and leakage assumptions and is not decision evidence. Use [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) for canonical scenarios; customer returns must be measured as realized net outcomes.
 
 | Segment | Recurring vendor spend [A] | 3% leakage | Price | Return |
 |---|---|---:|---:|---:|
@@ -195,32 +207,33 @@ The pattern is the moat thesis in one table: **every competitor owns one column;
 
 ---
 
-## FAQ (the questions we actually get asked in pilots)
+## Anticipated FAQ — No Pilots Completed
 
 **"Can't my accountant just do this?"**
 Your fiduciary books the past correctly — and never asks whether a price is *fair*, because that's not bookkeeping. The benchmark layer requires a peer corpus no single fiduciary has. That's why the white-label tier exists: your fiduciary delivers the review, we supply the engine.
 
 **"Is the benchmark legally safe?"**
-It is factual, published-price and aggregated-statistics comparison — not regulated advice. We are deliberately commission-free (no vendor kickbacks), so no intermediary characterization can arise, and we never tell you *what to do* — we tell you what the data says, and hand you a letter template.
+Unknown. No corpus or publication is approved. Comparability, privacy, confidentiality, and comparative-publication questions require qualified review; `k ≥ 50` is not a safe harbor.
 
 **"What if I disagree with a finding?"**
 Findings are graded, cited to source lines, and the `Verify Yourself` grade exists precisely for judgment calls. Disagreement data feeds the grading thresholds — the corpus learns its own false-positive rate.
 
 **"Do you see my clients' data if I'm a fiduciary?"**
-Only the mandates you register, under your control, with anonymization applied at the aggregation boundary. Cross-fiduciary benchmarks use normalized aggregates only.
+Only explicitly authorized mandates may be processed. Controller/processor roles, fiduciary authority, retention, subprocessors, and cross-fiduciary reuse require documented review; audit consent does not permit benchmark reuse.
 
 **"Why 'Flusswächter'?"**
 *Fluss* = flow — cash flow. The product watches the flow of money through your accounts the way a river keeper watches a stream: quietly, continuously, and only shouting when something passes that shouldn't.
 
 ---
 
-## 11. The One-Sentence Pitch, Per Audience
+## 11. Current Pitch to Test
 
-- **To the SME owner:** *"Your bank already tells us everything. We just read it properly — and tell you what your peers pay."*
-- **To the fiduciary:** *"Your clients' statements are already on your desk. Turn them into the advisory review AI can't, under your brand."*
-- **To the skeptic:** *"No card migration. No bank credentials. No calls. Cancel anytime — after you've seen the first Leak Report."*
+- **To the SME owner:** “Review source-cited payment candidates with a human and learn which issues are real.”
+- **To the fiduciary:** “Test whether a careful client review is useful and economically viable under your professional judgment.”
+- **To the skeptic:** “No card migration or bank credentials are proposed for the MVP; no peer benchmark or guaranteed saving is promised.”
 
 ---
 
 ## Companion Documentation
-[README](README.md) · [Business Plan](BUSINESS_PLAN.md) · [Market Potential](MARKET_POTENTIAL.md) · [Technical Architecture](TECHNICAL_ARCHITECTURE.md) · [Financial Model](FINANCIAL_MODEL.md) · [Wargaming & Consensus](WARGAMING_CONSENSUS.md) · Sibling repo: [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost)
+
+[VALIDATION_REPORT.md](VALIDATION_REPORT.md) · [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) · [README](README.md) · [Business Plan](BUSINESS_PLAN.md) · [Market Potential](MARKET_POTENTIAL.md) · [Technical Architecture](TECHNICAL_ARCHITECTURE.md) · [Financial Model](FINANCIAL_MODEL.md) · [Wargaming & Consensus](WARGAMING_CONSENSUS.md)

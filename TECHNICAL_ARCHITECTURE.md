@@ -1,22 +1,27 @@
 # `flusswaechter` — Technical Architecture
-**kvasir-inc/flusswaechter · Zero-Migration Swiss SME Spend-Leakage Auditor & Anonymized Vendor Price-Benchmarking Platform**
-Owner: IT Architect · Status: Consensus-locked (5/5, Mean 91.7/135.0) · v1.0, 2026-12-31
 
-> Design contract: **~90% of all money-affecting logic is deterministic code with hash-graded outputs. LLMs never compute amounts, ratios, or verdicts — they extract, classify, heal, translate, and explain.**
+> **Validation status (2026-12-31):** Proposed validation outcome, not implementation approval. **Current decision:** paid audit-first pilot; benchmark and broad platform deferred. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md).
+> Diagrams, schemas, agents, stack, and roadmap below are historical unless explicitly corrected. No external LLM is in the MVP; the row-level benchmark design is stopped; technology selection and qualified legal/privacy review remain open.
+**kvasir-inc/flusswaechter · Swiss SME spend-audit concept**
+Owner: IT Architect · Status: Proposed validation outcome, not implementation approval · 2026-12-31
+
+> Design contract: deterministic normalization and comparison, source citations, and human confirmation. No LLM computes money or assigns verdicts; no external LLM is in the MVP.
 
 ---
 
 ## 1. Architectural Philosophy
 
-1. **Determinism-first core (~90%).** Duplicate detection, price-creep breakpoints, VAT-coding checks, benchmark percentiles, deadline math, and every CHF figure are pure, versioned functions over structured transaction data. Same input ⇒ byte-identical report. Every finding carries a **source-line hash** (`sha256` of the exact camt entry or PDF span) so `Verified` claims are reproducible in court-grade audits.
+1. **Deterministic evidence first.** Normalization, technical deduplication, date/amount comparisons, and source citations are versioned deterministic functions. No LLM computes money or assigns verdicts. Hashes prove provenance, not that a payment was erroneous, avoidable, or recoverable; human confirmation separates match from error.
 2. **AI agents for the un-machine-readable ~10%.** Multimodal extraction from PDF/photo AP invoices, vendor entity resolution ("Swisscom AG" vs "SWISSCOM (SUISSE) SA" vs "Swisscom Schweiz GmbH"), format self-healing, quadrilingual templating, and tier-1 support. All agent output is **confidence-gated and review-queued**; nothing an agent produces reaches a customer artifact unreviewed if confidence < threshold.
-3. **Zero-migration onboarding is the product's load-bearing wall.** No ERP connectors, no bank credentials (and no bLink-based scraping in the MVP — direct bank connections would require **SIX bLink admission**; Switzerland has no PSD2 and banks have no statutory open-access duty `[E: SIX; finance-loop.net]`), no card switches. Inputs are files the customer already exports in every Swiss e-banking UI: `camt.053` (day-end statement), `camt.054` (QR-reference detail avis), bank CSV, and AP invoice PDFs. The `camt.053.001.08` dialect is governed by **Swiss Payment Standards v2.3 (SIX, 20.02.2026, effective 14.11.2026)** `[E: SIX SPS v2.3]`. Statelessness at the boundary ⇒ no per-bank adapters on the critical path.
-4. **The moat is the ledger, not the parser.** Ingestion is commoditized (Accounty CHF 29/mo, LumaBill CHF 19/mo). The defensible asset is the **cross-client anonymized Swiss vendor price ledger** (`k ≥ 50` k-anonymized, longitudinal). Architecture is designed so that *every tenant ingests value into the ledger without any raw row ever crossing the tenant boundary* (§4).
-5. **Zero human negotiators, zero custody.** The system produces letter templates the user sends themselves. No funds touched, no agent-side contacting → no FINMA surface, no `Counterweight` collision.
+3. **Minimal input and retention.** Start with one bank/product’s version-tested `camt.053` and matching AP/contract documents. SIX defines `camt.053` as the account statement and `camt.054` as a debit/credit notification in SPS 2026 Cash Management IG v2.3 / Business Rules v3.3 (2026-02-20, effective 2026-11-14). Fields and implementations vary; CSV has no established common Swiss dictionary. Add other formats only for a demonstrated use case.
+4. **Benchmark deferred.** No cross-client projection is approved. The former row-level price plus tenant-pseudonym design is stopped; distinct SME/mandate contributors, comparability, separate opt-in, and independent privacy review are required before any later test.
+5. **Zero human negotiators, zero custody.** The system produces letter templates the user sends themselves. No funds custody or agent-side vendor contact is proposed; regulatory characterization requires qualified review.
 
 ---
 
-## 2. End-to-End Pipeline
+## 2. Historical End-to-End Pipeline — Superseded
+
+> Panel-era diagram only; it includes external LLM extraction and the stopped benchmark flow. Current sequence: ingest one tested `camt.053` + matching documents → validate → normalize → booking-level deduplication → candidate detection → human confirm/reject → report exposure separately from confirmed error, estimated avoidance, and realized savings.
 
 ```mermaid
 flowchart TD
@@ -64,24 +69,29 @@ flowchart TD
     C4 --> E3
 ```
 
-**Grading contract (trust gate):**
+**Current finding and money semantics:**
 
-| Grade | Rule | Example |
+| Label | Permitted meaning | Prohibited shortcut |
 |---|---|---|
-| `Verified` | Deterministic match on ≥2 hard keys: creditor IBAN + amount (exactly 2× same CHF, both entries debit, distinct QRR/reference) **and** source-line hashes attached | Two identical CHF 1,240.00 debits to vendor X on 03. and 04., refs `…2813` vs `…2814` |
-| `Probable` | Heuristic (amount ±0.00, same normalized payee token-set, ≤35 days apart) with score ≥0.75; single hard key | Same payee, CHF 89.90 twice, one entry lacks reference |
-| `Verify Yourself` | Score 0.40–0.75; surfaced in a collapsible "low-signal" section, never in the headline CHF total | Possible duplicate in batch-entry, IBAN changed |
+| `Verified match` | Deterministic evidence matches the stated rule and links to source entries | Does not mean verified duplicate, confirmed error, or recovered money |
+| `Probable match` | Heuristic candidate with alternatives still open | Must not be promoted automatically |
+| `Verify yourself` | Low-signal candidate shown outside headline totals | No CHF headline inclusion |
+| `Confirmed error` | Contextual evidence and human review resolve the alternatives | Still does not prove recovery |
+| `Estimated avoidable spend` | Action-specific counterfactual with horizon, volume, costs, and uncertainty | Not realized savings |
+| `Realized savings` | Refund/credit received or verifiably applied, or measured like-for-like reduction net of costs | Requires subsequent outcome evidence |
 
-Headline "recovered CHF" counts **only** `Verified`. This is the false-positive trust firewall the Finance Expert mandated (10-fiduciary vouching cohort gates public launch).
+For duplicates, same IBAN + amount + **same invoice reference** is stronger evidence than distinct references, but still requires context and confirmation. Distinct references may represent separate invoices and must not be promoted by the former `Verified` rule. Source hashes prove provenance, not the real-world conclusion. Detected exposure, confirmed error, estimated avoidable spend, and realized savings are reported separately.
 
 ---
 
-## 3. Core Schemas (Postgres 16, Drizzle migrations)
+## 3. Historical Schemas — Not Implementation-Ready
+
+> No production schema or stack is approved. Examples are retained only to explain review findings. Raw documents require a documented purpose and retention period; default “retention-proof” storage is withdrawn. Benchmark tables are stopped.
 
 ```sql
 -- Tenant-scoped (never leaves tenant boundary)
 CREATE TABLE txn_raw (
-  id uuid PK, tenant_id uuid NOT NULL,
+  id uuid PRIMARY KEY, tenant_id uuid NOT NULL,
   source_kind text CHECK (source_kind IN ('camt053','camt054','csv','pdf','photo')),
   source_sha256 bytea NOT NULL,          -- dedup + audit anchor
   booking_dt date NOT NULL, amount_cents bigint NOT NULL, currency char(3) NOT NULL,
@@ -93,7 +103,7 @@ CREATE TABLE txn_raw (
 );
 
 CREATE TABLE txn_normalized (
-  id uuid PK, tenant_id uuid NOT NULL, raw_id uuid REFERENCES txn_raw,
+  id uuid PRIMARY KEY, tenant_id uuid NOT NULL, raw_id uuid REFERENCES txn_raw,
   vendor_canonical_id uuid,              -- FK to shared ledger (no PII travels)
   direction text CHECK (direction IN ('debit','credit')),
   category_code text, is_recurring boolean, segment_key text,
@@ -102,7 +112,7 @@ CREATE TABLE txn_normalized (
 );
 
 CREATE TABLE finding (
-  id uuid PK, tenant_id uuid NOT NULL, run_id uuid,
+  id uuid PRIMARY KEY, tenant_id uuid NOT NULL, run_id uuid,
   kind text CHECK (kind IN ('duplicate','price_creep','zombie_saas','fee_drift','vat_coding')),
   grade text CHECK (grade IN ('verified','probable','verify_yourself')),
   amount_cents_chf bigint,               -- annualized leakage estimate
@@ -112,20 +122,23 @@ CREATE TABLE finding (
 );
 
 CREATE TABLE contract_renewal (
-  id uuid PK, tenant_id uuid NOT NULL, vendor_canonical_id uuid,
+  id uuid PRIMARY KEY, tenant_id uuid NOT NULL, vendor_canonical_id uuid,
   notice_period_days int, auto_renew_on date, next_notice_deadline date,
   source_doc_id uuid,                    -- photo/PDF of the renewal clause
   confirmed_by_user boolean DEFAULT false
 );
 
+-- WITHDRAWN historical example only: row-level price plus tenant pseudonym is
+-- not aggregate-only or anonymous; count(*) is not contributor coverage;
+-- key rotation breaks deduplication/erasure. Do not implement.
 -- Shared benchmark ledger (aggregate-only; NO tenant ids, NO raw amounts)
 CREATE TABLE ledger_observation (
-  id bigserial PK,
+  id bigserial PRIMARY KEY,
   vendor_canonical_id uuid NOT NULL,
   tier_sku text NOT NULL,                -- e.g. "mobile_fl_5u", "saas_crm_seat"
   headcount_band text NOT NULL CHECK (headcount_band IN ('5-9','10-19','20-49','50-99','100+')),
   region_code text NOT NULL,             -- CH-DE | CH-FR | CH-IT  (canton → language-region)
-  period quarter,                        -- (year, q)
+  period text,                        -- (year, q)
   monthly_cents_chf bigint NOT NULL,     -- normalized unit/month price
   tenant_pseudonym bytea NOT NULL,       -- HMAC(k_ledger, tenant_uuid) — unlinkable raw
   ingested_at timestamptz DEFAULT now(),
@@ -146,7 +159,15 @@ GROUP BY 1,2,3,4,5;
 
 ---
 
-## 4. Swiss revDSG & `k ≥ 50` K-Anonymity Benchmark Ledger
+## 4. Benchmark Boundary — Deferred and Current Design Stopped
+
+Do **not** implement the former `ledger_observation` design. A contributor is a **distinct SME/mandate deduplicated across fiduciaries**, not a row, fiduciary tenant, or rotatable HMAC. Repeated observations must be pre-aggregated to one value per SME per cell after final pooling. HMAC and `k ≥ 50` are not anonymization or legal safe-harbor proof.
+
+A later manual pilot is limited to one vendor, exact SKU/unit, and quarter, with separate documented opt-in/legal basis, two independent reviewers, no new raw bank rows, and no public percentile. Proposed `[A]` gate: at least 90% agreement on at least 30 records spanning at least 10 distinct SMEs; smaller samples are inconclusive. The manual pilot needs a restricted contributor roster and erasure procedure, not a production KMS/key hierarchy. Scale-up requires comparability and selection-bias analysis, formal singling-out/linkability/inference assessment (including dominant contributors and overlapping releases), processor evidence, paid demand, and independent security and qualified legal review. Key-rotation design is required only if a future pseudonymous system is used.
+
+### Historical Design Below — Do Not Implement
+
+> The aggregation, suppression, rounding, hosting, and erasure claims below are panel-era hypotheses, not current guarantees. Actual processor regions, onward transfers, support access, and erasure coverage remain unknown. FADP Art. 24 does not support a blanket customer-notice-within-72h rule. See [VALIDATION_REPORT.md §5](VALIDATION_REPORT.md#5-benchmark-feasibility-and-privacy-decision).
 
 **Aggregation boundary (the load-bearing guarantee):** raw transaction rows live in tenant-scoped tables. The *only* writer into `ledger_observation` is a one-way projection job; the *only* reader of benchmarks is the aggregate view. No API, export, or agent prompt can select from `ledger_observation` by tenant pseudonym; the `tenant_pseudonym` column exists solely for `UNIQUE` de-duplication of a tenant's own repeated observations.
 
@@ -165,7 +186,9 @@ GROUP BY 1,2,3,4,5;
 
 ---
 
-## 5. The 4 Background AI Agents (ops < 3 hrs/week)
+## 5. Historical Background AI Agents — Not Approved
+
+> No external LLM or autonomous agent is in the current MVP. The roster and <3 hrs/week claim below are unvalidated panel-era hypotheses.
 
 | # | Agent | Cadence | Autonomy contract | Human touch |
 |---|---|---|---|---|
@@ -178,7 +201,9 @@ Failure posture: agent outage degrades to *parser-only* mode (deterministic core
 
 ---
 
-## 6. Shared Rails (formerly with `nebenkost`, archived as Kill #14) & Solo-Dev Stack
+## 6. Historical Shared Rails & Stack — Technology Selection Deferred
+
+> The former shared-module list and sibling-archive claim are historical `[U]`; `round5_market_analyst.md` is unavailable. No Next.js, Drizzle, BullMQ, Redis, cloud, billing, email, or LLM provider is approved. Technology introduction requires a separate MADR and security review; actual processors, regions, contracts, subprocessors, logs, and support access must be inventoried.
 
 **Shared modules (single codebase; the second deployable was archived in the Round-5 audit — the rails are retained for any future Slot-#2 product):** file-ingest API + sha256 dedup; confidence-gated extraction service (VLM + OCR, structured-output prompts); camt.053/054 parser + QRR extraction; PDF/A-3 + Swiss **QR-bill generator** (ISO 20022 QR-IBAN payload, SIX-compliant reference layout); BullMQ job fabric; Paddle MoR billing + tax handling; auth/tenant model; Swiss-hosted Postgres+object storage; l10n pipeline; support-agent runtime.
 
@@ -186,7 +211,11 @@ Failure posture: agent outage degrades to *parser-only* mode (deterministic core
 
 ---
 
-## 7. 10-Week Solo + AI MVP Build Roadmap
+## 7. Delivery Sequence — Current Boundary and Historical Roadmap
+
+**Current sequence:** (1) six-month paid concierge pilot with 5 fiduciary design partners and 10–15 distinct SMEs on one bank/product; (2) narrow software pilot only after accuracy, paid value, per-mandate COGS, and tenant-isolation evidence; (3) separate one-SKU benchmark option after opt-in and privacy/processor review; (4) defer external LLMs, agents, mobile/PWA, VAT/FX/zombie verdicts, white-label GA, DACH, and public index. Gates: [VALIDATION_REPORT.md §6](VALIDATION_REPORT.md#6-smallest-next-experiment-and-kill-criteria).
+
+### Historical Ten-Week Roadmap — Superseded
 
 | Week | Deliverable | Exit criterion |
 |---|---|---|
@@ -203,7 +232,15 @@ Failure posture: agent outage degrades to *parser-only* mode (deterministic core
 
 ---
 
-## 8. Security & Operational Runbook (essentials)
+## 8. Security & Privacy Baseline
+
+Controls are proportionate to the pilot stage. CAMT/CSV/XML, AP/contracts, normalized bookings, findings/review rationales, logs, and exports are **confidential and potentially personal**; hashes prove provenance only. Audit authorization does not permit benchmark reuse.
+
+- **Manual concierge pilot:** restricted contributor roster, encrypted transport/storage, least-privilege access, documented retention, deletion verification, minimized email content, and processor/storage/support/billing/backup inventory.
+- **Before software upload:** STRIDE, server-side cross-tenant isolation tests, short-lived signed uploads/downloads, malware scanning, secure XML parsing, strict output encoding, and deletion verification across primary storage, replicas, logs, exports, and backups.
+- **Both stages:** record controller/processor roles, fiduciary authority, natural-person versus corporate confidentiality, legal basis, and cross-border disclosures for qualified review. No blanket “end-to-end Swiss,” “anonymous,” “revDSG-compliant,” or “100% outside FINMA” claim. FADP Art. 24 does not support the former blanket 72-hour customer-notice wording.
+
+### Historical Runbook Below — Superseded
 
 - **Secrets:** KMS-held (`k_ledger`, DB creds); no secrets in code/env-commits; Paddle webhook signature check mandatory.
 - **Least privilege:** agent runtimes get read-only on `txn_normalized` and write only to agent-owned staging schemas; no agent role can read `creditor_iban` raw column (column-level grant).
@@ -214,4 +251,4 @@ Failure posture: agent outage degrades to *parser-only* mode (deterministic core
 
 ---
 
-[README](README.md) · [Business Plan](BUSINESS_PLAN.md) · [Value Proposition](VALUE_PROPOSITION.md) · [Market Potential](MARKET_POTENTIAL.md) · [Financial Model](FINANCIAL_MODEL.md) · [Wargaming & Consensus](WARGAMING_CONSENSUS.md)
+[VALIDATION_REPORT.md](VALIDATION_REPORT.md) · [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) · [README](README.md) · [Business Plan](BUSINESS_PLAN.md) · [Value Proposition](VALUE_PROPOSITION.md) · [Market Potential](MARKET_POTENTIAL.md) · [Financial Model](FINANCIAL_MODEL.md) · [Wargaming & Consensus](WARGAMING_CONSENSUS.md)

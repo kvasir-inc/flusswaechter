@@ -1,24 +1,28 @@
-# Flusswächter — *We read your bank statements. And we know what your peers pay.*
+# Flusswächter — Swiss SME Spend-Audit Concept
 
-> **Zero-migration Swiss SME spend-leakage auditor + the anonymized Swiss vendor price-benchmark ledger.**
-> Upload your `camt.053`. Keep your bank, your ERP, your cards. Find every franc you're overpaying — and see what your Swiss peers actually pay. `[ILLUSTRATIVE EXAMPLE — pre-launch figures like "n=340" are placeholders]`
+> **Validation status (2026-12-31):** Pre-launch concept; no application, paying customers, or peer corpus exists. **Current decision:** paid audit-first pilot; benchmark and broad platform deferred. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md).
+> Capabilities, prices, savings, margins, and timelines below are historical hypotheses unless explicitly corrected. Diagrams and panel claims are not current architecture or independent validation.
 
-`kvasir-inc/flusswaechter` · Web + Mobile PWA · 🇨🇭 Swiss-hosted · revDSG/nFADP-aligned · 100% read-only analytics
+> **Proposal:** manual `camt.053` upload, duplicate candidates, observed payment changes, recurring-charge inventory, source citations, and human confirmation. Peer benchmarks are an unproven option, not an existing capability.
+
+`kvasir-inc/flusswaechter` · Concept documentation · Swiss privacy and security review required before processing real data
 
 ---
 
-## The Problem: Swiss SMEs bleed 2–5% of indirect spend, invisibly
+## The Hypothesis: Swiss SMEs May Lose 2–5% of Indirect Spend
 
-Switzerland counts **629,975 KMU** (1–249 FTE) among **631,801** enterprises; **567,551 are micro-enterprises (<10 FTE) — 89.8% of all firms** `[E: BFS STATENT 2024]`. In firms this small there is no accounting department — the owner does the books in the evening, or a *Treuhänder* does. Meanwhile:
+Switzerland counts **629,975 of 631,801 market-economy enterprises with fewer than 250 employees**; **567,551 are micro-enterprises — 89.8%** `[E: BFS STATENT CSV 2024]`. These are employee/headcount bands, **not FTE**, and do not prove that every small firm lacks accounting help. Meanwhile:
 
-- **Recurring vendor spend (SaaS, telecom, insurance, energy, logistics) leaks 2–5% per year** through duplicate payments, silent renewal hikes, zombie licenses, FX/PSP fee creep, and VAT miscoding — money already spent, never itemized, never benchmarked.
+- **Recurring vendor spend may leak 2–5% per year `[A]`** through duplicate payments, renewal hikes, unused licenses, FX/PSP fees, and VAT errors. Reviewed sources do not measure this rate across Swiss SME indirect spend; CHF 80k–400k × 2–5% gives **CHF 1.6k–20k**, not a proven recoverable saving.
 - **Every incumbent is structurally blind to peer pricing.** bexio and Abacus know what *you* pay Swisscom — and will never publish that their other customers pay 30% less; it's adversarial to their vendor relationships. Accounting tools reconcile; they don't compare.
 - **Card-first spend suites (Pleo, Moss, Yokoy) demand full migration** — new cards, new workflows, per-seat fees — to see *card* spend only. A Swiss GmbH with a PostFinance account and legacy supplier invoices is unserved.
 - **Consultants and renegotiation services (e.g., Sparquai at ~CHF 290/mo) put a human on the phone** — expensive, opaque, and not what a 12-person GmbH wants between two sprints.
 
 **German benchmark (KfW-Mittelstandspanel 2024): SMEs spend ~32 hrs/month *per company* on legal-admin compliance (median 15 hrs) — German data; Swiss impact not measured** `[E: KfW Research Fokus 495, Apr 2025]`. The leakage itself is never quantified because no tool has ever had the peer data to quantify it.
 
-## The Solution: Four Pillars, Zero Migration
+## Historical Four-Pillar Concept — Current Pilot Narrowed
+
+> Only manual `camt.053` candidate review is in the current pilot. The pillars below are historical hypotheses; benchmarks, mobile/PWA, autonomous agents, and white-label GA are deferred.
 
 | Pillar | What it does | Why it's defensible |
 |---|---|---|
@@ -27,7 +31,9 @@ Switzerland counts **629,975 KMU** (1–249 FTE) among **631,801** enterprises; 
 | **3. Mobile Renewal Radar** | Snap a vendor renewal notice or invoice with your phone; the PWA reads the price change, new term, and notice deadline — then alerts you **45 days before every *Kündigungsfrist*** (cancellation window). 1-click cancellation/renegotiation **letter templates the user sends themselves**. | The year-round retention anchor. The audit pays for itself in month 1; the radar keeps earning every quarter when drift returns — the exact re-earn mechanism that killed one-and-done competitors. |
 | **4. Fiduciary White-Label Channel** | *Treuhänder* run up to 15 client mandates under their own brand, with white-label PDF leak reports. | The highest-ARPU, lowest-CAC distribution route in Swiss SME software — and the channel incumbents won't copy quickly. Seeded corpus anonymizes across fiduciary books. |
 
-## System & Business Schemas
+## Historical System & Business Schemas — Superseded
+
+> Panel-era diagrams are retained for history, not current architecture. They include external LLMs, autonomous agents, and the stopped benchmark flow. See [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) for the current boundary.
 
 ### 1. High-Level Logical Architecture
 
@@ -136,21 +142,21 @@ flowchart LR
 
 | Metric | Value |
 |---|---|
-| Gross margin | **~90–93%** (COGS: CHF 4–7/user/mo LLM batch + infra) |
-| Retention anchor | Monthly leak-drift + quarterly benchmark refresh + 45-day *Kündigungsfrist* alerts — re-earns the fee every period |
-| Blended CAC | ~CHF 85–115 `[PRE-LAUNCH HYPOTHESIS — per FINANCIAL_MODEL §4 channel table]` (SEO + fiduciary referrals + free-tool funnel); LTV:CAC ≈ 6–8× |
-| Break-even | ≈ 12–18 paying accounts (mix-dependent; derived from fixed overhead CHF 12–15.5k/yr ÷ blended contribution ≈ CHF 110/mo) |
-| Y3 P50 solo net | **CHF 160–220k/yr** (P25 downside ~CHF 66–75k after the corrected BSV self-employed AHV/IV/EO scale — see FINANCIAL_MODEL §6) |
-| Steady-state founder ops | **< 3–3.5 hrs/wk** (agent-run ingestion QA, batched low-confidence queues, agent tier-1 support) |
+| Canonical baseline | Complete Y1–Y3 P50/P25 inputs, outputs, and formulas: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md#canonical-validation-baseline-supersedes-historical-model-below) |
+| Y3 net ARPU / revenue / exit MRR | CHF 108.45 / 210,501.45 / 20,930.85 `[A]`; not ARR evidence or customer traction |
+| Y3 blended gross margin | **90.54%** `[A]`; 90.80% monthly / 90.33% annual, not 91.8% |
+| Y3 pre-tax scenario profit | **CHF 175,081.94**, not net income or a forecast |
+| P25 pre-tax scenario profit Y1 / Y2 / Y3 | CHF 9,379.10 / 42,990.67 / 74,609.08 `[A]` |
+| CAC / break-even / LTV / founder hours | CHF 49.75–83.25 `[A]` / ≈10–12 accounts `[A]` / withdrawn / unvalidated |
 
 ## Market Opportunity
 
-- **Beachhead:** Swiss SMEs 5–100 FTE (**~122,700 firms** of 629,975 KMU `[E: BFS STATENT 2024]`) + **≈12,800 accounting/fiduciary firms** (NOGA 6920 `[E: BFS STATENT 2024]`; association-reachable core ≈ 5,100: TREUHAND|SUISSE ~4,300 members + EXPERTsuisse ~800 member firms) as the B2B2C multiplier.
-- **Conservative 2–5% leakage on CHF 80k–400k/yr recurring vendor spend = CHF 2k–20k/yr recoverable per SME.** Paying CHF 79–149/mo to recover CHF 3,000–15,000 is a 3–10× annual return the customer can verify within 30 days.
-- **DACH expansion** (German `camt`/EBICS standard is identical) doubles TAM without code changes; the benchmark ledger re-seeds per market.
+- **Beachhead hypothesis:** Swiss SMEs in the 5–99 **employee** band (the claimed bands total 122,749 and still need a primary BFS tabulation) plus **12,772** NOGA-6920 accounting/fiduciary firms `[E: BFS STATENT/PXWeb 2024]`. The 100-employee band is not included; association-reachable firm counts are unverified.
+- **Value scenario `[A]`:** CHF 80k–400k recurring spend × 2–5% = CHF 1.6k–20k potential exposure. Realized net savings and willingness to pay must be measured in a paid pilot.
+- **DACH expansion:** deferred. ISO 20022 alignment does not establish identical bank implementations, vendor data, legal content, or zero-change expansion.
 - Full analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Unit math: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
 
-## 5-Specialist Consensus Scorecard (Wargame, 3 rounds, 15→2)
+## Historical 5-Specialist Consensus Scorecard (Wargame, 3 rounds, 15→2)
 
 | Specialist | Score /135 | Note |
 |---|---:|---|
@@ -159,7 +165,7 @@ flowchart LR
 | **Innovator** | **91.8** | Benchmark flywheel converts D3 weakness into moat |
 | Finance Expert | 88.0 | Re-earn-every-period retention; 90–93% margin |
 | Market Analyst | 87.8 | Fragmented competition, unoccupied data-asset position |
-| **Consensus Mean** | **91.7 / 135.0** | **5/5 unanimous winner #1** |
+| **Printed Consensus Mean** | **91.7 / 135.0** | Historical panel output only; dimension totals and final votes are inconsistent — see [WARGAMING_CONSENSUS.md](WARGAMING_CONSENSUS.md) correction note |
 
 Kill-screen pedigree: selected *after* 13 of 15 original ideas were killed on live competitor evidence — including three Round-2 #1 contenders (e-invoice corridor, ZEV billing, withholding-tax radar) that died when the supply side was audited deeper. See [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md).
 
@@ -173,9 +179,9 @@ Kill-screen pedigree: selected *after* 13 of 15 original ideas were killed on li
 | Format/price-list drift maintenance | Standards-watch agent (PSP price pages, bank format changes) |
 | **Founder steady-state** | **< 3–3.5 hrs/wk**: review agent-drafted change reports, false-positive audits, fiduciary pilot oversight |
 
-Hard guardrails baked into the product: **zero human negotiators** (user sends every letter), **zero funds custody** (100% outside FINMA/Banking Act), benchmark suppression below **k ≥ 50** observations with explicit `n=` on every claim, every finding graded `Verified / Probable / Verify Yourself` with source-line citations, launch gated on a 10-fiduciary vouching cohort.
+Proposed guardrails: **zero human negotiators** (user sends every letter), **zero funds custody** (qualified regulatory review still required), distinct SME/mandate contributors deduplicated across fiduciaries with one pre-aggregated value per SME per cell, source-cited candidate grades, and a small paid pilot before launch. `k ≥ 50` is only a coverage/suppression input, not an anonymity or legal safe harbor.
 
-## What's Inside a Monthly Leak Report
+## Historical Monthly Leak Report — Superseded
 
 Every report is a **ranked list of money**, not a dashboard:
 
@@ -187,7 +193,11 @@ Every report is a **ranked list of money**, not a dashboard:
 - **Peer benchmarks** — every recurring vendor contract above the `k ≥ 50` observation floor, sector/size-normalized, with explicit `n=`.
 - **The letter drawer** — 1-click cancellation, credit-request, and renegotiation letter drafts (DE/FR/IT/EN) for every flagged position. **You send them; we never do.**
 
-## Trust Architecture
+## Current Security Review
+
+`@cyber-security` gave **final AC5 approval** after all required wording and consistency fixes: [final approval](https://github.com/kvasir-inc/flusswaechter/issues/1#issuecomment-8257750363). Residual inference, residency, erasure, small-sample, and qualified-legal-review risks remain explicit in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+
+## Historical Trust Architecture — Superseded
 
 | Mechanism | Purpose |
 |---|---|
@@ -209,9 +219,9 @@ Every report is a **ranked list of money**, not a dashboard:
 
 ## Roadmap Highlights
 
-- **Phase 1 (MVP):** camt.053/CSV ingestion, Leak Report, letter drawer, mobile PWA capture, 5 seed vendor-benchmark categories, 10-fiduciary pilot cohort.
-- **Phase 2:** Benchmark Intelligence tier GA (8–12 vendor categories), PSP/API feeds, fiduciary multi-mandate portal GA.
-- **Phase 3:** DACH expansion (same ISO 20022 rails), APR-anomaly class expansion, annual "Spend Health Certificate" PDF for negotiation dossiers.
+- **Phase 1 — gated pilot:** one bank/product’s version-tested `camt.053`, duplicate candidates, observed payment changes, recurring-charge inventory, and human review for 5 paid fiduciary design partners covering 10–15 distinct SMEs.
+- **Phase 2 — only if pilot gates pass:** measured paid retention, per-mandate economics, and a separately authorized one-SKU benchmark feasibility pilot.
+- **Deferred:** external LLMs, autonomous agents, mobile/PWA, VAT/FX/seat-usage verdicts, fiduciary white-label GA, DACH expansion, and benchmark publication.
 
 ## FAQ
 
@@ -219,16 +229,16 @@ Every report is a **ranked list of money**, not a dashboard:
 No — and the wargame killed two genuine wrappers to prove the filter works. The wrapper layer here (LLM extraction/explanation) is deliberately thin; the products are a deterministic calculation core and a **data asset** (the peer-price ledger) that gets more valuable as LLMs get cheaper.
 
 **Do you store my bank credentials?**
-No. `camt.053`/CSV files are uploaded from your own e-banking export — the format every Swiss bank emits is fixed by **Swiss Payment Standards v2.3 (SIX, 20.02.2026, effective 14 Nov 2026; `camt.053.001.08`)** `[E: SIX SPS v2.3]`. Any future direct bank connection would run over **SIX bLink** (Common API) — an admission-based platform, not a PSD2-style legal right (Switzerland has no PSD2); the MVP needs no bank credentials at all. We never hold, move, or touch your money.
+No credential-based connection is proposed for the MVP. SIX publishes SPS 2026 Cash Management IG v2.3 and Business Rules v3.3 (2026-02-20, effective 2026-11-14): `camt.053` is the account statement and `camt.054` a debit/credit notification. Fields and implementations vary; no universal coverage or completeness is claimed. We never hold, move, or touch money.
 
 **What happens when the report says "no findings"?**
 That's the product working. The Renewal Radar and the quarterly benchmark refresh keep earning the fee; drift always returns.
 
 **Which banks work?**
-Any Swiss bank that produces ISO 20022 `camt.053` — which is effectively all of them (UBS, ZKB, Raiffeisen, PostFinance, BCV, Valiant, Revolut Business, …) `[E: SIX Swiss Payment Standards v2.3; UBS bLink activation docs]`.
+Only the bank/product/version explicitly tested in the pilot. Add another only after its export and use case pass. Ordinary CSV has no established common Swiss column dictionary.
 
 **Why should I trust the peer benchmarks?**
-Every benchmark shows its `n=`; nothing publishes below 50 normalized observations; aggregation is opt-in and anonymized at the boundary; and you can always see your own raw statements next to the claim.
+No peer corpus exists. Any future benchmark needs separate opt-in, distinct SME/mandate contributors deduplicated across fiduciaries, one pre-aggregated value per SME per cell, comparability and selection-bias analysis, and independent privacy/legal review. HMAC and `k ≥ 50` are not anonymization guarantees.
 
 **What does this cost my fiduciary relationship?**
 Nothing — it strengthens it. The fiduciary tier white-labels the output so your *Treuhänder* can present the Spend Health Review under their own brand.
@@ -245,9 +255,11 @@ Nothing — it strengthens it. The fiduciary tier white-labels the output so you
 | [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) | TAM/SAM/SOM, competitive teardown, demand evidence |
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, agent fleet, Swiss hosting |
 | [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Pricing, unit economics, 3-year projections |
-| [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | The 3-round adversarial record & 5/5 consensus decision |
+| [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | Historical panel record with correction notes |
+| [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md) | Evidence register, feasibility, top risks, financial reconciliation, and pilot decision |
+| [`MADR-0001`](docs/adr/0001-gated-audit-first-pilot.md) | Proposed gated audit-first decision; benchmark deferred |
 
-**Sibling winner:** [kvasir-inc/indexguard](https://github.com/kvasir-inc/indexguard) — Contractual Revenue & `BFS LIK` Indexation Radar (Winner #2; replaces `kvasir-inc/nebenkost`, archived as Post-Audit Kill #14). Combined portfolio claims: `[CONDITIONAL PRE-LAUNCH HYPOTHESIS]`.
+No current portfolio or sibling-product conclusion is made in this spike. The unavailable `round5_market_analyst.md` artifact is `[U]` and is not relied upon.
 
 ---
 
