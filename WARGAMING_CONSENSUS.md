@@ -1,8 +1,10 @@
 # Flusswächter — Wargaming Consensus Record
 **Repository:** [`kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter) · **Canonical name:** `Flusswächter` (Round 3 working title: `FlossBench`)
-**Outcome:** 5/5 unanimous consensus winner #1 · **Mean post-fix score 91.7 / 135.0**
-**Companion documents:** [`README.md`](README.md) · [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) · [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) · [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) · [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) · Sibling repo: [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost)
+**Outcome:** Historical panel record; printed mean **91.7 / 135.0**, not independent validation
+**Companion documents:** [README](README.md) · [Business Plan](BUSINESS_PLAN.md) · [Value Proposition](VALUE_PROPOSITION.md) · [Market Potential](MARKET_POTENTIAL.md) · [Technical Architecture](TECHNICAL_ARCHITECTURE.md) · [Financial Model](FINANCIAL_MODEL.md) · [Validation Report](VALIDATION_REPORT.md) · [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md)
 **Date:** 2026-12-31
+
+> **Validation correction (2026-12-31):** The printed totals average to 91.72, but the dimension rows recalculate to IT 96.0, BA 95.0, Innovator 95.5, Finance 93.0, and Market 93.0: **mean 94.5**. The final-vote table ranks the sibling first for the Innovator and Market Analyst, contradicting “5/5 unanimous winner #1.” Neither score is market validation. The current gated audit-first decision and benchmark deferral are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md); later “binding” statements below are historical unless reapproved.
 
 ---
 
@@ -197,9 +199,9 @@ The Round-2 board Flusswächter was scored on (all five lenses' kills, evidence-
 
 ## 7. Portfolio Note (historical — the pair was dissolved in the Round-5 audit)
 
-> **Round-5 update (2026-12-31):** the sibling repo `kvasir-inc/nebenkost` was **archived as Kill #14** after the post-consensus primary-source audit found secondary-source contamination (a false "43,000+ Nebenkosten-Verfahren" statistic propagated from a competitor site, a nonexistent "OR 257d 30-day contest window", and further defects — see `round5_market_analyst.md`). The pairing below is retained as the historical record of the Round-3/4 consensus; **Flusswächter is the portfolio's sole active product** pending the Round-5B Slot-#2 decision.
+> **Round-5 reference limitation (2026-12-31):** This section refers to an inline `round5_market_analyst.md` artifact that is not present in the repository. Its archive/kill claims are **[U]** and are not relied upon in the current validation. The pairing below is retained only as historical panel context; see [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for the sources actually reviewed.
 
-Flusswächter and [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost) share ~40% technical rails (camt.053 ingestion, confidence-gated extraction, deterministic engines, Swiss QR-bill/PDF generation, Paddle MoR, revDSG Swiss hosting) while having **zero buyer overlap** (SMEs/Treuhänder vs. private residential landlords), **zero keyword overlap**, **zero liability-domain overlap** (spend analytics vs. OR 257a tenancy law), and **counter-cyclical seasonality** (flat monthly vs. Q1–Q2 statutory peak). Combined Year-3 P50: CHF 325–430k solo net at ~5–6 hrs/week across both. Details: [`kvasir-inc/nebenkost` Wargaming Consensus](https://github.com/kvasir-inc/nebenkost/blob/main/WARGAMING_CONSENSUS.md).
+> **Withdrawn forward-looking claim:** The former shared-rails, zero-overlap, counter-cyclical, and combined CHF 325–430k solo-net projections are not validated and are withdrawn. They remain visible in Git history as panel-era hypotheses, not current portfolio guidance. The current Flusswächter decision is independent of any sibling product.
 
 ### 7.1 Lessons carved into the record (for whoever builds this)
 1. **Demand evidence is cheap; supply-side verification is the whole game.** Eleven of thirteen kills came from checking who *already sells it*, not whether pain exists.
@@ -214,7 +216,7 @@ Flusswächter and [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenko
 - Adjacent competitors: numezis.com (bexio/Abacus/Odoo agent, bLink/camt.053); norman.finance (Abos detection, CHF 9/mo, MCP); sparquai.site (CHF 290/mo, call-based); bexio.com native features; bilanzio.ch.
 - Round-3 kills that cleared the field: tapr.ch; invox.ch; help.abaninja.ch; github.com/vroonhof/opensteuerauszug; swisstaxkit.ch; div.tax; divizend.com; pvshare.ch; zevvy.org; leg-app.ch; celium.ch (24 LEG providers); it-vergleich.ch (Vereine).
 - Regulatory/data: SR 672.201 (VSt 3-year rule); ESTV DA-1; eCH-0196 standard; revDSG/nFADP alignment notes; ISO 20022 camt.053/054 as universal Swiss bank output.
-- **Round-5 audit hardening (applied to all 7 repository files):** BFS STATENT 2024 size bands (629,975 KMU / 631,801 enterprises / 567,551 micro / ~122,700 in 5–100 FTE; 12,772 NOGA-6920 fiduciary firms); SIX **Swiss Payment Standards v2.3** (effective 14.11.2026) + SIX **bLink** wording replacing PSD2; BSV/ahv-iv.ch selbständigerwerbend AHV/IV/EO scale **5.371–10.0%**; **UWG Art. 3 Abs. 1 lit. e + BGE 132 III 414** comparative-publication guardrails; hypothesis-hygiene tags on every pre-launch figure; `nebenkost` archived as Kill #14.
+- **Round-5 claims `[U]`:** BFS size bands, SIX/bLink wording, AHV scale, UWG guardrails, and the sibling archive decision were asserted with reference to the unavailable `round5_market_analyst.md`. They are not treated as independently verified by that citation. The current report uses direct sources and records remaining limitations, including employee-versus-FTE bands, SPS 2026 IG v2.3/Business Rules v3.3, and the lack of a `k`-based legal safe harbor.
 
 Full per-round citations are consolidated in [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md), [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md), and [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md).
 
@@ -232,5 +234,8 @@ Each open question has an owner (the builder), a deadline (the corresponding val
 
 ## 8. Document Map
 
-- **This repository (`kvasir-inc/flusswaechter`):** [`README.md`](README.md) · [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) · [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) · [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) · [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) · [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) (this file)
-- **Portfolio sibling (`kvasir-inc/nebenkost`):** [Repository](https://github.com/kvasir-inc/nebenkost) · [Business Plan](https://github.com/kvasir-inc/nebenkost/blob/main/BUSINESS_PLAN.md) · [Wargaming Consensus](https://github.com/kvasir-inc/nebenkost/blob/main/WARGAMING_CONSENSUS.md)
+- [README.md](README.md) — current concept overview.
+- [VALIDATION_REPORT.md](VALIDATION_REPORT.md) — current evidence and decision.
+- [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) — proposed architectural outcome.
+- [BUSINESS_PLAN.md](BUSINESS_PLAN.md) · [VALUE_PROPOSITION.md](VALUE_PROPOSITION.md) · [MARKET_POTENTIAL.md](MARKET_POTENTIAL.md) · [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) · [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) — corrected current hypotheses and boundaries.
+- **This file:** historical panel record with arithmetic, voting, and unavailable-source correction notes; not independent validation.

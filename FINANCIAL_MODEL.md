@@ -1,227 +1,130 @@
-# Flusswächter — FINANCIAL_MODEL.md
-**Repo:** `kvasir-inc/flusswaechter` · **Document class:** Institutional-grade financial model · **Date:** December 2026
-**Companion documents:** `README.md`, `BUSINESS_PLAN.md`, `VALUE_PROPOSITION.md`, `MARKET_POTENTIAL.md`, `TECHNICAL_ARCHITECTURE.md`, `WARGAMING_CONSENSUS.md`
-**Tagging:** `[E]` = empirical, externally verifiable benchmark (source named) · `[A]` = modeled assumption, sensitivity-tested below.
+# Flusswächter — Financial Model
 
----
+**Status:** Pre-launch scenario arithmetic, not a validated forecast · **Date:** 2026-12-31
+**Canonical evidence and corrections:** [VALIDATION_REPORT.md](VALIDATION_REPORT.md)
 
-## 1. Model Summary (Board View)
+> **Decision-use limitation:** No paying customers, measured churn, realized savings, or production COGS exist. All commercial inputs below are **[A] planning assumptions**. Derived arithmetic is reproducible but does not validate the inputs. Net income, LTV, and the former 90–93% blended-margin claim are not used for the continue/pivot/stop decision.
 
-| Metric | Y1 | Y2 | Y3 (P50) | Y3 (P25 stress) |
-|---|---:|---:|---:|---:|
-| Exit MRR (CHF) | ~9,200 | ~15,900 | ~24,300 | ~10,300 |
-| Revenue recognized (CHF) | 46,200 | 158,200 | 244,600 | 96,800 |
-| Blended gross margin | 91.0% | 91.5% | 91.8% | 89.5% |
-| Fixed overhead (CHF) | 12,000 | 14,000 | 15,500 | 13,000 |
-| **Pre-tax founder profit (CHF)** | **~30,000** | **~130,000** | **~208,000** | **~73,500** |
-| After mandatory AHV/IV/EO — selbständigerwerbend, sinkende Beitragsskala 5.371–10.0% of profit `[E: BSV / ahv-iv.ch Merkblatt 2.02, Stand 1.1.2026]` | ~28,280 | ~117,700 | **~187,200** | ~66,300 |
-| Exit active accounts | 85 | 135 | 193 | 92 |
-| Annual churn | ~24% | ~18% | ~16% | ~28% |
-| Blended LTV:CAC | ~4.9x | ~6.5x | **~7.6x** | ~4.5x |
-| Founder hours/week (steady-state) | 6–8 (build+launch) | 4–5 | **~3** | 5–6 |
+## 1. Pricing Hypotheses
 
-Bootstrap capital requirement: **< CHF 4,000** total pre-revenue (§7). Zero debt, zero paid-acquisition budget, zero working-capital lockup (annual prepay option, §5).
+| Tier | Monthly | Annual | Scope hypothesis |
+|---|---:|---:|---|
+| Pre-Check | CHF 0 | — | One statement; top candidate findings only |
+| SME Audit | CHF 79 | CHF 790 | Manual statement audit and source-cited candidate findings |
+| SME Benchmark Pro | CHF 149 | CHF 1,490 | Only after benchmark data, privacy, and willingness-to-pay gates pass |
+| Fiduciary White-Label | CHF 249 | CHF 2,490 | Up to 15 client mandates; per-mandate COGS must be measured |
 
----
+Prices are **[A]**, not validated willingness-to-pay evidence. Annual billing gives two months free.
 
-## 2. Pricing Architecture & Competitive Anchoring
+## 2. Canonical Assumptions
 
-### 2.1 Tiers (locked per `WARGAMING_CONSENSUS.md` §3)
+A **paying account** means one direct SME subscription or one fiduciary office subscription. A **client mandate** is a client inside a fiduciary account; the two units must not be mixed.
 
-| Tier | Price | Billing | Scope |
-|---|---|---|---|
-| **Pre-Check (free)** | CHF 0 | n/a | Single-month statement upload (one `camt.053`/CSV or ≤10 invoice PDFs) → top-3 leak findings, count + CHF magnitude, no full report. Deliberate single-month cap: the free tier proves the audit engine works on *your* data but cannot substitute the subscription. |
-| **SME Audit** | **CHF 79/mo** · **CHF 790/yr** (2 months free) | Monthly or annual | Full continuous audit: duplicate payments, silent renewal price-creep, zombie SaaS licenses, FX/PSP fee leakage, VAT coding anomalies; **Renewal Radar** (push alert 45 days before every vendor `Kündigungsfrist`); monthly CHF-denominated Leak Report; 1-click user-sent cancellation/renegotiation letter templates. Zero negotiators, zero custody. |
-| **SME Benchmark Pro** | **CHF 149/mo** · **CHF 1,490/yr** | Monthly or annual | Everything in Audit **+ anonymized Swiss peer price-benchmarking** on every recurring vendor line (*"CHF 189/mo for vendor X vs. peer median CHF 134 across n=340 Swiss GmbHs"*, suppressed below `k ≥ 50` observations, explicit `n=` displayed), quarterly peer-percentile drift report, benchmark-aware renegotiation dossier export. |
-| **Fiduciary White-Label** | **CHF 249/mo** · **CHF 2,490/yr** | Monthly or annual | Multi-mandate portal, up to **15 client mandates included**; **+ CHF 12/mo per additional mandate**; white-label PDF report branding; bulk statement ingestion; per-mandate leak summaries for the Treuhand's client meetings. |
+| Input | Y1 | Y2 | Y3 P50 | Status |
+|---|---:|---:|---:|---|
+| Quarter-end accounts | 10 / 32 / 58 / 85 | 100 / 113 / 124 / 135 | 147 / 160 / 176 / 193 | [A] |
+| Audit / Pro / Fiduciary mix | 75% / 15% / 10% | 60% / 30% / 10% | 55% / 35% / 10% | [A] |
+| Derived monthly ARPU | CHF 106.50 | CHF 117.00 | CHF 120.50 | Derived from mix |
+| Gross-margin assumption | 91.0% | 91.5% | 91.8% | [A]; unmeasured |
+| Fixed-overhead assumption | CHF 12,000 | CHF 14,000 | CHF 15,500 | [A]; itemization incomplete (§5) |
+| Annual-churn assumption | 24% | 18% | 16% | [A]; no cohort data |
 
-### 2.2 Competitive anchoring `[E]`
+ARPU formula: `Audit share × 79 + Pro share × 149 + Fiduciary share × 249`.
 
-| Competitor | Price | What they are | Flusswächter's wedge against them |
-|---|---|---|---|
-| **Sparquai** (CH) | **CHF 290/mo** (CHF 3,480/yr), human-assisted: "Wir rufen Sie an" — call-based register building `[E; sparquai.site, checked Dec 2026]` | Validates that Swiss SMEs pay ~CHF 3,500/yr for expense/subscription control *when a human calls them*. We sell the same outcome self-serve at 45–72% less, zero-touch — and our benchmark ledger is something no call-center model can build. |
-| **Pleo / Payhawk / Spendesk** | **CHF 150–500+/mo** `[E; published plan pages, 2026]` | Spend management requires migrating the company to their corporate cards/ERP rails — a high-friction, IT-approved switch. We require **zero migration, zero card switch, zero bank credentials**: read-only file upload of statements the SME already receives. |
-| **Accounty / bexio** | **CHF 29–65/mo** `[E; published pricing, 2026]` | Bookkeeping systems: they record what happened; they do not audit for leakage and have **no peer-price benchmark corpus** (they monetize their own bookkeeping worldview and will not benchmark their customers against each other). We sit on top of any of them. |
-| **Kostenradar** (DE) | On-premise tool, DE market | No Swiss vendor benchmarking, no SaaS renewal radar, no fiduciary channel; self-hosted/local-only (CSV, CAMT, MT940, PDF), demo-led with no published self-serve pricing `[E; kostenradar.com, checked Dec 2026]`. |
-| **Numezis** (CH, Geneva-hosted) | camt.052/053/054 + MT940 import and a **read-only bLink bank connection**; Bankabgleich/Autopilot reconciliation service (Platform ab CHF 99/company/mo) | Nearest structural threat on the ingestion/reconciliation layer; reconciliation-first worldview — no forensic leak audit, no cross-client peer benchmarks `[E; numezis.com + docs.numezis.com, checked Dec 2026]`. |
+The Y2 mix is made explicit to remove the former unexplained CHF 118 ARPU. No additional revenue source is assumed.
 
-**Pricing logic `[A]`:** The Audit tier is priced at 3.3–9x the *expected monthly recovered amount* for a typical 5–50 FTE Swiss SME with CHF 80k–400k/yr recurring vendor spend and a 2–5% leakage rate (CHF 130–1,600/mo recoverable; see `VALUE_PROPOSITION.md`). The Benchmark Pro tier monetizes the data asset that appreciates with scale — the only feature class that cannot be prompt-engineered (R3 wargame finding). Annual billing = 2 months free (−16.7% discount) in exchange for cash-up-front and one Paddle transaction instead of twelve.
+## 3. Reproducible Revenue and Pre-Tax Scenario
 
----
+For each quarter, average active accounts are `(opening accounts + ending accounts) / 2`. Revenue is:
 
-## 3. Per-Account COGS & Gross Margin (~91–94%)
+`Σ quarterly average accounts × 3 months × monthly ARPU`.
 
-### 3.1 Variable COGS per account per month (CHF)
+Pre-tax scenario profit is `revenue × gross-margin assumption − fixed-overhead assumption`. It is **not** founder net income and excludes a verified tax/social-contribution calculation.
 
-| Component | SME Audit (79) | Benchmark Pro (149) | Fiduciary (249 + 12×extra mandates) |
+| Derived output | Y1 | Y2 | Y3 P50 |
 |---|---:|---:|---:|
-| Deterministic parsing/classification (regex, IBAN/hash matching, QR-reference logic — ~85–90% of detection runs here, zero marginal cost) | 0.20 | 0.20 | 0.60 |
-| Multimodal LLM extraction — **only low-confidence subset** routed to LLM (~10–15% of lines; batch API, small-model first): ~400–600 bank lines/mo + 15–30 invoice PDF pages | 1.60 | 1.90 | 4.20 |
-| LLM report narrative + finding explanations (1 monthly report + on-demand) | 0.90 | 1.20 | 2.40 |
-| Benchmark computation (SQL over anonymized ledger — near-zero marginal) | — | 0.30 | 0.60 |
-| Swiss-hosted DB + object storage (variable slice; see fixed below) | 0.70 | 0.90 | 1.60 |
-| E-mail/push infrastructure (transactional) | 0.25 | 0.25 | 0.50 |
-| **Subtotal technical COGS** | **3.65** | **4.75** | **9.90** |
-| Paddle MoR fee: ~5% + **USD 0.50** (≈ CHF 0.40–0.45) per transaction, **absorbing global + Swiss VAT compliance/admin** `[E: paddle.com MSA §3.2(i) & pricing page, checked Dec 2026]`; annual B2B prepay could alternatively run over **Paddle Invoicing at 3.5%** (bank transfer) — upside not modeled | 4.45 (monthly) / 4.05 (annual-amortized) | 7.95 / 7.05 | 12.95 / 12.45 |
-| **Total COGS** | **8.10 (monthly) / 7.70 (annual)** | **12.70 / 11.80** | **22.85 / 22.35** |
-| **Gross margin** | **89.7–90.3%** | **91.5–92.1%** | **90.8%** |
+| Account-months | 427.5 | 1,341 | 1,941 |
+| Recognized revenue | CHF 45,528.75 | CHF 156,897.00 | CHF 233,890.50 |
+| Exit MRR | CHF 9,052.50 | CHF 15,795.00 | CHF 23,256.50 |
+| Exit annualized run-rate | CHF 108,630 | CHF 189,540 | CHF 279,078 |
+| Pre-tax scenario profit | CHF 29,431.16 | CHF 129,560.76 | CHF 199,211.48 |
 
-- Fixed infrastructure (Swiss VPS/managed Postgres, CHF 60–150/mo; monitoring; domain) treated as fixed overhead in §7, not per-account COGS.
-- **Blended margin: ~91.0% (Y1) → ~91.8% (Y3)** as annual-billing mix rises from ~40% to ~60% (one Paddle transaction per year beats twelve: −0.4pt fee drag) and Pro mix grows (higher fixed-fee amortization) `[A]`.
-- **Deterministic-first architecture is a financial decision, not just an engineering one:** if LLM routing doubled (lazy engineering), technical COGS would ~2.3x and blended margin would fall to ~86–88% — this is kill-gate K4 (§9).
+Recognized revenue and exit annualized run-rate are different measures; neither is ARR evidence without customers.
 
-### 3.2 Net contribution margin per tier (monthly, P50 mix)
+The separate P25 stress arithmetic retains its original **[A]** inputs: CHF 96,800 revenue, 89.5% margin, CHF 13,000 overhead, 92 exit accounts, and CHF 10,300 exit MRR. It derives CHF 73,636 pre-tax scenario profit. It is not directly comparable until its account build and account definition are documented.
 
-| Tier | Price | COGS | Contribution |
+## 4. Market-Arithmetic Corrections
+
+The former TAM used the wrong payer ARPU and spend-filter result. The corrected mechanical scenario is:
+
+| Step | Formula | Derived result |
+|---|---|---:|
+| Annual revenue averaged across **all** firms | `35% × 948 + 25% × 1,788 + 40% × 0` | CHF 778.80 |
+| Annual ARPU among **payers only** | `CHF 778.80 ÷ 60%` | CHF 1,298.00 |
+| Spend-filtered band | `20–25% × 122,700` | 24,540–30,675 firms |
+| Unfiltered theoretical TAM | `122,700 × 778.80` | CHF 95.56M |
+| Filtered TAM scenario | `24,540–30,675 × 778.80` | CHF 19.11M–23.89M |
+| Self-serve SAM scenario | `15–20%` of the filtered band | 3,681–6,135 firms / CHF 2.87M–4.78M |
+
+The 122,700 employee-band total and every percentage in these formulas require the limitations recorded in [VALIDATION_REPORT.md](VALIDATION_REPORT.md). These values are scenario arithmetic, not market validation.
+
+## 5. Unit-Economics Corrections
+
+### 5.1 Annual-billing COGS
+
+Using the former technical-COGS assumptions and a CHF 0.40 annual transaction fee:
+
+| Tier | Amortized payment fee/month | Total annual-billing COGS/month | Margin on discounted monthly revenue |
 |---|---:|---:|---:|
-| SME Audit | 79 | 7.90 | **71.10** |
-| Benchmark Pro | 149 | 12.20 | **136.80** |
-| Fiduciary (15 mandates) | 249 | 22.60 | **226.40** (+ CHF 12/extra mandate at ~85% contribution) |
+| Audit | CHF 3.325 | CHF 6.975 | 89.41% |
+| Pro | CHF 6.242 | CHF 10.992 | 91.15% |
+| Fiduciary | CHF 10.408 | CHF 20.308 | 90.21% |
 
----
+Formula: `technical COGS + ((annual price × 5%) + 0.40) ÷ 12`.
 
-## 4. CAC, Channel Mix & LTV:CAC (target >7x)
+These are still **[A]**. In particular, CHF 9.90 technical COGS for a 15-mandate fiduciary account is not validated and may materially understate 15 times the ingestion, storage, review, and support workload. Measure COGS **per client mandate** before using a blended-margin claim.
 
-### 4.1 Channel economics
+### 5.2 Overhead, CAC, break-even, and LTV
 
-| Channel | Mechanics | CAC per *paying account* | Share of Y3 signups |
-|---|---|---:|---:|
-| **Fiduciary white-label (primary B2B2C multiplier)** | 1 Treuhand seat = 10–15 SME mandates; the fiduciary onboards their own clients (they already hold the bank statements and the trust relationship). Founder cost: 10–20 h pilot/onboarding support per fiduciary ≈ CHF 500–800 effective effort cost, spread over 12 mandates ≈ **CHF 45–65/mandate**. Optional **20% partner rev-share** on mandate revenue as an alternative to the CHF 249 seat for fiduciaries who prefer commission-only — only activated where a partner demonstrably drives >15 mandates. | **CHF 45–65** | ~45% |
-| **SEO / programmatic content** | German-language long-tail cluster: "Doppelzahlungen finden", "Abos kündigen Firma", "Kosten senken KMU Schweiz", per-vendor renewal-deadline pages; quarterly "Swiss SME spend leak index" PR asset generated from anonymized ledger aggregates (k≥50 gate respected) | **CHF 70–120** (content production amortized over converting cohort) `[A]` | ~35% |
-| **Free Leak-Check funnel** | Free single-month Pre-Check → in-product upgrade prompt priced against the user's *own detected leak CHF* ("Your findings suggest CHF 1,860/yr recoverable — Audit is CHF 948/yr") | **CHF 25–60** (highest-converting: value proven on the user's own data) | ~20% |
+- The itemized CHF 170/month overhead totals **CHF 2,040/year**. The Y3 assumption of CHF 15,500 therefore leaves **CHF 13,460 unitemized**. Profit remains unusable until that gap is explained.
+- Channel-weighted CAC is `45% × 45–65 + 35% × 70–120 + 20% × 25–60` = **CHF 49.75–83.25 [A]**, not CHF 85–115 or CHF 120–250.
+- At an assumed CHF 110 monthly contribution, fixed-cost break-even is `12,000–15,500 ÷ (110 × 12)` = **9.09–11.74 accounts**, rounded up to **10–12 [A]**.
+- The former LTV omitted the annualization factor. Use `monthly ARPU × 12 ÷ annual churn × gross margin` only after churn and margin are measured. Current LTV:CAC ratios are withdrawn rather than replaced with misleading precision.
 
-**Blended CAC: ~CHF 85–115 `[A]`.** No paid acquisition anywhere in the plan (mission hard constraint: no paid-ad death spiral).
+### 5.3 Customer-return scenarios
 
-### 4.2 LTV:CAC trajectory
+CHF 3,000–15,000 against annual fees of CHF 948–1,788 spans **1.68–15.82×**. The full assumed CHF 1,600–20,000 leakage range spans **0.89–21.10×**. These are scenario ratios, not evidenced realized returns. Reports must separate detected exposure, confirmed errors, and realized net savings.
 
-| Phase | Annual churn | Implied avg lifetime | Margin-adjusted LTV (ARPU ~CHF 115–126) | LTV:CAC (blended CAC ~CHF 100) |
-|---|---:|---:|---:|---:|
-| Y1 (pre-benchmark) | ~24% `[A]` | 4.2 yr | ~CHF 440 | **~4.4–4.9x** |
-| Y2 (benchmark tier live, M7+) | ~18% | 5.6 yr | ~CHF 590 | **~5.9–6.5x** |
-| Y3 steady-state | ~16% | 6.3 yr | ~CHF 700–760 | **~7.0–7.6x ✅** |
-| P25 stress | ~28% | 3.6 yr | ~CHF 400 | ~4.0–4.5x |
+## 6. Two-Driver Sensitivity
 
-The benchmark tier is not an upsell line-item — **it is the churn mechanism**: the ledger appreciates the longer the client feeds it, so switching cost grows every month the client stays. This is the single structural difference between Flusswächter and every "one-and-done audit" competitor profile we killed in Rounds 2–3.
+Only the two decision-relevant commercial drivers are shown: benchmark/adoption effect on ARPU and fiduciary/channel effect on account volume. Each is a linear mechanical sensitivity around Y3 P50, not an elasticity estimate.
 
----
+| Driver | Revenue | Pre-tax scenario profit |
+|---|---:|---:|
+| Y3 base | CHF 233,890.50 | CHF 199,211.48 |
+| ARPU −30% | CHF 163,723.35 | CHF 134,798.04 |
+| ARPU +20% | CHF 280,668.60 | CHF 242,153.77 |
+| Accounts −30% | CHF 163,723.35 | CHF 134,798.04 |
+| Accounts +25% | CHF 292,363.13 | CHF 252,889.35 |
 
-## 5. Cold-Start Sequencing Economics
+## 7. Validation Gates
 
-### Phase 1 — Months 1–6: "Forensic Audit + Renewal Radar" (standalone ROI, no benchmark needed)
-- The Audit tier must pay for itself **without** the benchmark ledger: duplicate payments, price-creep and zombie licenses are provable from the client's own documents alone (deterministic hash/IBAN/invoice matching → `Verified`/`Probable`/`Verify Yourself` grading, per consensus trust gate).
-- Launch gate: **10-fiduciary vouching cohort** (consensus condition) — 10 Treuhänder run ≥3 client statements each before public marketing; their false-positive tolerance sets the `Probable` threshold calibration.
-- Unit target by M6: ≥25 paying accounts, first fiduciary seat sold, gross margin ≥88% (guards against LLM-cost blowout).
+| Gate | Minimum evidence before relying on the model |
+|---|---|
+| Audit value | Annotated finding precision, user-confirmed errors, realized net savings, and founder time from the small paid pilot |
+| Willingness to pay | Paid conversion and retention by tier; no substitution of survey interest for payment |
+| Fiduciary economics | Activation, per-mandate COGS, support time, CAC, and client-mandate counts |
+| Benchmark | Separate opt-in; distinct SME/mandate contributors deduplicated across fiduciaries and pre-aggregated per cell, comparability QA, privacy/legal review, and paid Benchmark Pro demand |
 
-### Phase 2 — Months 7–12: Benchmark Ledger unlock (`k ≥ 50`)
-- With ~85 accounts × ~12 months × ~20 recurring vendors each, the ledger crosses the `k ≥ 50` suppression threshold for the ~15–25 most common Swiss SME vendor categories (telecom, insurance, energy, SaaS, logistics) around **M7–M9** `[A]`.
-- Benchmark Pro becomes sellable; existing Audit accounts get a **free 60-day Pro preview** computed on their own vendor lines — the preview *is* the upgrade CTA.
-- Modeled effect: Pro mix 15% → 35% of direct accounts by Y3; annual churn **24% → 16%** (§4.2); upgrade revenue requires zero incremental CAC.
-- Phase 3 (Y2–Y3): fiduciary channel compounding (45% of new accounts); Romandie/Ticino FR/IT localization via the agent fleet (content + UI, not new code paths).
+## 8. Tax and Legal Boundary
 
----
+No net-income or VAT conclusion is made here. Swiss social contributions, income tax, VAT, legal form, and Merchant-of-Record responsibilities require qualified review against actual revenue and fact patterns. Paddle involvement must not be described as making other obligations irrelevant.
 
-## 6. 36-Month P50 Base Case & P25 Stress-Test
+## 9. Document Links
 
-### 6.1 P50 subscriber build (active paying accounts, end of quarter)
-
-| | Q1 | Q2 | Q3 | Q4 | Exit MRR |
-|---|---:|---:|---:|---:|---:|
-| **Y1** | 10 | 32 | 58 | 85 | ~CHF 9,200 |
-| **Y2** | 100 | 113 | 124 | 135 | ~CHF 15,900 |
-| **Y3** | 147 | 160 | 176 | 193 | ~CHF 24,300 |
-
-- Mix shift: Y1 ≈ 75% Audit / 15% Pro / 10% Fiduciary → Y3 ≈ 55% / 35% / 10%. Blended ARPU: Y1 CHF 108 → Y2 CHF 118 → Y3 CHF 126 `[A]`.
-- Growth mechanics: Y1 = funnel + first fiduciary cohort; Y2 = benchmark unlock + fiduciary compounding (net adds slowed deliberately to protect solo ops capacity — see hours/wk row, §1); Y3 = FR/IT expansion + benchmark-led renewals.
-
-### 6.2 P50 P&L (CHF)
-
-| | Y1 | Y2 | Y3 |
-|---|---:|---:|---:|
-| Revenue recognized (Σ quarterly avg-active × blended ARPU × 3) | 46,200 | 158,200 | 244,600 |
-| Variable COGS (incl. Paddle MoR) | 4,160 | 13,420 | 20,060 |
-| **Gross profit** | 42,040 | 144,780 | **224,540** |
-| Fixed overhead (§7) | 12,000 | 14,000 | 15,500 |
-| **Pre-tax founder profit (Einzelfirma)** | **30,040** | **130,780** | **~208,000** |
-| Mandatory social contributions AHV/IV/EO — selbständigerwerbend: **sinkende Beitragsskala 5.371–10.0% of profit** (max 10.0% above CHF ~60,500 profit; min. contribution CHF 530; ALV voluntary — excluded; BVV pillar-2 voluntary — excluded) `[E: BSV / ahv-iv.ch Merkblatt 2.02, Stand 1.1.2026]` | ~1,760 | ~13,080 | **~20,800** |
-| **Founder net income (before personal income tax, canton-dependent)** | **~28,280** | **~117,700** | **~187,200** |
-
-**Cash-flow note:** ~55% of accounts on annual prepay by Y3 → cash arrives before service (negative working capital); worst-month cash position stays positive from M4 onward `[A; modeled]`.
-
-### 6.3 P25 stress-test (everything that can go slower, does)
-- Fiduciary channel delayed 2 quarters (only 3 fiduciary seats by Y2); benchmark `k ≥ 50` unlock slips to M15; funnel traffic −50% (SEO slower); churn stays ~28% (benchmark adoption <10%).
-- Build: Y1 exit 50 → Y2 exit 78 → Y3 exit 92; blended ARPU CHF 108–112.
-
-| | Y1 | Y2 | Y3 |
-|---|---:|---:|---:|
-| Revenue | 24,000 | 62,000 | 96,800 |
-| Gross profit (89.5%) | 21,400 | 55,200 | 86,700 |
-| Fixed overhead | 12,000 | 13,000 | 13,000 |
-| **Pre-tax founder profit** | ~9,400 | ~42,200 | ~73,700 |
-| **Founder net income (after AHV/IV/EO at the BSV sliding scale)** | **~8,870** | **~39,260** | **~66,330** |
-
-Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside case is a modest income, not a death spiral.
-
-### 6.4 Sensitivity table (Y3 founder net income, CHF)
-
-| Lever → | −30% ARPU | Base | +20% ARPU |
-|---|---:|---:|---:|
-| Accounts −30% (P25 build) | 52,000 | 73,500 | 88,000 |
-| **Accounts P50** | **145,000** | **205,000** | **245,000** |
-| Accounts +25% | 195,000 | 258,000 | 305,000 |
-| Gross margin −4pts (LLM cost blowout) | — | 175,000 | 208,000 |
-| Churn +8pts annual (no benchmark retention effect) | — | 152,000 | 182,000 |
-
-Dominant sensitivities, in order: (1) benchmark-tier adoption (drives both ARPU and churn), (2) fiduciary channel velocity, (3) LLM cost discipline, (4) ARPU. *(Basis note: the table is anchored on the pre-tax P50 of CHF 208k; after the corrected BSV self-employed AHV/IV/EO scale the post-AHV base is ≈ CHF 187k — relative sensitivities unchanged.)*
-
----
-
-## 7. Bootstrap Capital & Fixed Overhead (<CHF 4,000 initial)
-
-| One-time / setup | CHF |
-|---|---:|
-| Domain + DNS (3 yr) | 45 |
-| Swiss VPS/hosting deposit + first 3 months (Metanet/Nine class) | 250 |
-| Design/brand assets (AI-assisted, self-made) | 400 |
-| Legal consult (ToS, revDSG aggregation firewall, disclaimer review) | 900 |
-| Accounting setup + first-year software (Banana CHF 89 `[E; vendor pricing]`) | 250 |
-| LLM API development credits (build phase) | 1,200 |
-| Contingency | 900 |
-| **Total bootstrap** | **~3,945** |
-
-| Recurring fixed overhead (monthly avg) | CHF/mo |
-|---|---:|
-| Swiss hosting + DB + backups (scales to ~CHF 150/mo by Y3) | 90 |
-| Tooling (monitoring, e-mail, error tracking) | 40 |
-| Accounting/tax filing amortized | 40 |
-| **Fixed overhead total** | **~170/mo → ~CHF 15,500/yr by Y3** (incl. annual software/licenses/audit) |
-
----
-
-## 8. Legal-Tax Framing: Einzelfirma → GmbH `[A]`
-- **Y1–Y2: Einzelfirma.** Business profit flows to personal income tax; mandatory AHV/IV/EO self-employed contributions ≈ 6.4% of net profit within the CHF 9,800–90,800 band, reduced marginal rate above (model: CHF 9,200 at Y3 P50) `[A; SVA/ESTV parameters]`. No VAT registration required below CHF 100,000 turnover — and irrelevant once crossed, because **Paddle as Merchant of Record carries the VAT compliance** for the SaaS sales.
-- **Y2/Y3 trigger to GmbH:** at sustained profit > CHF 150k/yr or before hiring/contracting, convert (GmbH capital CHF 20k; effective cantonal corporate tax ~11–19%; salary/dividend split optimization with the fiduciary). Modeled as a Y3 option, not a requirement; conversion costs ~CHF 3–5k (outside bootstrap).
-- Liability posture: read-only analytics, no custody, no negotiation on client's behalf → no licensing perimeter (see `BUSINESS_PLAN.md` §Regulatory).
-
----
-
-## 9. Financial Kill Gates (pre-committed, quarterly review)
-
-| Gate | Threshold | Consequence |
-|---|---|---|
-| **K1 — Demand** | <20 paying accounts by M6 | Stop; re-position wedge or fold audit engine into a partner product (do not burn Y2 on a dead funnel) |
-| **K2 — Fiduciary channel** | <5 fiduciary seats signed by M9 | Kill white-label tier; pivot to pure direct; if direct CAC >CHF 200 for 2 quarters, kill |
-| **K3 — Benchmark thesis** | Benchmark tier adoption <15% of direct accounts by M15 | Ledger thesis falsified → revert to pure Audit pricing (CHF 59/mo) and accept lower ceiling, or kill if churn >28% persists |
-| **K4 — Margin integrity** | Blended gross margin <85% for 2 consecutive quarters | Re-engineer LLM routing (more deterministic share); if unreachable, kill (the model's 7x LTV:CAC collapses below ~84%) |
-| **K5 — Retention** | Annual churn >30% post-M15 | The "appreciating asset" thesis failed; kill rather than run a leak-of-the-month content business |
-| **K6 — Time discipline** | Steady-state >6 hrs/wk for 2 consecutive months | Cut fiduciary onboarding scope or pause new-channel work — passivity is a mission constraint, not a preference |
-
----
-
-## 10. Cross-Links to Sibling Documents
-- [`README.md`](README.md) — product overview & positioning
-- [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) — go-to-market, roadmap, legal perimeter (FINMA-clean analytics; Paddle MoR VAT)
-- [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) — the CHF 10x value math & false-positive trust grading
-- [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) — TAM/SAM/SOM & competitor teardowns (Sparquai, Pleo/Payhawk/Spendesk, Accounty/bexio, Numezis)
-- [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) — deterministic-first pipeline, `k ≥ 50` suppression, revDSG firewall
-- [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) — full 3-round elimination record & locked consensus spec
-- **Portfolio note:** the sibling repo [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost) was **archived as Kill #14** in the Round-5 primary-source post-audit (secondary-source contamination; see `round5_market_analyst.md`); the combined-portfolio projections are withdrawn. Flusswächter is the portfolio's sole active product pending the Round-5B Slot-#2 decision.
+- [VALIDATION_REPORT.md](VALIDATION_REPORT.md) — evidence, corrections, and decision.
+- [MARKET_POTENTIAL.md](MARKET_POTENTIAL.md) — market evidence and limitations.
+- [BUSINESS_PLAN.md](BUSINESS_PLAN.md) — gated pilot plan.
+- [VALUE_PROPOSITION.md](VALUE_PROPOSITION.md) — value hypotheses, not realized outcomes.
+- [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) — feasibility and deferred benchmark design.
+- [WARGAMING_CONSENSUS.md](WARGAMING_CONSENSUS.md) — historical panel record, not independent validation.
