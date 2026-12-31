@@ -195,7 +195,7 @@ Every report is a **ranked list of money**, not a dashboard:
 
 ## Current Security Review
 
-`@cyber-security` gave **final AC5 approval** after all required wording and consistency fixes: [final approval](https://github.com/kvasir-inc/flusswaechter/issues/1#issuecomment-8257419338). Residual inference, residency, erasure, small-sample, and qualified-legal-review risks remain explicit in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+`@cyber-security` gave **final AC5 approval** after all required wording and consistency fixes: [final approval](https://github.com/kvasir-inc/flusswaechter/issues/1#issuecomment-8257750363). Residual inference, residency, erasure, small-sample, and qualified-legal-review risks remain explicit in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
 
 ## Historical Trust Architecture — Superseded
 

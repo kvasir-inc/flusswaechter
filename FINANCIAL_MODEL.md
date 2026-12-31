@@ -14,11 +14,22 @@ A **paying account** is one direct SME or fiduciary office subscription; a **cli
 | Input | Y1 P50 | Y2 P50 | Y3 P50 | Y1 P25 | Y2 P25 | Y3 P25 |
 |---|---:|---:|---:|---:|---:|---:|
 | Audit / Pro / Fiduciary mix | 75/15/10% | 60/30/10% | 55/35/10% | 80/10/10% | 80/10/10% | 80/10/10% |
+| Monthly list price: Audit / Pro / Fiduciary (CHF) `[A]` | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 | 79 / 149 / 249 |
+| Annual list price: Audit / Pro / Fiduciary (CHF) `[A]` | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 | 790 / 1,490 / 2,490 |
+| Technical COGS per account-month: Audit / Pro / Fiduciary (CHF) `[A]` | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 | 3.65 / 4.75 / 9.90 |
+| Fiduciary included mandates / extra-mandate monthly price `[A]` | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 | 15 / CHF 12 |
+| Fiduciary COGS per client mandate `[U]` | Measure in pilot | Measure in pilot | Measure in pilot | Measure in pilot | Measure in pilot | Measure in pilot |
+| Payment fee per transaction `[A]` | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 | 5% + CHF 0.40 |
+| Channel CAC inputs: fiduciary / SEO / funnel (CHF) `[A]` | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 | 45–65 / 70–120 / 25–60 |
+| Channel weights: fiduciary / SEO / funnel `[A]` | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% | 45% / 35% / 20% |
+| Break-even contribution assumption (CHF/account-month) `[A]` | 110 | 110 | 110 | 110 | 110 | 110 |
 | Annual-billing share | 40% | 50% | 60% | 25% | 35% | 45% |
 | Account-months | 427.5 | 1,341 | 1,941 | 240 | 640 | 1,020 |
 | Exit accounts | 85 | 135 | 193 | 50 | 78 | 92 |
 | Fixed overhead (CHF) | 12,000 | 14,000 | 15,500 | 12,000 | 13,000 | 13,000 |
 | Annual churn | 24% | 18% | 16% | 28% | 28% | 28% |
+
+**Input sources and formulas:** prices are tier hypotheses `[A]`; technical COGS values are unvalidated `[A]` and fiduciary COGS must be measured per client mandate `[U]`; payment fee is `5% + CHF 0.40` `[A]` subject to provider/tax review; channel-weighted CAC is `45% × 45–65 + 35% × 70–120 + 20% × 25–60` = CHF 49.75–83.25 `[A]`; break-even is `fixed overhead ÷ (110 × 12)` = 9.09–11.74 accounts, rounded up to 10–12 `[A]`.
 
 | Derived output | Y1 P50 | Y2 P50 | Y3 P50 | Y1 P25 | Y2 P25 | Y3 P25 |
 |---|---:|---:|---:|---:|---:|---:|

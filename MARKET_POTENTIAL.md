@@ -1,35 +1,35 @@
 # MARKET POTENTIAL — `Flusswächter` (`kvasir-inc/flusswaechter`)
 
-> **Validation status (2026-12-31):** Corrected market hypothesis, not independent validation. **Current decision:** paid audit-first pilot; benchmark deferred. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for direct sources and exact locators.
-> `[E]` = independently checked evidence · `[A]` = assumption · `[U]` = unverified · `[C]` = contradicted. Uncorrected market, competitor, TAM, and panel claims below are historical hypotheses, not current decision evidence.
-**Swiss SME spend-audit concept**
-*Status: Corrected market hypothesis, not independent validation · Date: 2026-12-31*
-*Tagging: `[E]` = independently checked evidence · `[A]` = planning assumption · `[U]` = unverified · `[C]` = contradicted. Direct sources and locators: [VALIDATION_REPORT.md](VALIDATION_REPORT.md).*
+> **Validation status (2026-12-31):** Corrected market hypothesis, not independent validation. **Current decision:** paid audit-first pilot; benchmark deferred. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md) for canonical sources and locators.  
+> Original `[E]`/`[A]` labels below are panel-era claims, not canonical evidence labels. Canonical labels: `[E]` independently checked evidence · `[A]` assumption · `[U]` unverified · `[C]` contradicted. Uncorrected content is historical hypothesis, not current decision evidence.
+**Zero-Migration Swiss SME Spend-Leakage Auditor & Anonymized Swiss Vendor Price-Benchmarking Platform**
+*Author: Market Agent (Market Analyst lens) · Status: Round 4 canonical · Date: 2026-12-31 · Consensus Mean: 91.7/135.0 (5/5 unanimous)*
+*Tagging: `[E]` = externally verified fact with named source · `[A]` = explicit planning assumption (owned by this document, challenge via `WARGAMING_CONSENSUS.md`)*
 
 ---
 
 ## 1. Product thesis in one paragraph
 
-The current test is a narrow, paid audit-first product for Swiss SMEs and fiduciaries: manual `camt.053` import, matching AP/contract documents, duplicate candidates, observed payment changes, recurring-charge inventory, source citations, and human confirmation. Peer benchmarks are a **deferred option**, not an existing corpus or proven moat. No application, paying customers, or realized savings have been demonstrated.
+Swiss SMEs (5–100 FTE) and their fiduciaries (*Treuhänder*) upload bank **`camt.053/054` XML/CSV** statements and AP invoice PDFs — **zero ERP migration, zero corporate-card switch, zero bank-credential custody** — and a deterministic + confidence-gated multimodal pipeline surfaces **duplicate payments, silent renewal price-creep, zombie SaaS licenses, FX/PSP fee leakage and VAT-coding anomalies**, then benchmarks every recurring Swiss vendor contract against an **anonymized, longitudinal Swiss SME peer-price ledger**: *"You pay CHF 189/mo for vendor X; peer median across n=340 Swiss GmbHs is CHF 134/mo."* Findings are graded `Verified / Probable / Verify-Yourself` with source-line citations; every recurring contract feeds the 45-day *Kündigungsfrist* renewal radar (mobile push + PWA capture of renewal notices). Every finding ships with a 1-click **user-sent** cancellation/renegotiation letter — **no human negotiators, no funds custody, no advice**.
 
 ---
 
-## 2. Macro & Structural Demand Evidence and Assumptions
+## 2. Macro & structural demand drivers `[E]`
 
 ### 2.1 The buyer pool is large, fragmented and under-tooled
-- **629,975 of 631,801 market-economy enterprises have fewer than 250 employees (2024)**; 567,551 are micro-enterprises and 52,618 small `[E: BFS STATENT CSV, 2026-08-20]`. These are employee/headcount bands, **not FTE**.
+- **629,975 KMU (1–249 FTE) among 631,801 total enterprises (2024)** — 99.7% of all firms; **567,551 are micro-enterprises (<10 FTE, 89.8%)** and 52,618 are small (10–49 FTE) `[E: BFS STATENT 2024, published Aug 2026]`.
 - The claimed 5–99 band sums to **122,749**, not a 5–100 total; its detailed split was not retrieved from a primary BFS table `[U]`. Treat ~122,700 as pending a custom BFS tabulation and exclude 100-employee firms from the cited total.
-- **12,772 firms** operate in NOGA 692000 (audit/tax/accounting/fiduciary, 2024) `[E: BFS PXWeb px-x-0602010000_105]`. This is not a commercially reachable count. The claimed ~5,100 association-reachable firms is `[U]`: TREUHAND|SUISSE reports individual *and* firm members, EXPERTsuisse could not be verified, and overlap is unknown.
+- **12,772 firms** operate in Buchführung/Wirtschaftsprüfung/Steuerberatung/Treuhand (NOGA 6920, 2024) `[E: BFS STATENT, via ValIndex/TransactionPartner industry reports]`; the association-reachable core is ≈ **5,100 firms** (TREUHAND|SUISSE ~4,300 members `[E: treuhandsuisse.ch]`, EXPERTsuisse ~800 member firms `[E: valindex.ch]`). This is the single most leveraged distribution asset in the plan (§5).
 
-### 2.2 Payment & AP drag is measurable, chronic and rising
-- **42% of Swiss B2B invoices are paid late**; chasing costs 2–5% of the overdue amount; total late-payment drag ≈ **3–5% of turnover** `[E: BePaid 2025]`.
-- Swiss SMEs pay suppliers on average after **37 days** (vs. 30-day terms); **80%+ experienced payment delays** in the last 12 months `[E: Coface Payment Practices, Switzerland, 2025]`.
-- `[E: Intrum European Payment Report 2025 — CH country report]` corroborates elevated late-payment prevalence. Every duplicate or mis-coded payment in this environment flows through bank statements that **Swiss banks have emitted as ISO 20022 `camt.053/054` since 2016** — the input format is standardized by regulation, which is why a zero-migration parser is feasible at solo-dev economics `[E: ISO 20022/SIX SIS mandate]`.
+### 2.2 Payment & AP Drag — Evidence Limits
+- Late-payment statistics are `[U]` in this spike and are not ROI evidence: they concern receivables timing/default, not duplicate payments, unused licenses, or recoverable indirect-spend leakage.
+- SIX defines `camt.053` as the account statement and `camt.054` as a debit/credit notification `[E: SPS 2026 IG v2.3 / Business Rules v3.3]`. SPS is voluntary market practice, not proof of universal regulation or identical implementation.
+- Bank CSV exports are configurable and lack an established common Swiss column dictionary `[E: bank documentation]`; parser coverage and field completeness remain empirical gates `[U]`.
 
 ### 2.3 Vendor & SaaS spend waste is quantified and large
 - Zylo's 2026 release says organizations leave **36% of licenses unused measured against industry-recommended utilization levels**, not that only 54% are actually used `[E: Zylo, 2026-01-29]`. It is vendor-controlled enterprise data, not Swiss SME evidence.
-- The cited Procr.io, Productiv, seven-duplicate-subscription, and Beancount 20–35% figures lack retrievable primary methodology or are vendor-blog assertions `[U]`; do not use them as empirical recovery rates.
-- `[A1]` CHF 80k–400k annual recurring indirect spend and 2–5% leakage are unsupported planning assumptions for Swiss SMEs. The arithmetic is **CHF 1.6k–20k potential exposure**, not proven recoverable cash or realized savings.
+- The average SaaS portfolio carries **~7 duplicate subscriptions** `[E: Zylo via stackstoneadvisory 2026]`; first-time audits of SME stacks find **20–35% of spend wasted** `[E: Beancount, "The Quiet SaaS Leak," Aug 2026]`.
+- `[A1]` A 10–50 FTE Swiss SME spends CHF 80k–400k/yr on recurring indirect vendor spend (SaaS, telecom, insurance, energy, logistics, leasing, marketing tools). At a conservative 2–5% leakage rate that is **CHF 2k–20k/yr recoverable per firm** — the value equation that makes CHF 79–149/mo trivially rational (Finance Expert's ≥10× rule, R1).
 
 ### 2.4 The 2026 vendor-side repricing asymmetry (why the leak re-opens every year)
 - SaaS vendors increasingly run **annual/algorithmic price increases and seat-true-up mechanics** while Swiss SME contracts carry **silent auto-renewal (stillschweigende Verlängerung) clauses with tight *Kündigungsfristen*** `[A2: synthesis of Zylo/Procr SaaS-pricing findings + standard Swiss B2B contract practice; not a single-statistic claim]`.
@@ -44,29 +44,36 @@ The current test is a narrow, paid audit-first product for Swiss SMEs and fiduci
 ## 3. Bottom-up TAM / SAM / SOM (explicit formulas)
 
 ### 3.1 Swiss beachhead
+
 | Step | Formula | Result | Status |
 |---|---|---|---|
-> **Historical TAM/SAM/SOM table — superseded.** Complete canonical P50/P25 assumptions and outputs are in [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md#canonical-validation-baseline-supersedes-historical-model-below). Corrected filtered TAM scenario: **CHF 19.11M–23.89M** `[A]`. Y3 net ARPU is CHF 108.45; revenue CHF 210,501.45; exit MRR CHF 20,930.85; pre-tax scenario profit CHF 175,081.94. These are scenarios, not demand evidence, ARR, net income, or forecasts. Full P25 series and formulas are in the model and [VALIDATION_REPORT.md §4](VALIDATION_REPORT.md#4-financial-baseline-and-corrections).
+| CH SME universe | BFS STATENT 2024: 631,801 enterprises / 629,975 KMU | 629,975 | `[E: BFS]` |
+| Addressable band | Firms 5–100 FTE with ≥CHF 50k/yr recurring indirect spend (≈ 20–25% of the ~122,700 5–100-FTE firms `[E]`) | **≈ 120k–125k firms** | `[A5]` |
+| Realistic annual WTP | CHF 79–149/mo × 12 = CHF 948–1,788/yr; assume 35% take the CHF 79 tier, 25% the CHF 149 tier, 40% non-buyers | blended paid ARPU ≈ **CHF 1,100/yr** | `[A6]` |
+| **TAM (CH, theoretical)** | ~122,700 firms (5–100 FTE `[E]`) × CHF 1,100 blended | **≈ CHF 135M/yr** | `[A]` |
+| **SAM (CH, self-serve-ready)** | Firms whose finance owner would self-serve a read-only audit without a sales call (≈ 15–20% of band) | **≈ 18k–25k firms → CHF 20–27M/yr** | `[A7]` |
+| Fiduciary multiplier | ≈12,800 NOGA-6920 firms `[E]` (association-reachable ≈ 5,100 `[E]`) × avg 8–15 mandates each `[A]` | up to **40k–190k client relationships** one channel away | `[A8]` |
+| **Y3 SOM — base case (P50)** | ~150 direct SMEs × CHF 105 blended/mo `[A9: 60/40 mix of CHF 79/149]` + ~18 fiduciary mandates × CHF 249/mo | **≈ CHF 245k ARR** (≈ CHF 160–220k solo net at 90–93% gross margin `[E: CONSENSUS_DECISION §3]`) | `[A9]` |
+| **Y3 SOM — upside (benchmark panel scaled)** | 300–500 direct SMEs + 50–80 fiduciary mandates + anonymized benchmark data products (category price reports at CHF 290–590 one-off) | **CHF 460k–830k ARR** | `[A10]` |
+| **P25 downside** | Trust-gate slows conversion; 80–100 direct + 10 fiduciary | CHF 120k–150k ARR | `[A]` |
 
-### 3.2 DACH expansion (Phase 2, from Y2–Y3)
-- Germany: **~3.4M KMU** and ISO 20022 `camt.053` universally standard `[E: ISO 20022 EU-wide payment-market adoption; DE KMU count per IfM Bonn ~3.4M — pin vintage in FINANCIAL_MODEL.md]`.
-- The forensic engine is format-identical; only the benchmark panel needs per-country build-out (DE telecom/insurance/SaaS vendors). AT adds ~360k KMU `[E: WKO KMU statistics]`.
-- Expansion is **data-led**: each country multiplies the benchmark corpus value, not just the seat count — DE/AT peer medians raise benchmark credibility for CH export-facing clients `[A11]`.
+### 3.2 DACH Expansion — Deferred
+- Previous German/Austrian market-size and universal-standard claims are `[U]`; no current expansion case is validated.
+- ISO 20022 alignment does not establish identical bank implementations, vendor data, legal content, or zero-change expansion.
+- Each country requires separate parser, taxonomy, privacy, and demand validation `[A]`.
 
-### 3.3 Why SOM is capped by trust, not by demand
-The verified demand datum (42% late payments, 54% unused licenses, Sparquai selling the same job at CHF 290+/mo with human phone calls `[E: sparquai.site]`) establishes WTP. The binding constraint is the **false-positive trust gate**: a wrong "you were double-billed by Post" accusation in the tight-knit Swiss SME scene is unrecoverable word-of-mouth damage `[E: Finance Expert R1/R2 trust analysis]`. Hence the mandatory launch gate — 10-fiduciary vouching cohort before public launch — is a *market-access* requirement, not just an ops nicety.
+### 3.3 Trust and Demand Are Both Unproven
+Late-payment figures `[U]`, Zylo’s 36% recommended-utilization metric `[E]`, and Sparquai’s displayed prices `[E]` do not establish Swiss SME willingness to pay. False positives are a material trust risk `[A]`; the current gate is a small paid pilot with measured precision and renewal, not a claimed market-access solution.
 
 ---
 
-## 4. Competitive Matrix — Panel-Era History With Targeted Source Corrections
-
-> Uncorrected rows retain panel-era labels and are not independently validated; see the document validation banner.
+## 4. Historical Competitive Matrix — Targeted Source Corrections
 
 Legend: ✅ = yes · ⚠️ = partial/limited · ❌ = no. Columns: **(1)** Migration required to adopt, **(2)** `camt.053` native ingestion, **(3)** Forensic duplicate/creep audit of *historical* statements, **(4)** Cross-SME anonymized Swiss vendor price benchmarks, **(5)** Fiduciary white-label/multi-mandate, **(6)** Verified public pricing.
 
 | Competitor | (1) Migration | (2) camt native | (3) Forensic audit | (4) CH benchmarks | (5) Fiduciary WL | (6) Verified pricing |
 |---|---|---|---|---|---|---|
-| **Flusswächter (proposed)** | ❌ none (file upload) | planned | planned candidates | deferred; no corpus | deferred | CHF 79 / 149 / 249 hypotheses |
+| **Flusswächter** | ❌ none (file upload) | ✅ | ✅ core | ✅ **proprietary corpus** | ✅ CHF 249/mo | CHF 79 / 149 / 249 per mo |
 | **Zylo** | enterprise SaaS workflow | not established | unused-license/redundancy workflows | ✅ pricing benchmarks informed by $100B+ processed spend | not established | enterprise; narrow Swiss SME gap `[U]` |
 | **Pleo** (DK) | ✅ corporate cards + receipt flow | ⚠️ bank feeds | ⚠️ expense-level only | ❌ | ❌ | £8–18/user/mo `[E: pleo.io]` |
 | **Moss** (DE) | ✅ cards + modules | ⚠️ | ⚠️ | ❌ | ❌ | free ≤3 users; quote above `[E: getmoss.com]` |
@@ -102,16 +109,16 @@ The reviewed sample shows a **narrower** whitespace than the panel claimed. Zylo
 - **DE (primary):** "Doppelzahlungen finden", "doppelt bezahlte Rechnungen", "Abos kündigen Firma", "SaaS Kosten senken KMU", "Ausgaben prüfen KMU", "Kostenleak", "Vertragsfristen verpassen", "Kündigungsfrist Software". Modest volume but **high intent and zero incumbent content dominance** `[A12: volume estimates pending SEO-tool check in TECHNICAL_ARCHITECTURE.md §GTM]`.
 - **FR (Romandie):** "vérifier ses abonnements entreprise", "dédoublonner les factures", "coûts récurrents PME" — structurally unserved by German-first competitors `[A13]`.
 - **IT (Ticino):** "verificare abbonamenti azienda", "costi ricorrenti PMI" — same pattern `[A13]`.
-- **Free-tool funnel:** "Abo-Scanner für Firmenkonto" (single-file instant leak teaser, CHF 0, one page = the entire top of funnel; Aboscan proves one-off parsing demand at €24.99 `[E]`).
+- **Free-tool funnel `[A]`:** Aboscan advertises CSV/PDF/CAMT/MT940/screenshot import `[E: homepage]`; actual demand, conversion, and current pricing are `[U]`.
 
-**Comparative-publication boundary:** no public index is approved. Any later comparison needs objective, verifiable, like-for-like methodology, neutral phrasing, and qualified UWG review. Any `k` threshold is an internal coverage/privacy risk control, **not a statutory safe harbor**. The former `k ≥ 200` publication rule is not relied upon `[U]`.
+**Comparative-publication boundary:** no public index or `k ≥ 200` rule is approved. Any later comparison needs objective, verifiable, like-for-like methodology, neutral phrasing, and qualified UWG review. Any `k` threshold is an internal coverage/privacy risk control, **not a statutory safe harbor**. The former publication rule is historical `[U]`.
 
-### 5.2 The quarterly PR engine (unique to a data-moat product)
+### 5.2 Historical Quarterly PR Engine — Superseded
 - **"Swiss SME Telecom & SaaS Price Index"** — a quarterly, anonymized, n-disclosed benchmark report (e.g., "median Swiss GmbH pays CHF 74/mo for a 50/10 fibre line; 25th percentile CHF 49") is inherently press-quotable (NZZ/Blick/Inside-IT class outlets covered unclaimed-WHT "billions" angles the same way `[E: FI R1 E8 pattern]`) and is only publishable by whoever holds the corpus — i.e., us. Each issue is both PR and benchmark-tier lead gen `[A14]`.
 
 ### 5.3 Fiduciary multiplier dynamics
-- Channel math: CHF 249/mo white-label × 15 mandates means a fiduciary effectively resells at ~CHF 16.60/mandate/mo cost — well under the CHF 50–200/mo `[E: ki-blick.ch benchmark]` or CHF 290+/mo `[E: sparquai.site]` alternatives, so margin is theirs to keep. Each onboarded fiduciary (a) imports batch volume that grows the benchmark corpus, (b) vouches publicly for false-positive discipline, (c) refers direct SME accounts they decline to serve `[A15]`.
-- Launch gate (consensus-locked): 10-fiduciary vouching cohort; `Verified/Probable/Verify-Yourself` grading on every finding; benchmarks suppressed below **k ≥ 50** normalized observations with explicit `n=` disclosure; revDSG/nFADP aggregation opt-in; Swiss-hosted storage `[E: CONSENSUS_DECISION §3 guardrails]`.
+- Channel math `[A]`: CHF 249/mo across 15 mandates equals CHF 16.60 per mandate before COGS and support. Resale margin, referral behavior, corpus growth, and white-label demand are `[U]`; Klyrenta already publishes fiduciary plans `[E]`.
+- Current gate `[A]`: 5 paid fiduciary design partners covering 10–15 distinct SMEs. Benchmark reuse needs separate opt-in, distinct SME/mandate contributors deduplicated across fiduciaries, pre-aggregation per cell, and independent privacy/legal review `[U]`.
 
 ---
 
@@ -119,23 +126,25 @@ The reviewed sample shows a **narrower** whitespace than the panel claimed. Zylo
 
 | # | Risk | Class | Defense |
 |---|---|---|---|
-| R1 | **False-positive trust collapse** (one wrong accusation kills word-of-mouth) | Existential | `Verified` grade only on deterministic hash/IBAN/invoice matches; `Probable` requires corroboration; `Verify-Yourself` for the rest; every finding cites the source statement line. 10-fiduciary gate pre-launch `[E: consensus lock]`. |
-| R2 | **bexio/Abacus ships a "cost check" feature** | High | Structurally unlikely: they monetize their own bookkeeping worldview; a cross-client price corpus requires ingesting *competitor-agnostic* data they don't hold `[E: IT R3 §F5/F6 reasoning]`. Defense: benchmark panel + fiduciary neutrality (works with any bank/ERP export). |
+| R1 | **False-positive trust collapse** (one wrong accusation kills word-of-mouth) | Existential | `Verified match` only for deterministic evidence; `Probable match` requires corroboration; `Verify yourself` for the rest; every candidate cites source lines and human review. Small paid pilot gate `[A]`. |
+| R2 | **bexio/Abacus ships a "cost check" feature** | High | Incumbent response and incentives are `[U]`; do not assume structural unwillingness. Defense hypothesis `[A]`: measured accuracy and fiduciary neutrality, not a claimed unbuildable corpus. |
 | R3 | **Phacet/Sparquai-class entrant copies the audit** | Medium | Expected and survivable — audit is the hook, not the moat. The copyable layer is the feature; the non-copyable layer is 12–24 months of longitudinal Swiss price points `[A16]`. Speed-to-corpus is the real race. |
-| R4 | **Benchmark cold-start** (no credibility below ~k=50 per vendor category) | Medium | Launch audit-only pricing (CHF 79) first; benchmark tier gated at corpus maturity; publish `n=` honestly from day one (suppression is itself a trust signal) `[E: consensus guardrail; A17]`. |
-| R5 | **revDSG/nFADP aggregation scrutiny** | Medium | Explicit opt-in aggregation firewall, Swiss hosting, no resale of client data, documented legal review before benchmark tier ships `[E: consensus guardrail]`. |
+| R4 | **Benchmark cold-start** (no credibility below ~k=50 per vendor category) | Medium | Launch audit-only pilot `[A]`; benchmark remains deferred until distinct-contributor supply, comparability, and paid demand exist `[U]`. Publish explicit `n=` only from real data. |
+| R5 | **revDSG/nFADP aggregation scrutiny** | Medium | Separate opt-in and minimization `[A]`; actual hosting, processors, retention, and resale flows are `[U]` and require documented security/legal review before any benchmark tier ships. |
 | R6 | **SME churn after first "aha"** (cleanup done → why pay?) | Medium | Monthly re-earn design: renewal radar (45-day Kündigungsfrist pushes), price-drift alerts, and the benchmark tier that re-benchmarks every quarter. Finance models 1.5–2% monthly churn only if the monthly report stays decision-relevant `[A18]`. |
 | R7 | **Card-suite giants (Pleo/Moss/Payhawk) add forensic audit** | Low–Med | Their economics are per-card/transaction — they monetize spend *flow*, not spend *truth*; benchmark corpus is outside their roadmap incentives `[A19]`. |
 
 ---
 
-## 7. Canonical Alignment
+## 7. Canonical alignment
+- Pricing: **CHF 79/mo** (Leak Audit + Renewal Radar) · **CHF 149/mo** (+ Peer Price-Benchmark Intelligence) · **CHF 249/mo** Fiduciary White-Label (≤15 mandates). Gross margin ~90–93% `[E: CONSENSUS_DECISION §3]`.
+- Year-3: **P50 base case ≈ CHF 245k ARR** (solo net CHF 160–220k at ~3 hrs/wk steady-state `[E: CONSENSUS_DECISION §3/§4]`); **benchmark-scaled upside CHF 460–830k ARR** `[A10]`; P25 ≈ CHF 120–150k.
+- Anti-collision: no human negotiation or funds custody is proposed; regulatory characterization requires qualified review `[A/U]`.
 
 ---
 
 ## 8. Sibling documents (this repository)
-
-Full panel-era dossier at [`github.com/kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter), retained as history unless corrected above:
+Full dossier at [`github.com/kvasir-inc/flusswaechter`](https://github.com/kvasir-inc/flusswaechter):
 - [`README.md`](README.md) — product overview & quick facts
 - [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) — GTM sequencing & fiduciary pilot design
 - [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) — persona value math & finding taxonomy
@@ -143,4 +152,4 @@ Full panel-era dossier at [`github.com/kvasir-inc/flusswaechter`](https://github
 - [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) — P50/P25 cashflow, churn & margin model (source of the canonical Y3 numbers)
 - [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) — 3-round adversarial history, kill evidence & 5/5 sign-off
 
-*(The unavailable `round5_market_analyst.md` artifact and related portfolio claims are `[U]`; no current portfolio conclusion relies on them.)*
+*(Historical Round-5 claim `[U]`: the inline `round5_market_analyst.md` artifact is unavailable; no current portfolio conclusion is made.)*

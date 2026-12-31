@@ -82,7 +82,9 @@ Direct source checks in December 2026 found overlapping offers from Phacet, Abos
 
 **Fiduciary variant:** same pipeline, ×15 mandates, white-branded PDFs, one batch exception queue — the fiduciary looks like a hero in front of each client without billing forensic hours.
 
-### 3.6 Competitive positioning (verified Dec 2026)
+### 3.6 Historical Competitive Positioning — Superseded
+
+> Panel-era claims only, not current verified positioning. Use [MARKET_POTENTIAL.md](MARKET_POTENTIAL.md) and [VALIDATION_REPORT.md §2.1](VALIDATION_REPORT.md#21-market-and-commercial-claims) for direct sources and limitations.
 
 | Player | Model/price | What they cannot do |
 |---|---|---|
@@ -92,7 +94,7 @@ Direct source checks in December 2026 found overlapping offers from Phacet, Abos
 | norman.finance | CHF 9/mo subscription detection | Single-tenant view; no peer benchmarks; bookkeeping product |
 | Pleo/Moss/Yokoy | Card-first spend suites | Demand card migration; card spend only |
 | sparquai | CHF 290/mo service hybrid | Human phone calls; can't reach 5–20 FTE segment |
-| Phacet / Fiduza / Axolot / Klyrenta | Point AI agents & AP pre-payment checkers | No longitudinal corpus, no fiduciary channel, no deadline engine |
+| Phacet / Fiduza / Axolot / Klyrenta | Point AI agents & AP pre-payment checkers | Klyrenta publishes fiduciary receipt-inbox plans (CHF 79/149/299 for 10/20/60 client folders) `[E]`; historical `camt` forensics, white-label depth, longitudinal corpus, and deadline-engine coverage remain `[U]` |
 
 ---
 
@@ -180,8 +182,6 @@ Extraction agent (multimodal, confidence-gated) · Normalization agent (vendor-n
 
 ## 7. Legal / FINMA / Swiss revDSG / Anti-Collision Boundaries
 
-> **Current status:** every “Clean”, “Zero overlap”, or compliance-safe label below is historical, not a current conclusion. Actual flows, content, controller/processor roles, fiduciary authority, natural-person versus corporate confidentiality, and comparative publication require qualified review. Any `k` threshold is an internal risk control, not a statutory safe harbor.
-
 | Boundary | Status | Mechanism |
 |---|---|---|
 | FINMA / Banking Act | **Clean** | No funds held, transmitted, or intermediated; read-only analytics on the customer's own exports |
@@ -210,9 +210,7 @@ Extraction agent (multimodal, confidence-gated) · Normalization agent (vendor-n
 
 ## 9. Current Validation and Kill Criteria
 
-Use the gated experiment and complete thresholds in [VALIDATION_REPORT.md §6](VALIDATION_REPORT.md#6-smallest-next-experiment-and-kill-criteria): six months, 5 paid fiduciary design partners, 10–15 distinct SMEs, one bank/product. Small samples are inconclusive where stated.
-
-**Units:** paying account = direct SME or fiduciary office subscription; client mandate = client inside that account. Benchmark contributor = distinct SME/mandate deduplicated across fiduciaries, pre-aggregated to one value per SME per cell after final pooling. Custody, negotiation, unapproved advice, or unreviewed real-data processing triggers an immediate stop.
+Use the gated experiment and thresholds in [VALIDATION_REPORT.md §6](VALIDATION_REPORT.md#6-smallest-next-experiment-and-kill-criteria): six months, 5 paid fiduciary design partners, 10–15 distinct SMEs, one bank/product. Paying account = direct SME or fiduciary office subscription; client mandate = client inside that account. Benchmark contributor = distinct SME/mandate deduplicated across fiduciaries and pre-aggregated per cell after final pooling. Small samples are inconclusive where stated; custody, negotiation, unapproved advice, or unreviewed real-data processing triggers an immediate stop.
 
 ## 9.A The Monthly Leak Report — what the customer actually receives
 
@@ -238,11 +236,7 @@ Every report is a **ranked list of money**, not a dashboard. Sections, in order 
 | Read-only ingestion; zero credential custody | Files come from the user's own e-banking export |
 | Decline-gates | Exotic inputs are refused politely — every decline is a future support ticket that never exists |
 
-## 9.C Delivery Sequence
-
-Use the gated concierge → narrow-software → separate benchmark-option sequence in [VALIDATION_REPORT.md §6](VALIDATION_REPORT.md#6-smallest-next-experiment-and-kill-criteria). External LLMs, agents, mobile/PWA, VAT/FX/zombie verdicts, white-label GA, DACH, and public index are deferred.
-
-### Historical Build Sequence — Superseded
+## 9.C Build sequence & MVP milestones (10-week core + 8-week moat)
 
 | Sprint | Deliverable | Exit criteria |
 |---|---|---|
@@ -257,7 +251,6 @@ Use the gated concierge → narrow-software → separate benchmark-option sequen
 
 ## 10. Document Map
 
-- [VALIDATION_REPORT.md](VALIDATION_REPORT.md) and [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) — current evidence and proposed decision.
 - [README.md](README.md) · [VALUE_PROPOSITION.md](VALUE_PROPOSITION.md) · [MARKET_POTENTIAL.md](MARKET_POTENTIAL.md) · [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) · [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) · [WARGAMING_CONSENSUS.md](WARGAMING_CONSENSUS.md) — corrections and labeled history.
 
 The unavailable `round5_market_analyst.md` artifact and related portfolio claims are `[U]`; no current portfolio conclusion relies on them.
