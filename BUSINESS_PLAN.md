@@ -26,10 +26,10 @@
 ## 2. Problem & Market Timing
 
 ### 2.1 Pain Evidence and Hypotheses
-- 42% of Swiss B2B invoices are overdue; late-payment drag is 3–5% of turnover; Swiss SMEs pay suppliers after ~37 days (Atradius/Coface 2025).
+- Late-payment statistics are `[U]` in this spike and are not ROI evidence: they concern receivables timing/default, not duplicate payments, unused licenses, or recoverable indirect-spend leakage.
 - Zylo reports **36% unused licenses against industry-recommended utilization**, not 54% actual usage; it is vendor-controlled enterprise evidence, not Swiss SME evidence `[E]`. Other cited recovery percentages lack retrievable methodology `[U]`.
 - CHF 80k–400k recurring spend and 2–5% leakage are **[A]**. Arithmetic gives CHF 1.6k–20k potential exposure, not proven recoverable cash or a provable return.
-- *Treuhänder* report leakage findings as a routine value-add they currently do by hand — at an assumed CHF 150–250/hr of junior time `[A]`.
+- Fiduciary demand, current manual effort, and CHF 150–250/hr value are `[A/U]` until interviewed and observed.
 
 ### 2.2 Why Now — Evidence and Hypotheses
 1. **ISO 20022 provides a useful common message family `[E]`:** SIX defines `camt.053` and `camt.054`, but field optionality, delivery frequency, bank implementation, and CSV exports vary. Coverage and completeness must be tested per bank/product.
@@ -37,7 +37,7 @@
 3. **SaaS sprawl and 2026 price volatility are `[A/U]`:** the 30–50+ tool count and recurring-drift rate were not independently measured for the target segment.
 4. **Fiduciary margin pressure and white-label demand are `[U]`:** the paid pilot must test actual interest, workload, and willingness to pay.
 
-### 2.3 The competitive gap (Round 3 kill-screen survivorship)
+### 2.3 Competitive Evidence and Limits
 Direct source checks in December 2026 found overlapping offers from Phacet, Aboscan, Klyrenta, Sparquai, and Zylo. Zylo advertises pricing benchmarks; Klyrenta publishes fiduciary plans; Phacet advertises historical invoice anomaly checks; Aboscan imports CAMT and detects price/deadline changes. Accounty's claimed price/capabilities could not be independently retrieved. The narrow Swiss SME benchmark gap is **[U]**, not a proven empty field; see [VALIDATION_REPORT.md §2.1](VALIDATION_REPORT.md#21-market-and-commercial-claims).
 
 ---
