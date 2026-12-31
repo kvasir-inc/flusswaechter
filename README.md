@@ -27,6 +27,97 @@ Switzerland has ~660,000 SMEs; 89.8% have **no accounting department** — the o
 | **3. Mobile Renewal Radar** | Snap a vendor renewal notice or invoice with your phone; the PWA reads the price change, new term, and notice deadline — then alerts you **45 days before every *Kündigungsfrist*** (cancellation window). 1-click cancellation/renegotiation **letter templates the user sends themselves**. | The year-round retention anchor. The audit pays for itself in month 1; the radar keeps earning every quarter when drift returns — the exact re-earn mechanism that killed one-and-done competitors. |
 | **4. Fiduciary White-Label Channel** | *Treuhänder* run up to 15 client mandates under their own brand, with white-label PDF leak reports. | The highest-ARPU, lowest-CAC distribution route in Swiss SME software — and the channel incumbents won't copy quickly. Seeded corpus anonymizes across fiduciary books. |
 
+## System & Business Schemas
+
+### 1. High-Level Logical Architecture
+
+Pure cloud-native SaaS hosted in Switzerland (`revDSG` / `nFADP` aligned), combining a deterministic calculation core (~90% of runtime) with a stateless background AI-agent shell (~10% extraction, canonicalization, and support).
+
+<!-- GitHub Mermaid target: v12.3.0 (checked 2026-12-22; baseline) -->
+```mermaid
+flowchart TB
+    subgraph Clients["Client Surfaces (DE / FR / IT / EN)"]
+        WebApp(["SME Web Dashboard"])
+        MobilePWA(["Mobile PWA (Renewal Camera & Push)"])
+        FidPortal(["Treuhand White-Label Portal"])
+    end
+
+    subgraph CloudCH["Swiss Cloud SaaS Core (Serverless / Scale-to-Zero)"]
+        Gateway["HTTPS API & Auth Gateway"]
+        Ingest["Confidence-Gated Ingestion Queue (camt.053 XML / CSV / AP PDF)"]
+        DetCore["Deterministic Audit Engine (Exact CHF Math, Duplicate Hashes, Creep & VAT Rules)"]
+        BenchEngine["Peer Benchmark Query & k-Anonymity Gate (50+ Peer Floor)"]
+        AgentFleet["4 Autonomous Background Agents (Vendor SKU Match, Parser Heal, L10n, Tier-1 Support)"]
+    end
+
+    subgraph DataCH["Swiss Data Layer (revDSG Isolated)"]
+        Vault[("Encrypted Document Vault (CH Object Storage)")]
+        TenantDB[("Tenant Ledger DB (Row-Level Isolated Postgres)")]
+        BenchDB[("Anonymized Benchmark MV (Normalized Aggregates Only)")]
+    end
+
+    subgraph ExtServices["Stateless External Cloud APIs"]
+        ZDRLLM["Zero-Retention Vision & LLM API (OCR & Entity Extraction Only)"]
+        Paddle["Paddle MoR & TWINT (Subscriptions & Swiss/EU VAT)"]
+    end
+
+    WebApp -->|HTTPS| Gateway
+    MobilePWA -->|HTTPS| Gateway
+    FidPortal -->|HTTPS| Gateway
+    Gateway --> Ingest
+    Paddle -->|Billing Webhooks| Gateway
+    Ingest --> Vault
+    Ingest -->|"OCR / Parse (No CHF Math)"| ZDRLLM
+    ZDRLLM -->|Structured JSON| Ingest
+    Ingest --> DetCore
+    DetCore --> TenantDB
+    TenantDB -->|"Opt-In HMAC Normalized Rows"| BenchEngine
+    BenchDB -->|Peer Percentiles| BenchEngine
+    BenchEngine -->|Aggregated Observations| BenchDB
+    BenchEngine -->|"Ranked Leak Report + Templates"| Gateway
+    AgentFleet -.->|"Async Upkeep (Under 3.5 hrs/wk Ops)"| Ingest
+    AgentFleet -.->|"Vendor Taxonomy Updates"| BenchDB
+```
+
+### 2. High-Level Business Process
+
+End-to-end self-serve B2B and fiduciary (*Treuhänder*) lifecycle — zero ERP migration, zero bank credential storage, zero human negotiation, and monthly recurring value regeneration.
+
+<!-- GitHub Mermaid target: v12.3.0 (checked 2026-12-22; baseline) -->
+```mermaid
+flowchart LR
+    subgraph P1["1. Zero-Touch Acquisition"]
+        PreCheck(["SME or Treuhand Drops 1-Month camt.053"]) --> Teaser["Instant Free Leak Count & CHF Band"]
+        Teaser -->|"Self-Serve Checkout (Paddle / TWINT)"| Sub["Active Subscription (CHF 79 / 149 / 249 per mo)"]
+    end
+
+    subgraph P2["2. Zero-Migration Intake"]
+        Sub --> Upload["Upload camt.053 + AP PDFs or Snap Contract on Mobile PWA"]
+        Upload --> Gate{"Extraction Confidence 93%+?"}
+        Gate -->|Yes| Canon["Canonical Ledger Entries"]
+        Gate -->|No| Digest["Batched Monthly Digest (Max 3 Clarifications)"]
+        Digest --> Canon
+    end
+
+    subgraph P3["3. Forensic Audit & Flywheel"]
+        Canon --> Audit["Deterministic Duplicate, Price-Creep, Zombie & VAT Check"]
+        Canon -->|"If Opted In (Normalized)"| Pool[("Swiss Peer Price Corpus")]
+        Pool -->|"Enforce k=50 Floor & Show n"| Bench["Sector & Size Peer Percentile"]
+        Audit --> Grade["Grade Findings: Verified / Probable / Verify Yourself"]
+        Bench --> Grade
+    end
+
+    subgraph P4["4. Self-Serve Recovery & Retention"]
+        Grade --> Report["Monthly CHF Leak Report + White-Label PDF"]
+        Grade --> Radar["45-Day Kündigungsfrist Mobile Alert"]
+        Report --> Action["1-Click User-Sent Cancel / Renegotiate Letter"]
+        Radar --> Action
+        Action -->|"100% Savings Kept by Client"| Retain(["Next Month Statement & Quarterly Benchmark Refresh"])
+    end
+
+    Retain -.->|"Recurring Monthly Cycle"| Upload
+```
+
 ## Why AI Wrappers & Incumbents Can't Copy This
 
 1. **The report is prompt-derivable; the benchmark is not.** A competent fiduciary with ChatGPT can reproduce ~70% of the duplicate/creep findings from one export. Nobody — not OpenAI, not bexio — can synthesize an anonymized longitudinal peer-price ledger without a customer base that opted in. That's the moat.
@@ -113,7 +204,7 @@ Every report is a **ranked list of money**, not a dashboard:
 2. **Confidence-gated queues, not tickets.** Sub-threshold extractions batch into one monthly digest per user — the anti-"panic-support" pattern that kills solo SaaS.
 3. **Re-earn the fee every period.** Monthly leak-drift + quarterly benchmark refresh + 45-day *Kündigungsfrist* alerts. A month where the report says "all clear" is the *product working*, not churn risk.
 4. **Decline-gate the edge cases.** Exotic feeds and bespoke integrations are politely declined — the support swamp is avoided by refusing to enter it.
-5. **Counter-cyclical portfolio fit.** Flusswächter runs flat monthly all year and shares ~40% of its technical rails with `kvasir-inc/nebenkost` (which peaks Q1–Q2) — combined steady-state ~5–6 hrs/wk across both ventures.
+5. **Counter-cyclical portfolio fit.** Flusswächter runs flat monthly all year and shares ~40% of its technical rails with [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost) (which peaks Q1–Q2) — combined steady-state ~5–6 hrs/wk across both ventures.
 
 ## Roadmap Highlights
 
@@ -147,7 +238,7 @@ Nothing — it strengthens it. The fiduciary tier white-labels the output so you
 
 | File | Contents |
 |---|---|
-| [`README.md`](README.md) | This page — executive overview |
+| [`README.md`](README.md) | This page — executive overview & Mermaid architecture/process schemas |
 | [`BUSINESS_PLAN.md`](BUSINESS_PLAN.md) | Strategy, GTM, roadmap, risks |
 | [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) | Full Value Proposition Canvas (SME + Treuhänder), the <2-minute "Aha!", worked value math |
 | [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) | TAM/SAM/SOM, competitive teardown, demand evidence |
