@@ -14,7 +14,7 @@
 | Blended gross margin | 91.0% | 91.5% | 91.8% | 89.5% |
 | Fixed overhead (CHF) | 12,000 | 14,000 | 15,500 | 13,000 |
 | **Pre-tax founder profit (CHF)** | **~30,000** | **~130,000** | **~208,000** | **~73,500** |
-| After mandatory AHV/IV/EO (CHF) `[A]` | ~28,000 | ~123,000 | **~205,000** | **~75,000** |
+| After mandatory AHV/IV/EO — selbständigerwerbend, sinkende Beitragsskala 5.371–10.0% of profit `[E: BSV / ahv-iv.ch Merkblatt 2.02, Stand 1.1.2026]` | ~28,280 | ~117,700 | **~187,200** | ~66,300 |
 | Exit active accounts | 85 | 135 | 193 | 92 |
 | Annual churn | ~24% | ~18% | ~16% | ~28% |
 | Blended LTV:CAC | ~4.9x | ~6.5x | **~7.6x** | ~4.5x |
@@ -42,8 +42,8 @@ Bootstrap capital requirement: **< CHF 4,000** total pre-revenue (§7). Zero deb
 | **Sparquai** (CH) | **CHF 290/mo** (CHF 3,480/yr), human-assisted: "Wir rufen Sie an" — call-based register building `[E; sparquai.site, checked Dec 2026]` | Validates that Swiss SMEs pay ~CHF 3,500/yr for expense/subscription control *when a human calls them*. We sell the same outcome self-serve at 45–72% less, zero-touch — and our benchmark ledger is something no call-center model can build. |
 | **Pleo / Payhawk / Spendesk** | **CHF 150–500+/mo** `[E; published plan pages, 2026]` | Spend management requires migrating the company to their corporate cards/ERP rails — a high-friction, IT-approved switch. We require **zero migration, zero card switch, zero bank credentials**: read-only file upload of statements the SME already receives. |
 | **Accounty / bexio** | **CHF 29–65/mo** `[E; published pricing, 2026]` | Bookkeeping systems: they record what happened; they do not audit for leakage and have **no peer-price benchmark corpus** (they monetize their own bookkeeping worldview and will not benchmark their customers against each other). We sit on top of any of them. |
-| **Kostenradar** (DE) | On-premise tool, DE market | No Swiss vendor benchmarking, no SaaS renewal radar, no fiduciary channel; self-hosted CLI-era UX `[E; kostenradar.com]`. |
-| **Numezis** (CH) | ERP-attached anomaly detection via bLink/camt | Nearest structural threat: positioned for finance teams inside bexio/Abacus/Odoo; does not serve the vendor-neutral 5–100 FTE direct segment or produce peer benchmarks `[E; numezis.com]`. |
+| **Kostenradar** (DE) | On-premise tool, DE market | No Swiss vendor benchmarking, no SaaS renewal radar, no fiduciary channel; self-hosted/local-only (CSV, CAMT, MT940, PDF), demo-led with no published self-serve pricing `[E; kostenradar.com, checked Dec 2026]`. |
+| **Numezis** (CH, Geneva-hosted) | camt.052/053/054 + MT940 import and a **read-only bLink bank connection**; Bankabgleich/Autopilot reconciliation service (Platform ab CHF 99/company/mo) | Nearest structural threat on the ingestion/reconciliation layer; reconciliation-first worldview — no forensic leak audit, no cross-client peer benchmarks `[E; numezis.com + docs.numezis.com, checked Dec 2026]`. |
 
 **Pricing logic `[A]`:** The Audit tier is priced at 3.3–9x the *expected monthly recovered amount* for a typical 5–50 FTE Swiss SME with CHF 80k–400k/yr recurring vendor spend and a 2–5% leakage rate (CHF 130–1,600/mo recoverable; see `VALUE_PROPOSITION.md`). The Benchmark Pro tier monetizes the data asset that appreciates with scale — the only feature class that cannot be prompt-engineered (R3 wargame finding). Annual billing = 2 months free (−16.7% discount) in exchange for cash-up-front and one Paddle transaction instead of twelve.
 
@@ -62,7 +62,7 @@ Bootstrap capital requirement: **< CHF 4,000** total pre-revenue (§7). Zero deb
 | Swiss-hosted DB + object storage (variable slice; see fixed below) | 0.70 | 0.90 | 1.60 |
 | E-mail/push infrastructure (transactional) | 0.25 | 0.25 | 0.50 |
 | **Subtotal technical COGS** | **3.65** | **4.75** | **9.90** |
-| Paddle MoR fee: ~5% + CHF 0.50 per transaction, **absorbing global + Swiss VAT compliance/admin** `[A; Paddle published standard pricing]` | 4.45 (monthly) / 4.05 (annual-amortized) | 7.95 / 7.05 | 12.95 / 12.45 |
+| Paddle MoR fee: ~5% + **USD 0.50** (≈ CHF 0.40–0.45) per transaction, **absorbing global + Swiss VAT compliance/admin** `[E: paddle.com MSA §3.2(i) & pricing page, checked Dec 2026]`; annual B2B prepay could alternatively run over **Paddle Invoicing at 3.5%** (bank transfer) — upside not modeled | 4.45 (monthly) / 4.05 (annual-amortized) | 7.95 / 7.05 | 12.95 / 12.45 |
 | **Total COGS** | **8.10 (monthly) / 7.70 (annual)** | **12.70 / 11.80** | **22.85 / 22.35** |
 | **Gross margin** | **89.7–90.3%** | **91.5–92.1%** | **90.8%** |
 
@@ -142,8 +142,8 @@ The benchmark tier is not an upsell line-item — **it is the churn mechanism**:
 | **Gross profit** | 42,040 | 144,780 | **224,540** |
 | Fixed overhead (§7) | 12,000 | 14,000 | 15,500 |
 | **Pre-tax founder profit (Einzelfirma)** | **30,040** | **130,780** | **~208,000** |
-| Mandatory social contributions AHV/IV/EO (~6.4% on CHF 9,800–90,800 band + reduced marginal above; BVV pillar-2 voluntary excluded) `[A; SVA/ESTV 2026 parameters]` | ~2,300 | ~7,600 | **~9,200** |
-| **Founder net income (before personal income tax, canton-dependent)** | **~27,700** | **~123,200** | **~205,000** |
+| Mandatory social contributions AHV/IV/EO — selbständigerwerbend: **sinkende Beitragsskala 5.371–10.0% of profit** (max 10.0% above CHF ~60,500 profit; min. contribution CHF 530; ALV voluntary — excluded; BVV pillar-2 voluntary — excluded) `[E: BSV / ahv-iv.ch Merkblatt 2.02, Stand 1.1.2026]` | ~1,760 | ~13,080 | **~20,800** |
+| **Founder net income (before personal income tax, canton-dependent)** | **~28,280** | **~117,700** | **~187,200** |
 
 **Cash-flow note:** ~55% of accounts on annual prepay by Y3 → cash arrives before service (negative working capital); worst-month cash position stays positive from M4 onward `[A; modeled]`.
 
@@ -156,7 +156,8 @@ The benchmark tier is not an upsell line-item — **it is the churn mechanism**:
 | Revenue | 24,000 | 62,000 | 96,800 |
 | Gross profit (89.5%) | 21,400 | 55,200 | 86,700 |
 | Fixed overhead | 12,000 | 13,000 | 13,000 |
-| **Founder net income** | **~7,000** | **~38,000** | **~73,500 → ~75,000 post-AHV** |
+| **Pre-tax founder profit** | ~9,400 | ~42,200 | ~73,700 |
+| **Founder net income (after AHV/IV/EO at the BSV sliding scale)** | **~8,870** | **~39,260** | **~66,330** |
 
 Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside case is a modest income, not a death spiral.
 
@@ -170,7 +171,7 @@ Even P25 covers a lean Swiss solo living cost from Y2 onward — the downside ca
 | Gross margin −4pts (LLM cost blowout) | — | 175,000 | 208,000 |
 | Churn +8pts annual (no benchmark retention effect) | — | 152,000 | 182,000 |
 
-Dominant sensitivities, in order: (1) benchmark-tier adoption (drives both ARPU and churn), (2) fiduciary channel velocity, (3) LLM cost discipline, (4) ARPU.
+Dominant sensitivities, in order: (1) benchmark-tier adoption (drives both ARPU and churn), (2) fiduciary channel velocity, (3) LLM cost discipline, (4) ARPU. *(Basis note: the table is anchored on the pre-tax P50 of CHF 208k; after the corrected BSV self-employed AHV/IV/EO scale the post-AHV base is ≈ CHF 187k — relative sensitivities unchanged.)*
 
 ---
 
@@ -223,4 +224,4 @@ Dominant sensitivities, in order: (1) benchmark-tier adoption (drives both ARPU 
 - [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) — TAM/SAM/SOM & competitor teardowns (Sparquai, Pleo/Payhawk/Spendesk, Accounty/bexio, Numezis)
 - [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) — deterministic-first pipeline, `k ≥ 50` suppression, revDSG firewall
 - [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) — full 3-round elimination record & locked consensus spec
-- **Portfolio sibling:** [`kvasir-inc/nebenkost` Financial Model](https://github.com/kvasir-inc/nebenkost/blob/main/FINANCIAL_MODEL.md) — counter-cyclical cashflow pairing (combined Y3 P50 solo net ~CHF 385–430k across both ventures, ~5–6 hrs/week total)
+- **Portfolio note:** the sibling repo [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost) was **archived as Kill #14** in the Round-5 primary-source post-audit (secondary-source contamination; see `round5_market_analyst.md`); the combined-portfolio projections are withdrawn. Flusswächter is the portfolio's sole active product pending the Round-5B Slot-#2 decision.

@@ -10,7 +10,7 @@ Owner: IT Architect · Status: Consensus-locked (5/5, Mean 91.7/135.0) · v1.0, 
 
 1. **Determinism-first core (~90%).** Duplicate detection, price-creep breakpoints, VAT-coding checks, benchmark percentiles, deadline math, and every CHF figure are pure, versioned functions over structured transaction data. Same input ⇒ byte-identical report. Every finding carries a **source-line hash** (`sha256` of the exact camt entry or PDF span) so `Verified` claims are reproducible in court-grade audits.
 2. **AI agents for the un-machine-readable ~10%.** Multimodal extraction from PDF/photo AP invoices, vendor entity resolution ("Swisscom AG" vs "SWISSCOM (SUISSE) SA" vs "Swisscom Schweiz GmbH"), format self-healing, quadrilingual templating, and tier-1 support. All agent output is **confidence-gated and review-queued**; nothing an agent produces reaches a customer artifact unreviewed if confidence < threshold.
-3. **Zero-migration onboarding is the product's load-bearing wall.** No ERP connectors, no bank credentials (PSD2 scraping), no card switches. Inputs are files the customer already exports in every Swiss e-banking UI: `camt.053` (day-end statement), `camt.054` (QR-reference detail avis), bank CSV, and AP invoice PDFs. Statelessness at the boundary ⇒ no per-bank adapters on the critical path.
+3. **Zero-migration onboarding is the product's load-bearing wall.** No ERP connectors, no bank credentials (and no bLink-based scraping in the MVP — direct bank connections would require **SIX bLink admission**; Switzerland has no PSD2 and banks have no statutory open-access duty `[E: SIX; finance-loop.net]`), no card switches. Inputs are files the customer already exports in every Swiss e-banking UI: `camt.053` (day-end statement), `camt.054` (QR-reference detail avis), bank CSV, and AP invoice PDFs. The `camt.053.001.08` dialect is governed by **Swiss Payment Standards v2.3 (SIX, 20.02.2026, effective 14.11.2026)** `[E: SIX SPS v2.3]`. Statelessness at the boundary ⇒ no per-bank adapters on the critical path.
 4. **The moat is the ledger, not the parser.** Ingestion is commoditized (Accounty CHF 29/mo, LumaBill CHF 19/mo). The defensible asset is the **cross-client anonymized Swiss vendor price ledger** (`k ≥ 50` k-anonymized, longitudinal). Architecture is designed so that *every tenant ingests value into the ledger without any raw row ever crossing the tenant boundary* (§4).
 5. **Zero human negotiators, zero custody.** The system produces letter templates the user sends themselves. No funds touched, no agent-side contacting → no FINMA surface, no `Counterweight` collision.
 
@@ -150,6 +150,8 @@ GROUP BY 1,2,3,4,5;
 
 **Aggregation boundary (the load-bearing guarantee):** raw transaction rows live in tenant-scoped tables. The *only* writer into `ledger_observation` is a one-way projection job; the *only* reader of benchmarks is the aggregate view. No API, export, or agent prompt can select from `ledger_observation` by tenant pseudonym; the `tenant_pseudonym` column exists solely for `UNIQUE` de-duplication of a tenant's own repeated observations.
 
+**Legal note (Round-5 audit):** the normalization/apples-to-apples discipline of this section is also a **legal requirement** — under **UWG Art. 3 Abs. 1 lit. e (SR 241)** and **BGE 132 III 414**, price comparisons must be objective, truthful and — for prices — "mengen- und qualitätsmässig" comparable, with the comparison bases disclosed. The `tier_sku` model, `n=` disclosure, numeric blunting and neutral phrasing implement that statutory duty in code.
+
 1. **Quasi-identifier generalization** before projection:
    - `headcount_band`: exact headcount → 5 bands (`5-9, 10-19, 20-49, 50-99, 100+`).
    - `region_code`: 26 cantons → 3 language-region buckets (CH-DE / CH-FR / CH-IT) — never raw canton in the ledger (small cantons would be identifying).
@@ -176,9 +178,9 @@ Failure posture: agent outage degrades to *parser-only* mode (deterministic core
 
 ---
 
-## 6. Shared Rails with `nebenkost` (~40%) & Solo-Dev Stack
+## 6. Shared Rails (formerly with `nebenkost`, archived as Kill #14) & Solo-Dev Stack
 
-**Shared modules (single codebase, two deployables):** file-ingest API + sha256 dedup; confidence-gated extraction service (VLM + OCR, structured-output prompts); camt.053/054 parser + QRR extraction; PDF/A-3 + Swiss **QR-bill generator** (ISO 20022 QR-IBAN payload, SIX-compliant reference layout); BullMQ job fabric; Paddle MoR billing + tax handling; auth/tenant model; Swiss-hosted Postgres+object storage; l10n pipeline; support-agent runtime.
+**Shared modules (single codebase; the second deployable was archived in the Round-5 audit — the rails are retained for any future Slot-#2 product):** file-ingest API + sha256 dedup; confidence-gated extraction service (VLM + OCR, structured-output prompts); camt.053/054 parser + QRR extraction; PDF/A-3 + Swiss **QR-bill generator** (ISO 20022 QR-IBAN payload, SIX-compliant reference layout); BullMQ job fabric; Paddle MoR billing + tax handling; auth/tenant model; Swiss-hosted Postgres+object storage; l10n pipeline; support-agent runtime.
 
 **Stack:** TypeScript / Next.js (App Router) web + API · Drizzle ORM · Postgres 16 (Exoscale/Infomaniak/Zürich) · BullMQ + Redis · Exoscale SOS object storage · **PWA-first mobile capture** (Expo shell only if push-critical; camera + push work via PWA in v1) · Paddle as Merchant of Record · Postmark email · Claude/GPT via API for extraction/agents with JSON-schema structured outputs · GitHub Actions CI running the golden regression suite on every parser/agent PR.
 

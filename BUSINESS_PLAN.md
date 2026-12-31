@@ -3,6 +3,7 @@
 **Wargame consensus:** 5/5 unanimous · Mean score **91.7 / 135.0** · Round 3 winner #1
 **Companion documents:** [`README.md`](README.md) · [`VALUE_PROPOSITION.md`](VALUE_PROPOSITION.md) · [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) · [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) · [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) · Sibling repo: [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost)
 **Author of record:** Business Analyst (consolidated on behalf of the 5-specialist panel) · **Date:** 2026-12-31
+**Round-5 audit note:** the 12 primary-source hardening fixes from `round5_market_analyst.md` §Part B were applied to all 7 repository files (BFS STATENT 2024 figures; SIX SPS v2.3/bLink wording; BSV AHV/IV/EO self-employed scale; UWG Art. 3 lit. e guardrails; hypothesis-hygiene tags; consistency harmonization C1–C6).
 
 ---
 
@@ -12,7 +13,7 @@
 
 - **Buyer:** Swiss SMEs (5–100 FTE, GmbH/AG) and their fiduciaries (*Treuhänder*) via a white-label multi-mandate portal.
 - **Why it wins where 13 other wargame ideas died:** the detection layer is commoditized (proven in Round 3), but the **longitudinal, anonymized Swiss vendor price-benchmark ledger** ("You pay CHF 189/mo for vendor X; peer median across n=340 Swiss GmbHs is CHF 134/mo") exists **nowhere in the Swiss market** and is structurally unbuildable by bookkeeping incumbents who monetize their own worldview. The audit is the onboarding hook; the benchmark corpus is the company.
-- **Economics:** CHF 79 / 149 / 249 per month tiers, ~90–93% gross margin, Year-3 P50 solo net **CHF 160–220k** (P25 CHF 80–110k) at **<3–3.5 hrs/week** steady-state.
+- **Economics:** CHF 79 / 149 / 249 per month tiers, ~90–93% gross margin, Year-3 P50 solo net **CHF 160–220k** (P25 ~CHF 66–75k after the corrected BSV self-employed social-insurance scale) at **<3–3.5 hrs/week** steady-state. All figures are **`[PRE-LAUNCH HYPOTHESES]`** modeled in `FINANCIAL_MODEL.md` §6.
 - **Liability boundary:** pure read-only analytics. No funds custody, no negotiation, no advice — 100% outside FINMA, no `Counterweight` overlap.
 
 **One-sentence thesis:** *In a market where every audit rule is prompt-derivable and every parser is a commodity, the only durable solo-dev asset is pricing truth no one else is allowed to see — accumulated one fiduciary mandate at a time.*
@@ -25,12 +26,12 @@
 - 42% of Swiss B2B invoices are overdue; late-payment drag is 3–5% of turnover; Swiss SMEs pay suppliers after ~37 days (Atradius/Coface 2025).
 - Organizations use only ~54% of paid SaaS licenses; first audits typically recover 15–25% of software spend (Zylo/Procr 2026).
 - A 10–50 FTE Swiss SME spends CHF 80k–400k/yr on recurring vendors; even a conservative 2–5% leakage = **CHF 2k–20k/yr recoverable** — against a CHF 948–1,788/yr subscription, a 3–10x+ provable return.
-- *Treuhänder* report leakage findings as a routine value-add they currently do by hand — at CHF 150–250/hr of junior time.
+- *Treuhänder* report leakage findings as a routine value-add they currently do by hand — at an assumed CHF 150–250/hr of junior time `[A]`.
 
 ### 2.2 Why now (2026–2027)
 1. **ISO 20022 is universal in CH:** every Swiss bank delivers `camt.053/054` as a standard — the raw input is now uniform, machine-readable, and free.
 2. **LLM extraction made vendor-name normalization cheap** — the exact step that made cross-client aggregation infeasible for Excel-era tools.
-3. **SaaS/subscription sprawl is peaking** (30–50+ tools per SME), and 2026's price-list volatility (PSP fees, insurance premiums, energy) makes drift a recurring, not one-off, phenomenon.
+3. **SaaS/subscription sprawl is peaking** (30–50+ tools per SME `[A]`), and 2026's price-list volatility (PSP fees, insurance premiums, energy) makes drift a recurring, not one-off, phenomenon.
 4. **The fiduciary channel is under margin pressure** and actively looking for white-label tools that let them show clients found money instead of billing hours.
 
 ### 2.3 The competitive gap (Round 3 kill-screen survivorship)
@@ -70,7 +71,7 @@ Verified December 2026: Accounty (CHF 29/mo all-in incl. camt import), LumaBill 
 ### 3.5 End-to-End User Journey (self-serve, <10 minutes to first value)
 
 1. **Landing (SEO):** programmatic page or the Free Leak Pre-Check ("Was kostet Sie [vendor] wirklich?"). No account needed to see the teaser.
-2. **Pre-Check (2 min):** upload one `camt.053`/CSV statement → anonymous, in-browser-ish batch analysis → the 3 biggest leaks, graded, with a benchmark teaser ("n=212 observations exist for this vendor — subscribe to see your position").
+2. **Pre-Check (2 min):** upload one `camt.053`/CSV statement → anonymous, in-browser-ish batch analysis → the 3 biggest leaks, graded, with a benchmark teaser ("n=212 observations exist for this vendor — subscribe to see your position") `[ILLUSTRATIVE EXAMPLE]`.
 3. **Onboarding (5 min):** account + tier selection → drag in 12–24 months of statements + AP invoice PDFs → the extraction agent builds the vendor ledger; low-confidence items land in a weekly digest, never a modal popup.
 4. **First Leak Report (48 h):** ranked list of money — duplicate payments (`Verified`), renewal creeps, zombie subscriptions, VAT anomalies — each with source lines and a 1-click letter draft.
 5. **Renewal Radar (ambient):** snap a price letter with the phone; the 45-day *Kündigungsfrist* engine starts watching that vendor; push alerts do the remembering.
@@ -89,7 +90,7 @@ Verified December 2026: Accounty (CHF 29/mo all-in incl. camt import), LumaBill 
 | norman.finance | CHF 9/mo subscription detection | Single-tenant view; no peer benchmarks; bookkeeping product |
 | Pleo/Moss/Yokoy | Card-first spend suites | Demand card migration; card spend only |
 | sparquai | CHF 290/mo service hybrid | Human phone calls; can't reach 5–20 FTE segment |
-| Phacet/Scyron/Kontera | Point AI agents | No longitudinal corpus, no fiduciary channel, no deadline engine |
+| Phacet / Fiduza / Axolot / Klyrenta | Point AI agents & AP pre-payment checkers | No longitudinal corpus, no fiduciary channel, no deadline engine |
 
 ---
 
@@ -102,9 +103,9 @@ Verified December 2026: Accounty (CHF 29/mo all-in incl. camt import), LumaBill 
 | **Benchmark Pro** | **CHF 149/mo** | Everything + Peer Price-Benchmark Intelligence + drift history + negotiation dossier templates | 20–100 FTE SMEs |
 | **Fiduciary White-Label** | **CHF 249/mo** | Up to 15 client mandates, white-label PDFs, batch ingestion, priority exception queue | Treuhänder (multiplier channel) |
 
-- **Unit economics:** blended ARPU ~CHF 110/mo; COGS CHF 6–9/user/mo (LLM batch analysis + infra) → **~90–93% gross margin**; monthly churn 1.5–2.0% anchored on monthly drift + quarterly benchmark refresh; LTV:CAC ≥ 6x blended.
-- **Projections (Finance-Expert-validated, risk-adjusted):** Y3 P50 solo net **CHF 160–220k** (≈ 350–450 paying mandates blended), P25 **CHF 80–110k**; bootstrap capital < CHF 6k; break-even ~30–40 paying mandates.
-- **Cash shape:** monthly recurring, anti-cyclical to `NebenkoST`'s Q1–Q2 statutory peak (see portfolio section in [`WARGAMING_CONSENSUS.md`](./WARGAMING_CONSENSUS.md) §7).
+- **Unit economics:** blended ARPU ~CHF 110/mo; COGS CHF 6–9/user/mo (LLM batch analysis + infra) → **~90–93% gross margin**; monthly churn 1.5–2.0% anchored on monthly drift + quarterly benchmark refresh; LTV:CAC ≥ 6x blended. **`[PRE-LAUNCH HYPOTHESES — modeled in FINANCIAL_MODEL §3–§4]`**
+- **Projections (Finance-Expert model, `FINANCIAL_MODEL.md` §6):** Y3 P50 solo net **CHF 160–220k** (≈ 193 paying accounts, blended ARPU ~CHF 126/mo), P25 **~CHF 66–75k** (after the corrected BSV self-employed AHV/IV/EO scale); bootstrap capital < CHF 4k; break-even ≈ 12–18 paying accounts (mix-dependent).
+- **Cash shape:** monthly recurring. *(Round-5 update: the originally paired sibling `kvasir-inc/nebenkost` was **archived as Kill #14** in the primary-source post-audit; Flusswächter is the portfolio's sole active product pending the Round-5B Slot-#2 decision.)*
 
 ---
 
@@ -125,7 +126,7 @@ The single non-self-serve element, deliberately bounded: 10 Swiss fiduciaries ar
 
 **Explicitly banned:** cold outbound, paid-ad burn, enterprise RFPs, demo-gating.
 
-### 5.4 Funnel math (the stages, in numbers)
+### 5.4 Funnel math (the stages, in numbers) — **`[PRE-LAUNCH HYPOTHESIS; kill-gate K1 tests every conversion rate]`**
 
 | Stage | Mechanism | Target | Conversion assumption |
 |---|---|---|---|
@@ -186,6 +187,7 @@ Extraction agent (multimodal, confidence-gated) · Normalization agent (vendor-n
 | Other kvasir-inc concepts | **Zero overlap** | No coaching, accessibility, DAC7, CSRD, RPM, succession, wills, guardianship, tenancy law (that is `NebenkoST`'s separate domain) |
 | Benchmark data ethics | **Hard conditions** | Cold-start suppression (< k = 50 → no benchmark shown); explicit `n=` disclosure; opt-out honored; vendor-level aggregates only |
 | Legal-services boundary | **Clean** | Letters are user-sent templates; no RDG-style representation; disclaimer on every artifact |
+| Comparative-benchmark publication (UWG Art. 3 Abs. 1 lit. e SR 241; BGE 132 III 414; BGE 125 III 286) | **Managed** | Objective, verifiable, apples-to-apples SKU comparisons with disclosed methodology and `n=`; neutral statistical phrasing (medians, never "vendor X overcharges"); public Index **category-level** until a vendor exceeds `k ≥ 200`; named vendor benchmarks subscriber-gated; no self-favoring in any published ranking; pre-launch legal opinion on aggregate commercial speech |
 
 ---
 

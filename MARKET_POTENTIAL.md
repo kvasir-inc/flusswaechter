@@ -14,9 +14,9 @@ Swiss SMEs (5–100 FTE) and their fiduciaries (*Treuhänder*) upload bank **`ca
 ## 2. Macro & structural demand drivers `[E]`
 
 ### 2.1 The buyer pool is large, fragmented and under-tooled
-- **≈ 620,000–660,000 KMU in Switzerland** (<249 FTE definition), representing **>99.7% of all firms** and the majority of private employment `[E: BFS Unternehmensstrukturstatistik / SECO KMU definition; exact vintage to be pinned in FINANCIAL_MODEL.md]`.
-- The addressable band for Flusswächter — firms with 5–100 FTE and meaningful recurring indirect spend — is a subset of this pool; sizing in §3 `[A]`.
-- **≈ 9,000 fiduciary firms (Treuhand-/Buchhaltungsbranche)** serve most Swiss SMEs' books `[A: widely cited industry estimate; to be pinned against Treuhand-Kammer/SGV figures]`. This is the single most leveraged distribution asset in the plan (§5).
+- **629,975 KMU (1–249 FTE) among 631,801 total enterprises (2024)** — 99.7% of all firms; **567,551 are micro-enterprises (<10 FTE, 89.8%)** and 52,618 are small (10–49 FTE) `[E: BFS STATENT 2024, published Aug 2026]`.
+- The addressable band for Flusswächter — firms with 5–100 FTE — numbers **~122,700 firms** (5–9: 63,988 · 10–19: 33,667 · 20–49: 18,951 · 50–99: 6,143) `[E: BFS STATENT 2024 size bands]`; the "meaningful recurring indirect spend" filter is applied in §3 `[A]`.
+- **12,772 firms** operate in Buchführung/Wirtschaftsprüfung/Steuerberatung/Treuhand (NOGA 6920, 2024) `[E: BFS STATENT, via ValIndex/TransactionPartner industry reports]`; the association-reachable core is ≈ **5,100 firms** (TREUHAND|SUISSE ~4,300 members `[E: treuhandsuisse.ch]`, EXPERTsuisse ~800 member firms `[E: valindex.ch]`). This is the single most leveraged distribution asset in the plan (§5).
 
 ### 2.2 Payment & AP drag is measurable, chronic and rising
 - **42% of Swiss B2B invoices are paid late**; chasing costs 2–5% of the overdue amount; total late-payment drag ≈ **3–5% of turnover** `[E: BePaid 2025]`.
@@ -43,12 +43,12 @@ Swiss SMEs (5–100 FTE) and their fiduciaries (*Treuhänder*) upload bank **`ca
 ### 3.1 Swiss beachhead
 | Step | Formula | Result | Status |
 |---|---|---|---|
-| CH SME universe | BFS KMU stock | ≈ 620k–660k | `[E: BFS]` |
-| Addressable band | Firms 5–100 FTE with ≥CHF 50k/yr recurring indirect spend (≈ 20–25% of KMU) | **≈ 125k–165k firms** | `[A5]` |
+| CH SME universe | BFS STATENT 2024: 631,801 enterprises / 629,975 KMU | 629,975 | `[E: BFS]` |
+| Addressable band | Firms 5–100 FTE with ≥CHF 50k/yr recurring indirect spend (≈ 20–25% of the ~122,700 5–100-FTE firms `[E]`) | **≈ 120k–125k firms** | `[A5]` |
 | Realistic annual WTP | CHF 79–149/mo × 12 = CHF 948–1,788/yr; assume 35% take the CHF 79 tier, 25% the CHF 149 tier, 40% non-buyers | blended paid ARPU ≈ **CHF 1,100/yr** | `[A6]` |
-| **TAM (CH, theoretical)** | 140k × CHF 1,100 | **≈ CHF 155M/yr** | `[A]` |
-| **SAM (CH, self-serve-ready)** | Firms whose finance owner would self-serve a read-only audit without a sales call (≈ 15–20% of band) | **≈ 21k–33k firms → CHF 23–36M/yr** | `[A7]` |
-| Fiduciary multiplier | ~9,000 Treuhand firms `[A]` × avg 8–15 mandates each | up to **70k–135k client relationships** one channel away | `[A8]` |
+| **TAM (CH, theoretical)** | ~122,700 firms (5–100 FTE `[E]`) × CHF 1,100 blended | **≈ CHF 135M/yr** | `[A]` |
+| **SAM (CH, self-serve-ready)** | Firms whose finance owner would self-serve a read-only audit without a sales call (≈ 15–20% of band) | **≈ 18k–25k firms → CHF 20–27M/yr** | `[A7]` |
+| Fiduciary multiplier | ≈12,800 NOGA-6920 firms `[E]` (association-reachable ≈ 5,100 `[E]`) × avg 8–15 mandates each `[A]` | up to **40k–190k client relationships** one channel away | `[A8]` |
 | **Y3 SOM — base case (P50)** | ~150 direct SMEs × CHF 105 blended/mo `[A9: 60/40 mix of CHF 79/149]` + ~18 fiduciary mandates × CHF 249/mo | **≈ CHF 245k ARR** (≈ CHF 160–220k solo net at 90–93% gross margin `[E: CONSENSUS_DECISION §3]`) | `[A9]` |
 | **Y3 SOM — upside (benchmark panel scaled)** | 300–500 direct SMEs + 50–80 fiduciary mandates + anonymized benchmark data products (category price reports at CHF 290–590 one-off) | **CHF 460k–830k ARR** | `[A10]` |
 | **P25 downside** | Trust-gate slows conversion; 80–100 direct + 10 fiduciary | CHF 120k–150k ARR | `[A]` |
@@ -106,6 +106,8 @@ Across **22 live rows**, the intersection **`camt.053`-native + zero-migration +
 - **IT (Ticino):** "verificare abbonamenti azienda", "costi ricorrenti PMI" — same pattern `[A13]`.
 - **Free-tool funnel:** "Abo-Scanner für Firmenkonto" (single-file instant leak teaser, CHF 0, one page = the entire top of funnel; Aboscan proves one-off parsing demand at €24.99 `[E]`).
 
+**UWG comparative-publication guardrails (binding, added in the Round-5 audit):** comparative price statements are lawful in Switzerland only if they are objective, truthful and verifiably apples-to-apples, with the comparison bases disclosed (UWG Art. 3 Abs. 1 lit. e, SR 241; BGE 132 III 414; BGE 125 III 286). Therefore: (1) the public **Quarterly Price Index** publishes **category-level** medians until a vendor exceeds `k ≥ 200`; (2) **named vendor benchmarks are subscriber-gated** behind full SKU methodology + explicit `n=`; (3) neutral statistical phrasing only — never "vendor X overcharges"; (4) no self-favoring in any published ranking (Faire-Werbung case 138/20); (5) a pre-launch legal opinion on aggregate commercial speech is a Phase-1 checklist item.
+
 ### 5.2 The quarterly PR engine (unique to a data-moat product)
 - **"Swiss SME Telecom & SaaS Price Index"** — a quarterly, anonymized, n-disclosed benchmark report (e.g., "median Swiss GmbH pays CHF 74/mo for a 50/10 fibre line; 25th percentile CHF 49") is inherently press-quotable (NZZ/Blick/Inside-IT class outlets covered unclaimed-WHT "billions" angles the same way `[E: FI R1 E8 pattern]`) and is only publishable by whoever holds the corpus — i.e., us. Each issue is both PR and benchmark-tier lead gen `[A14]`.
 
@@ -144,4 +146,5 @@ Full dossier at [`github.com/kvasir-inc/flusswaechter`](https://github.com/kvasi
 - [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) — deterministic core, agent fleet, revDSG posture
 - [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) — P50/P25 cashflow, churn & margin model (source of the canonical Y3 numbers)
 - [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) — 3-round adversarial history, kill evidence & 5/5 sign-off
-- **Portfolio sibling:** [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost) — Tenant-AI-Proof Swiss Landlord Settlement & Referenzzins Autopilot
+
+*(Round-5 portfolio note: the sibling repo `kvasir-inc/nebenkost` was **archived as Kill #14** in the primary-source post-audit — this repository is the portfolio's sole active product pending the Round-5B Slot-#2 decision.)*

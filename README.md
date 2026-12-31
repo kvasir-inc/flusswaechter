@@ -1,7 +1,7 @@
 # Flusswächter — *We read your bank statements. And we know what your peers pay.*
 
 > **Zero-migration Swiss SME spend-leakage auditor + the anonymized Swiss vendor price-benchmark ledger.**
-> Upload your `camt.053`. Keep your bank, your ERP, your cards. Find every franc you're overpaying — and see what 340 Swiss peers like you actually pay.
+> Upload your `camt.053`. Keep your bank, your ERP, your cards. Find every franc you're overpaying — and see what your Swiss peers actually pay. `[ILLUSTRATIVE EXAMPLE — pre-launch figures like "n=340" are placeholders]`
 
 `kvasir-inc/flusswaechter` · Web + Mobile PWA · 🇨🇭 Swiss-hosted · revDSG/nFADP-aligned · 100% read-only analytics
 
@@ -9,21 +9,21 @@
 
 ## The Problem: Swiss SMEs bleed 2–5% of indirect spend, invisibly
 
-Switzerland has ~660,000 SMEs; 89.8% have **no accounting department** — the owner does the books at night, or pays a *Treuhänder* to do them. Meanwhile:
+Switzerland counts **629,975 KMU** (1–249 FTE) among **631,801** enterprises; **567,551 are micro-enterprises (<10 FTE) — 89.8% of all firms** `[E: BFS STATENT 2024]`. In firms this small there is no accounting department — the owner does the books in the evening, or a *Treuhänder* does. Meanwhile:
 
 - **Recurring vendor spend (SaaS, telecom, insurance, energy, logistics) leaks 2–5% per year** through duplicate payments, silent renewal hikes, zombie licenses, FX/PSP fee creep, and VAT miscoding — money already spent, never itemized, never benchmarked.
 - **Every incumbent is structurally blind to peer pricing.** bexio and Abacus know what *you* pay Swisscom — and will never publish that their other customers pay 30% less; it's adversarial to their vendor relationships. Accounting tools reconcile; they don't compare.
 - **Card-first spend suites (Pleo, Moss, Yokoy) demand full migration** — new cards, new workflows, per-seat fees — to see *card* spend only. A Swiss GmbH with a PostFinance account and legacy supplier invoices is unserved.
 - **Consultants and renegotiation services (e.g., Sparquai at ~CHF 290/mo) put a human on the phone** — expensive, opaque, and not what a 12-person GmbH wants between two sprints.
 
-**KfW Research estimates SMEs lose ~32 hours/month to admin processes. The leakage itself is never quantified because no tool has ever had the peer data to quantify it.**
+**German benchmark (KfW-Mittelstandspanel 2024): SMEs spend ~32 hrs/month *per company* on legal-admin compliance (median 15 hrs) — German data; Swiss impact not measured** `[E: KfW Research Fokus 495, Apr 2025]`. The leakage itself is never quantified because no tool has ever had the peer data to quantify it.
 
 ## The Solution: Four Pillars, Zero Migration
 
 | Pillar | What it does | Why it's defensible |
 |---|---|---|
 | **1. Zero-Migration `camt.053` Forensics** | Upload bank statements (ISO 20022 `camt.053/054` XML/CSV) + AP invoice PDFs. Deterministic + confidence-gated multimodal extraction finds duplicate payments, silent renewal price-creep, zombie SaaS seats, FX/PSP fee leakage, VAT miscoding. | Works with **any** Swiss bank export — UBS, ZKB, Raiffeisen, PostFinance, Revolut. No ERP migration, no card switch, no bank credentials stored (user uploads files; read-only aggregation optional). |
-| **2. Anonymized Swiss Vendor Price-Benchmark Ledger** | *"You pay CHF 189/mo for vendor X. Peer median across n=340 Swiss GmbHs of your size and sector: CHF 134/mo."* Longitudinal, sector/size-normalized, opt-in aggregation. | **The data asset nobody can copy.** Incumbents won't build it (vendor-relationship optics); chat-agent point tools (Scyron, Phacet) have no longitudinal corpus; it **compounds per client-month** and appreciates as detection commoditizes. |
+| **2. Anonymized Swiss Vendor Price-Benchmark Ledger** | *"You pay CHF 189/mo for vendor X. Peer median across n=340 Swiss GmbHs of your size and sector: CHF 134/mo."* `[ILLUSTRATIVE EXAMPLE — no corpus exists pre-launch]` Longitudinal, sector/size-normalized, opt-in aggregation. | **The data asset nobody can copy.** Incumbents won't build it (vendor-relationship optics); chat-agent point tools (Scyron, Phacet) have no longitudinal corpus; it **compounds per client-month** and appreciates as detection commoditizes. |
 | **3. Mobile Renewal Radar** | Snap a vendor renewal notice or invoice with your phone; the PWA reads the price change, new term, and notice deadline — then alerts you **45 days before every *Kündigungsfrist*** (cancellation window). 1-click cancellation/renegotiation **letter templates the user sends themselves**. | The year-round retention anchor. The audit pays for itself in month 1; the radar keeps earning every quarter when drift returns — the exact re-earn mechanism that killed one-and-done competitors. |
 | **4. Fiduciary White-Label Channel** | *Treuhänder* run up to 15 client mandates under their own brand, with white-label PDF leak reports. | The highest-ARPU, lowest-CAC distribution route in Swiss SME software — and the channel incumbents won't copy quickly. Seeded corpus anonymizes across fiduciary books. |
 
@@ -138,14 +138,14 @@ flowchart LR
 |---|---|
 | Gross margin | **~90–93%** (COGS: CHF 4–7/user/mo LLM batch + infra) |
 | Retention anchor | Monthly leak-drift + quarterly benchmark refresh + 45-day *Kündigungsfrist* alerts — re-earns the fee every period |
-| Blended CAC | CHF 120–250 (SEO + fiduciary referrals + plugin listings); LTV:CAC ≈ 6–8× |
-| Break-even | ~45 paying subscriptions |
-| Y3 P50 solo net | **CHF 160–220k/yr** (P25 downside CHF 80–120k) |
+| Blended CAC | ~CHF 85–115 `[PRE-LAUNCH HYPOTHESIS — per FINANCIAL_MODEL §4 channel table]` (SEO + fiduciary referrals + free-tool funnel); LTV:CAC ≈ 6–8× |
+| Break-even | ≈ 12–18 paying accounts (mix-dependent; derived from fixed overhead CHF 12–15.5k/yr ÷ blended contribution ≈ CHF 110/mo) |
+| Y3 P50 solo net | **CHF 160–220k/yr** (P25 downside ~CHF 66–75k after the corrected BSV self-employed AHV/IV/EO scale — see FINANCIAL_MODEL §6) |
 | Steady-state founder ops | **< 3–3.5 hrs/wk** (agent-run ingestion QA, batched low-confidence queues, agent tier-1 support) |
 
 ## Market Opportunity
 
-- **Beachhead:** Swiss SMEs 5–100 FTE (~660k SMEs total; the 5–100 FTE band is the self-serve WTP band) + ~5,000+ fiduciary offices as the B2B2C multiplier.
+- **Beachhead:** Swiss SMEs 5–100 FTE (**~122,700 firms** of 629,975 KMU `[E: BFS STATENT 2024]`) + **≈12,800 accounting/fiduciary firms** (NOGA 6920 `[E: BFS STATENT 2024]`; association-reachable core ≈ 5,100: TREUHAND|SUISSE ~4,300 members + EXPERTsuisse ~800 member firms) as the B2B2C multiplier.
 - **Conservative 2–5% leakage on CHF 80k–400k/yr recurring vendor spend = CHF 2k–20k/yr recoverable per SME.** Paying CHF 79–149/mo to recover CHF 3,000–15,000 is a 3–10× annual return the customer can verify within 30 days.
 - **DACH expansion** (German `camt`/EBICS standard is identical) doubles TAM without code changes; the benchmark ledger re-seeds per market.
 - Full analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Unit math: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
@@ -195,6 +195,7 @@ Every report is a **ranked list of money**, not a dashboard:
 | Source-line citations on every finding | The report is auditable by the customer's own fiduciary, line by line |
 | 10-fiduciary vouching cohort before public launch | Trust cold-start solved by co-ownership of the accuracy record |
 | `k ≥ 50` suppression + explicit `n=` | No benchmark is ever published on thin data |
+| UWG comparative-publication discipline (Art. 3 Abs. 1 lit. e SR 241; BGE 132 III 414) | Public Index stays **category-level** until a vendor exceeds `k ≥ 200`; named vendor benchmarks are subscriber-gated with full SKU methodology and `n=`; neutral statistical phrasing — never "vendor X overcharges"; no self-favoring in any published ranking |
 | Read-only ingestion; no credential custody | camt.053 files come from the user's own e-banking export |
 | Swiss-hosted, revDSG/nFADP-aligned aggregation | The privacy posture is a purchase criterion, not a footnote |
 
@@ -204,7 +205,7 @@ Every report is a **ranked list of money**, not a dashboard:
 2. **Confidence-gated queues, not tickets.** Sub-threshold extractions batch into one monthly digest per user — the anti-"panic-support" pattern that kills solo SaaS.
 3. **Re-earn the fee every period.** Monthly leak-drift + quarterly benchmark refresh + 45-day *Kündigungsfrist* alerts. A month where the report says "all clear" is the *product working*, not churn risk.
 4. **Decline-gate the edge cases.** Exotic feeds and bespoke integrations are politely declined — the support swamp is avoided by refusing to enter it.
-5. **Counter-cyclical portfolio fit.** Flusswächter runs flat monthly all year and shares ~40% of its technical rails with [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost) (which peaks Q1–Q2) — combined steady-state ~5–6 hrs/wk across both ventures.
+5. **Counter-cyclical portfolio fit.** Flusswächter runs flat monthly all year. *(Round-5 update: the originally paired sibling repo `kvasir-inc/nebenkost` was **archived as Kill #14** in the primary-source post-audit; this product stands alone pending the Round-5B Slot-#2 decision.)*
 
 ## Roadmap Highlights
 
@@ -218,13 +219,13 @@ Every report is a **ranked list of money**, not a dashboard:
 No — and the wargame killed two genuine wrappers to prove the filter works. The wrapper layer here (LLM extraction/explanation) is deliberately thin; the products are a deterministic calculation core and a **data asset** (the peer-price ledger) that gets more valuable as LLMs get cheaper.
 
 **Do you store my bank credentials?**
-No. `camt.053`/CSV files are uploaded from your own e-banking export; optional read-only aggregation uses PSD2-style consented connections. We never hold, move, or touch your money.
+No. `camt.053`/CSV files are uploaded from your own e-banking export — the format every Swiss bank emits is fixed by **Swiss Payment Standards v2.3 (SIX, 20.02.2026, effective 14 Nov 2026; `camt.053.001.08`)** `[E: SIX SPS v2.3]`. Any future direct bank connection would run over **SIX bLink** (Common API) — an admission-based platform, not a PSD2-style legal right (Switzerland has no PSD2); the MVP needs no bank credentials at all. We never hold, move, or touch your money.
 
 **What happens when the report says "no findings"?**
 That's the product working. The Renewal Radar and the quarterly benchmark refresh keep earning the fee; drift always returns.
 
 **Which banks work?**
-Any Swiss bank that produces ISO 20022 `camt.053` — which is effectively all of them (UBS, ZKB, Raiffeisen, PostFinance, BCV, Valiant, Revolut Business, …).
+Any Swiss bank that produces ISO 20022 `camt.053` — which is effectively all of them (UBS, ZKB, Raiffeisen, PostFinance, BCV, Valiant, Revolut Business, …) `[E: SIX Swiss Payment Standards v2.3; UBS bLink activation docs]`.
 
 **Why should I trust the peer benchmarks?**
 Every benchmark shows its `n=`; nothing publishes below 50 normalized observations; aggregation is opt-in and anonymized at the boundary; and you can always see your own raw statements next to the claim.

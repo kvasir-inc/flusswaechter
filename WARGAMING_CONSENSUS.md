@@ -195,7 +195,9 @@ The Round-2 board Flusswächter was scored on (all five lenses' kills, evidence-
 
 ---
 
-## 7. Portfolio Note (why this pairs with `NebenkoST`)
+## 7. Portfolio Note (historical — the pair was dissolved in the Round-5 audit)
+
+> **Round-5 update (2026-12-31):** the sibling repo `kvasir-inc/nebenkost` was **archived as Kill #14** after the post-consensus primary-source audit found secondary-source contamination (a false "43,000+ Nebenkosten-Verfahren" statistic propagated from a competitor site, a nonexistent "OR 257d 30-day contest window", and further defects — see `round5_market_analyst.md`). The pairing below is retained as the historical record of the Round-3/4 consensus; **Flusswächter is the portfolio's sole active product** pending the Round-5B Slot-#2 decision.
 
 Flusswächter and [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenkost) share ~40% technical rails (camt.053 ingestion, confidence-gated extraction, deterministic engines, Swiss QR-bill/PDF generation, Paddle MoR, revDSG Swiss hosting) while having **zero buyer overlap** (SMEs/Treuhänder vs. private residential landlords), **zero keyword overlap**, **zero liability-domain overlap** (spend analytics vs. OR 257a tenancy law), and **counter-cyclical seasonality** (flat monthly vs. Q1–Q2 statutory peak). Combined Year-3 P50: CHF 325–430k solo net at ~5–6 hrs/week across both. Details: [`kvasir-inc/nebenkost` Wargaming Consensus](https://github.com/kvasir-inc/nebenkost/blob/main/WARGAMING_CONSENSUS.md).
 
@@ -212,6 +214,7 @@ Flusswächter and [`kvasir-inc/nebenkost`](https://github.com/kvasir-inc/nebenko
 - Adjacent competitors: numezis.com (bexio/Abacus/Odoo agent, bLink/camt.053); norman.finance (Abos detection, CHF 9/mo, MCP); sparquai.site (CHF 290/mo, call-based); bexio.com native features; bilanzio.ch.
 - Round-3 kills that cleared the field: tapr.ch; invox.ch; help.abaninja.ch; github.com/vroonhof/opensteuerauszug; swisstaxkit.ch; div.tax; divizend.com; pvshare.ch; zevvy.org; leg-app.ch; celium.ch (24 LEG providers); it-vergleich.ch (Vereine).
 - Regulatory/data: SR 672.201 (VSt 3-year rule); ESTV DA-1; eCH-0196 standard; revDSG/nFADP alignment notes; ISO 20022 camt.053/054 as universal Swiss bank output.
+- **Round-5 audit hardening (applied to all 7 repository files):** BFS STATENT 2024 size bands (629,975 KMU / 631,801 enterprises / 567,551 micro / ~122,700 in 5–100 FTE; 12,772 NOGA-6920 fiduciary firms); SIX **Swiss Payment Standards v2.3** (effective 14.11.2026) + SIX **bLink** wording replacing PSD2; BSV/ahv-iv.ch selbständigerwerbend AHV/IV/EO scale **5.371–10.0%**; **UWG Art. 3 Abs. 1 lit. e + BGE 132 III 414** comparative-publication guardrails; hypothesis-hygiene tags on every pre-launch figure; `nebenkost` archived as Kill #14.
 
 Full per-round citations are consolidated in [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md), [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md), and [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md).
 

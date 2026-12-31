@@ -10,7 +10,7 @@ This document is the deep-dive Value Proposition for the two buyers Flusswächte
 
 ### 1.1 Who they are
 
-- The company is a GmbH/AG in trades, services, light manufacturing, agency work, or B2B SaaS. 5–100 FTE. No CFO. **89.8% of Swiss businesses have fewer than ten people; there is no admin department** — there is the owner in the evening, or the person who also answers the phone.
+- The company is a GmbH/AG in trades, services, light manufacturing, agency work, or B2B SaaS. 5–100 FTE. No CFO. **567,551 of 631,801 Swiss enterprises (89.8%) are micro-enterprises with fewer than ten people** `[E: BFS STATENT 2024]` — there is no admin department; there is the owner in the evening, or the person who also answers the phone.
 - The books live in bexio, KLARA, AbaNinja, or a *Treuhänder*'s Abacus. Bank statements arrive as ISO 20022 `camt.053` exports because every Swiss bank produces them by default.
 - They run 30–50+ recurring vendor relationships: telecom (Swisscom/Sunrise), cloud & SaaS, insurance (AXA, Zurich, Vaudoise), energy, logistics (Swiss Post, DPD), vehicle fleets, PSPs (Stripe/TWINT/PostFinance).
 - Their financial visibility is fragmented: *"How much cash is available today? Which invoices still need approval? Are we paying more than our competitors for the same services?"* — the information exists, but across exports and versions of the truth.
@@ -23,7 +23,7 @@ This document is the deep-dive Value Proposition for the two buyers Flusswächte
 | "Stop subscription creep" | SaaS seats accumulate; trials become invoices; nobody notices a 30% price bump since March | Deterministic recurring-charge detection with per-vendor yearly cost, price-creep flags, functional-duplicate detection |
 | "Catch duplicate/erroneous payments" | Discovered at year-end audit — or never | `Verified`-grade duplicate detection (IBAN + amount + invoice-hash matching) within the month it happens |
 | "Never miss a cancellation window" | *Kündigungsfristen* live in contract PDFs nobody rereads; auto-renewals surprise in December | Mobile **Renewal Radar**: snap the renewal letter → deadline extracted → **push alert 45 days before** the notice deadline |
-| "Know if our prices are fair" | **Impossible today.** Vendors quote "market rates"; no Swiss SME has ever had peer data | **Peer Price-Benchmark Ledger**: *"You pay CHF 189/mo; peer median across n=340 Swiss GmbHs of your size/sector: CHF 134/mo"* |
+| "Know if our prices are fair" | **Impossible today.** Vendors quote "market rates"; no Swiss SME has ever had peer data | **Peer Price-Benchmark Ledger**: *"You pay CHF 189/mo; peer median across n=340 Swiss GmbHs of your size/sector: CHF 134/mo"* `[ILLUSTRATIVE EXAMPLE — no corpus exists pre-launch]` |
 | "Stay out of VAT trouble" | Miscoded VAT on recurring suppliers surfaces at audit | VAT-coding anomaly flags in the quarterly deep audit |
 
 ### 1.3 Emotional context (why this persona buys)
@@ -36,7 +36,7 @@ Swiss SME owners are **risk-averse, precision-minded, and quietly proud of doing
 
 ### 2.1 Who they are
 
-- ~5,000+ Swiss fiduciary offices serving the long tail of SMEs. Commodity bookkeeping (TVA declarations, annual close) is being commoditized by AI — Fiduza-class bexio apps already auto-extract `camt.053`/PDF/CSV. Their differentiation is under pressure from both AI tooling and fee compression.
+- ≈12,800 Swiss accounting/fiduciary firms (NOGA 6920) `[E: BFS STATENT 2024]` serve the long tail of SMEs; the association-reachable core (TREUHAND|SUISSE ~4,300 members + EXPERTsuisse ~800 member firms) is where the white-label channel starts. Commodity bookkeeping (TVA declarations, annual close) is being commoditized by AI — Fiduza-class bexio apps already auto-extract `camt.053`/PDF/CSV. Their differentiation is under pressure from both AI tooling and fee compression.
 - They hold the deepest single view of a Swiss SME's finances that exists — all bank feeds, all supplier invoices — but deliver it as historical bookkeeping, not forward-looking advisory.
 
 ### 2.2 Jobs-to-be-done, pains, gains
@@ -67,7 +67,7 @@ The fiduciary is the **lowest-CAC, highest-trust** route to Swiss SMEs: one vouc
 ### 3.1 Web (first session)
 
 1. **Minute 0:00–0:40 — Upload.** Drag this quarter's `camt.053` export (or last 12 months, CSV or XML, from any Swiss bank) onto the page. No signup wall before the first insight: the free self-check runs client-side-bound extraction on the spot.
-2. **Minute 0:40–1:20 — The Leak Report appears.** Not a dashboard — a **ranked list of money**: *"① Recurring charge: VendorSoft AG — CHF 246/mo, +30% since March (was CHF 189). No invoice received since May. ② Duplicate payment: Transport AG, CHF 1'180.00 — charged twice, 4 days apart, same IBAN, same invoice reference. Probable. ③ Swisscom mobile fleet: CHF 189/mo → peer median (n=340, your size/sector): CHF 134/mo."* Every line carries a grade — `Verified` (hash/IBAN/invoice match), `Probable`, `Verify Yourself` — with the source line highlighted in the raw statement.
+2. **Minute 0:40–1:20 — The Leak Report appears.** Not a dashboard — a **ranked list of money**: *"① Recurring charge: VendorSoft AG — CHF 246/mo, +30% since March (was CHF 189). No invoice received since May. ② Duplicate payment: Transport AG, CHF 1'180.00 — charged twice, 4 days apart, same IBAN, same invoice reference. Probable. ③ Swisscom mobile fleet: CHF 189/mo → peer median (n=340, your size/sector): CHF 134/mo."* `[ILLUSTRATIVE EXAMPLE — the pre-launch corpus does not yet exist; benchmarks render only above k ≥ 50]` Every line carries a grade — `Verified` (hash/IBAN/invoice match), `Probable`, `Verify Yourself` — with the source line highlighted in the raw statement.
 3. **Minute 1:20–2:00 — The letter exists.** Click the duplicate → a ready-to-send credit-request letter (DE/FR/IT/EN), addressed, cited with dates and references. The user sends it. Money recovered before the trial ends.
 
 ### 3.2 Mobile PWA (the habit loop)
@@ -97,7 +97,7 @@ The difference is not the detection. It's that **detection became a weekly habit
 
 ## 4. Quantified Value Equation — Worked Swiss Examples
 
-**"Pay CHF 79–149/mo → Recover CHF 3,000–15,000/yr."** The math, using the recurring-leak classes the engine actually detects:
+**"Pay CHF 79–149/mo → Recover CHF 3,000–15,000/yr."** The math, using the recurring-leak classes the engine actually detects. **`[ILLUSTRATIVE EXAMPLES — not empirical outcomes; every customer's actual recovery is computed from their own statements within 30 days.]`**
 
 | Leak class | Realistic worked example | Annual recovery |
 |---|---|---|
@@ -110,7 +110,7 @@ The difference is not the detection. It's that **detection became a weekly habit
 
 **Blended: CHF 3,000–15,000/yr recovered against CHF 948–1,788/yr paid — a 3–10× first-year return, verified against the customer's own data.** After year one, the benchmark and radar layers carry the retention: drift returns, prices move, and the report keeps earning.
 
-**Time value (the second currency):** the owner reclaims a measurable slice of the ~32 hrs/month SMEs lose to admin; the fiduciary gains a per-client advisory review that takes minutes, not hours.
+**Time value (the second currency):** the owner reclaims part of the admin drag that the German KfW-Mittelstandspanel benchmarks at ~32 hrs/month *per company* (median 15) — a German benchmark `[E: KfW Research 2025; Swiss impact not measured]`; the fiduciary gains a per-client advisory review that takes minutes, not hours.
 
 ---
 
