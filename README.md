@@ -205,7 +205,7 @@ Every report is a **ranked list of money**, not a dashboard:
 2. **Confidence-gated queues, not tickets.** Sub-threshold extractions batch into one monthly digest per user — the anti-"panic-support" pattern that kills solo SaaS.
 3. **Re-earn the fee every period.** Monthly leak-drift + quarterly benchmark refresh + 45-day *Kündigungsfrist* alerts. A month where the report says "all clear" is the *product working*, not churn risk.
 4. **Decline-gate the edge cases.** Exotic feeds and bespoke integrations are politely declined — the support swamp is avoided by refusing to enter it.
-5. **Counter-cyclical portfolio fit.** Flusswächter runs flat monthly all year. *(Round-5 update: the originally paired sibling repo `kvasir-inc/nebenkost` was **archived as Kill #14** in the primary-source post-audit; this product stands alone pending the Round-5B Slot-#2 decision.)*
+5. **Counter-cyclical portfolio fit.** Flusswächter runs flat monthly all year. *(Round-5 update: the originally paired sibling repo `kvasir-inc/nebenkost` was **archived as Post-Audit Kill #14** in the primary-source post-audit; the confirmed **Winner #2 sibling is [`kvasir-inc/indexguard`](https://github.com/kvasir-inc/indexguard)** — the Contractual Revenue & `BFS LIK` Indexation Radar. Any combined portfolio claims are `[CONDITIONAL PRE-LAUNCH HYPOTHESIS]`.)*
 
 ## Roadmap Highlights
 
@@ -246,6 +246,8 @@ Nothing — it strengthens it. The fiduciary tier white-labels the output so you
 | [`TECHNICAL_ARCHITECTURE.md`](TECHNICAL_ARCHITECTURE.md) | Ingestion, deterministic engine, agent fleet, Swiss hosting |
 | [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md) | Pricing, unit economics, 3-year projections |
 | [`WARGAMING_CONSENSUS.md`](WARGAMING_CONSENSUS.md) | The 3-round adversarial record & 5/5 consensus decision |
+
+**Sibling winner:** [kvasir-inc/indexguard](https://github.com/kvasir-inc/indexguard) — Contractual Revenue & `BFS LIK` Indexation Radar (Winner #2; replaces `kvasir-inc/nebenkost`, archived as Post-Audit Kill #14). Combined portfolio claims: `[CONDITIONAL PRE-LAUNCH HYPOTHESIS]`.
 
 ---
 
