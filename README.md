@@ -181,7 +181,7 @@ Kill-screen pedigree: selected *after* 13 of 15 original ideas were killed on li
 
 Proposed guardrails: **zero human negotiators** (user sends every letter), **zero funds custody** (qualified regulatory review still required), distinct SME/mandate contributors deduplicated across fiduciaries with one pre-aggregated value per SME per cell, source-cited candidate grades, and a small paid pilot before launch. `k ≥ 50` is only a coverage/suppression input, not an anonymity or legal safe harbor.
 
-## What's Inside a Monthly Leak Report
+## Historical Monthly Leak Report — Superseded
 
 Every report is a **ranked list of money**, not a dashboard:
 

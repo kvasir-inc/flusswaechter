@@ -60,6 +60,8 @@ The verified demand datum (42% late payments, 54% unused licenses, Sparquai sell
 
 ## 4. Competitive Matrix — Panel-Era History With Targeted Source Corrections
 
+> Uncorrected rows retain panel-era labels and are not independently validated; see the document validation banner.
+
 Legend: ✅ = yes · ⚠️ = partial/limited · ❌ = no. Columns: **(1)** Migration required to adopt, **(2)** `camt.053` native ingestion, **(3)** Forensic duplicate/creep audit of *historical* statements, **(4)** Cross-SME anonymized Swiss vendor price benchmarks, **(5)** Fiduciary white-label/multi-mandate, **(6)** Verified public pricing.
 
 | Competitor | (1) Migration | (2) camt native | (3) Forensic audit | (4) CH benchmarks | (5) Fiduciary WL | (6) Verified pricing |

@@ -144,7 +144,7 @@ The benchmark is **deferred** and the current row-level design is stopped. Any l
 
 No synthetic observations, illustrative `n=340`, or fabricated maturity may be presented as a real corpus.
 
-### 6.6 Metrics We Publish About Ourselves
+### 6.6 Historical Metrics — Not Current Dashboards
 
 | Metric | Published as | Why |
 |---|---|---|

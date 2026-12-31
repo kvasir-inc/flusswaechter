@@ -133,7 +133,7 @@ CREATE TABLE contract_renewal (
 -- key rotation breaks deduplication/erasure. Do not implement.
 -- Shared benchmark ledger (aggregate-only; NO tenant ids, NO raw amounts)
 CREATE TABLE ledger_observation (
-  id bigserial PK,
+  id bigserial PRIMARY KEY,
   vendor_canonical_id uuid NOT NULL,
   tier_sku text NOT NULL,                -- e.g. "mobile_fl_5u", "saas_crm_seat"
   headcount_band text NOT NULL CHECK (headcount_band IN ('5-9','10-19','20-49','50-99','100+')),
