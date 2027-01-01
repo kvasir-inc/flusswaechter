@@ -1,4 +1,4 @@
-name: Docs CI
+name: docs-hygiene
 
 on:
   pull_request:
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  docs-checks:
-    name: Documentation checks
+  docs-hygiene:
+    name: docs-hygiene
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -42,7 +42,7 @@ jobs:
             }
           }
           JSON
-          npx --yes markdownlint-cli2@0.25.0 --config "$RUNNER_TEMP/markdownlint-cli2.jsonc" '*.md'
+          npx --yes markdownlint-cli2@0.25.0 --config "$RUNNER_TEMP/markdownlint-cli2.jsonc" '*.md' 'docs/adr/*.md' 'docs/archive/README.md'
 
       - name: Relative link validation
         run: |
@@ -54,9 +54,13 @@ jobs:
           from urllib.parse import unquote, urlsplit
 
           root = Path.cwd()
-          docs = sorted(root.glob("*.md"))
+          docs = (
+              sorted(root.glob("*.md"))
+              + sorted((root / "docs" / "adr").glob("*.md"))
+              + [root / "docs" / "archive" / "README.md"]
+          )
           if not docs:
-              print("::error::No root Markdown files found")
+              print("::error::No Markdown files found")
               sys.exit(1)
 
           link_re = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
@@ -115,54 +119,70 @@ jobs:
                   print(f"::error::{finding}")
               print(
                   f"Relative-link validation failed: {len(findings)} finding(s) "
-                  f"across {len(docs)} root Markdown file(s)."
+                  f"across {len(docs)} Markdown file(s)."
               )
               sys.exit(1)
           print(
               f"Relative-link validation passed: {checked} relative link(s) "
-              f"across {len(docs)} root Markdown file(s)."
+              f"across {len(docs)} Markdown file(s)."
           )
           PY
 
-  deep-validation-pending:
-    name: Publish deep-validation pending
+      - name: Banned-terms self-test
+        run: python3 .github/scripts/check_active_markdown.py --self-test
+
+      - name: Active Markdown banned-terms scan
+        run: python3 .github/scripts/check_active_markdown.py
+
+  docs-hygiene-pending:
+    name: Publish docs-hygiene pending
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       statuses: write
     steps:
-      - name: Publish pending commit status
+      - name: Publish pending commit statuses
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --method POST "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
             -f state=pending \
+            -f context=docs-hygiene \
+            -f description="Docs hygiene checks running" \
+            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state=pending \
             -f context=deep-validation \
-            -f description="Trunk documentation checks running" \
+            -f description="Docs hygiene only (lint, links, banned-terms) — not financial/product validation" \
             -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
 
-  deep-validation:
-    name: Publish deep-validation result
-    needs: [docs-checks, deep-validation-pending]
+  docs-hygiene-result:
+    name: Publish docs-hygiene result
+    needs: [docs-hygiene, docs-hygiene-pending]
     if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       statuses: write
     steps:
-      - name: Publish final commit status
+      - name: Publish final commit statuses
         env:
           GH_TOKEN: ${{ github.token }}
-          DOCS_RESULT: ${{ needs.docs-checks.result }}
+          DOCS_HYGIENE_RESULT: ${{ needs.docs-hygiene.result }}
         run: |
-          if [ "$DOCS_RESULT" = "success" ]; then
+          if [ "$DOCS_HYGIENE_RESULT" = "success" ]; then
             state=success
-            description="Trunk documentation checks passed"
+            docs_description="Docs hygiene checks passed"
           else
             state=failure
-            description="Trunk documentation checks failed (${DOCS_RESULT})"
+            docs_description="Docs hygiene checks failed (${DOCS_HYGIENE_RESULT})"
           fi
           gh api --method POST "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
             -f state="$state" \
+            -f context=docs-hygiene \
+            -f description="$docs_description" \
+            -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+            -f state="$state" \
             -f context=deep-validation \
-            -f description="$description" \
+            -f description="Docs hygiene only (lint, links, banned-terms) — not financial/product validation" \
             -f target_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
