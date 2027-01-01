@@ -82,7 +82,7 @@ At the end of Month 2, expand only if all of the following are evidenced:
 4. Fees are invoiced and collected, not merely proposed.
 5. All-in operator time is at most **300 minutes in every week**, including setup, and steady-state minutes per active entity are recorded. Use a conservative observed per-entity workload for the next cohort size; onboarding weeks must also remain within the cap.
 
-Each cohort expansion requires separate PO and security/privacy approval after acceptance of the expansion evidence and **before any new entity's data is received**. Failure narrows, pivots, or stops the pilot. Expansion is never automatic.
+Wave 1 expansion is only an **intake/precision/workload/paid-fee gate**, not proof of final ROI or renewal. Each cohort expansion requires separate PO and security/privacy approval after acceptance of the expansion evidence and **before any new entity's data is received**. Failure narrows, pivots, or stops the pilot. Expansion is never automatic.
 
 ### Finding Adjudication and Precision
 
