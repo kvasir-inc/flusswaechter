@@ -4,4 +4,4 @@ This index lists the repository's MADR records. New records start as `proposed`;
 
 | Number | Title | Status | Link |
 |---|---|---|---|
-| MADR-0001 | Run a gated audit-first pilot and defer peer benchmarks | proposed | [0001-gated-audit-first-pilot.md](0001-gated-audit-first-pilot.md) |
+| MADR-0001 | Run a gated audit-first pilot and defer cross-SME price comparison | proposed | [0001-gated-audit-first-pilot.md](0001-gated-audit-first-pilot.md) |
