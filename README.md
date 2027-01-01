@@ -142,7 +142,7 @@ flowchart LR
 
 | Metric | Value |
 |---|---|
-| Canonical baseline | Complete Y1–Y3 P50/P25 inputs, outputs, and formulas: [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md#canonical-validation-baseline-supersedes-historical-model-below) |
+| Illustrative post-gate scenario | Historical Y1–Y3 assumptions are not active pilot economics; see [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md) and [PILOT_ECONOMICS.md](PILOT_ECONOMICS.md) |
 | Y3 net ARPU / revenue / exit MRR | CHF 108.45 / 210,501.45 / 20,930.85 `[A]`; not ARR evidence or customer traction |
 | Y3 blended gross margin | **90.54%** `[A]`; 90.80% monthly / 90.33% annual, not 91.8% |
 | Y3 pre-tax scenario profit | **CHF 175,081.94**, not net income or a forecast |
@@ -154,7 +154,7 @@ flowchart LR
 - **Beachhead hypothesis:** Swiss SMEs in the 5–99 **employee** band (the claimed bands total 122,749 and still need a primary BFS tabulation) plus **12,772** NOGA-6920 accounting/fiduciary firms `[E: BFS STATENT/PXWeb 2024]`. The 100-employee band is not included; association-reachable firm counts are unverified.
 - **Value scenario `[A]`:** CHF 80k–400k recurring spend × 2–5% = CHF 1.6k–20k potential exposure. Realized net savings and willingness to pay must be measured in a paid pilot.
 - **DACH expansion:** deferred. ISO 20022 alignment does not establish identical bank implementations, vendor data, legal content, or zero-change expansion.
-- Full analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Unit math: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
+- Historical analysis: [`MARKET_POTENTIAL.md`](MARKET_POTENTIAL.md) · Active pilot inputs and evidence registers: [`PILOT_ECONOMICS.md`](PILOT_ECONOMICS.md) · Post-gate notice: [`FINANCIAL_MODEL.md`](FINANCIAL_MODEL.md)
 
 ## Historical 5-Specialist Consensus Scorecard (Wargame, 3 rounds, 15→2)
 

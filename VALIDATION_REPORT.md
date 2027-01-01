@@ -1,5 +1,7 @@
 # Flusswächter — Validation Report
 
+> **Currency note (2027-01-01):** This report preserves evidence and arithmetic from the 2026-12-31 validation baseline; it is not the current operating plan. Current scope and gates are maintained in [README.md](README.md), [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md), [PILOT_ECONOMICS.md](PILOT_ECONOMICS.md), and [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md), with approval status recorded in the ADR. Where this report's original proposal differs, those newer operating documents govern. **Prior documentation review does not constitute approval of changed scope, operational controls, external distribution, real-data processing, or software upload; each requires its designated gate.**
+
 **Issue:** [#1](https://github.com/kvasir-inc/flusswaechter/issues/1) · **Date:** 2026-12-31
 **Baseline reviewed:** `main` at `cf5a26a57ad8d1a1ebb365d5527913c79338bb78`, including the later Round-5 documentation commits
 **Method:** Desk research and internal consistency analysis only; no customer data, interviews, pilots, or implementation
@@ -85,7 +87,7 @@ The missing inline artifact `round5_market_analyst.md` was not present in the re
 
 ## 4. Financial Baseline and Corrections
 
-The canonical model is [FINANCIAL_MODEL.md](FINANCIAL_MODEL.md). It uses one account definition, net ARPU after annual discounts, billing-weighted COGS, and visible formulas. All commercial inputs remain **[A]**; founder net income is not modeled.
+Active pilot inputs, formulas, and evidence registers are in [PILOT_ECONOMICS.md](PILOT_ECONOMICS.md). Legacy Y3 arithmetic is retained only as an [illustrative post-gate notice](FINANCIAL_MODEL.md) and archived history. All commercial inputs remain **[A]**; founder net income is not modeled.
 
 | Derived scenario | Y1 P50 | Y2 P50 | Y3 P50 | Y1 P25 | Y2 P25 | Y3 P25 |
 |---|---:|---:|---:|---:|---:|---:|
