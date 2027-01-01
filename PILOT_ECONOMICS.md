@@ -23,28 +23,33 @@ This is the active financial decision document for the pilot. It separates opera
 | Wave 1 / Wave 2 fees | Section 3 | Not yet invoiced or collected | Account and fee register in Section 6 |
 | Operator minutes and shadow rates | Section 4 | Not yet measured | Time and COGS register in Section 6 |
 | Fiduciary and SME partner time | Section 5 | Not yet measured | Time and COGS register in Section 6 |
-| Per-mandate onboarding/fiduciary COGS | No numeric estimate approved | Not yet measured | Invoices and activity records in Section 6 |
-| Direct pilot expenses | No numeric estimate approved | Not yet measured | Receipts and processor invoices in Section 6 |
+| Per-mandate onboarding/fiduciary cash COGS (subset of direct expenses) | No numeric estimate approved | Not yet measured | Invoices and activity records in Section 6 |
+| Other direct pilot expenses | No numeric estimate approved | Not yet measured | Receipts and processor invoices in Section 6 |
 | Benefits and renewal | No outcome assumed | Not yet measured | Three benefit ledgers and Month-6 renewal register |
 
-## 2. Decision Formulas
+## 2. Cost Taxonomy and Decision Formulas
 
-Keep these two lenses separate; never add their results together.
+Use exactly these categories in both lenses:
+
+- **Operator labor:** shadow-priced internal operator minutes at CHF 150/h (primary) or CHF 100/h (sensitivity), not an additional cash expense.
+- **Fiduciary time and customer effort:** shadow-priced **unpaid** partner time at CHF 160/h and CHF 120/h respectively. If the same activity is paid in cash, use the evidenced cash cost instead and do not also value its minutes.
+- **Direct pilot expenses:** every external cash cost directly attributable to the pilot and not already represented by time valuation, **including per-mandate onboarding/fiduciary cash COGS**, approved transfer/scanning, storage, alerts, billing, qualified review, and other direct costs. Exclude internal payroll and any cost already valued as time. Record direct expenses gross and require receipts or processor invoices; record reimbursements only in realized cash refunds/credits, never also as an expense adjustment.
+- **Pilot fees:** amounts invoiced and collected from the partner; revenue in the operator lens and a participation cost in the all-in gate.
+
+No cost may appear in two categories. Subtract each cash cost exactly once in each lens and value each unpaid time category once. Workload logs always retain actual minutes; the cash-versus-time valuation choice affects only the CHF formula. Never add the two lens results together, and do not allocate the legacy Y3 overhead plug to the pilot.
 
 ### Operator delivery contribution
 
-`collected pilot fees − operator labor − cash delivery COGS − direct pilot expenses`
-
-- `operator labor = operator minutes ÷ 60 × CHF 150/h` (primary), with a CHF 100/h sensitivity.
-- Cash delivery COGS includes only evidenced amounts paid for pilot delivery, including per-mandate onboarding or fiduciary delivery costs.
-- Direct pilot expenses require receipts or processor invoices. Do not allocate the legacy Y3 overhead plug to the pilot.
+`collected pilot fees − operator labor − direct pilot expenses`
 
 ### All-in pilot net benefit (PO gate)
 
 `realized cash refunds/credits + verified avoided expenditure − pilot fees − operator labor − fiduciary time − customer effort − direct pilot expenses`
 
-- `fiduciary time = fiduciary minutes ÷ 60 × CHF 160/h`.
-- `customer effort = SME minutes ÷ 60 × CHF 120/h`.
+- `operator labor = operator minutes ÷ 60 × applicable operator shadow rate`.
+- `fiduciary time = unpaid fiduciary minutes ÷ 60 × CHF 160/h`.
+- `customer effort = unpaid SME minutes ÷ 60 × CHF 120/h`.
+- Direct pilot expenses include cash delivery COGS; there is no separate cash-COGS subtraction.
 - Allocate shared account costs to entities only with a documented, consistent allocation key. Report the paying-account result as primary; never double-count a benefit across mandates.
 - **Unverified estimates are excluded** from this formula and from every ROI pass/fail decision.
 - This is a program gate metric, not accounting profit or a customer-only return calculation.
@@ -82,14 +87,14 @@ This is an assumed billing scenario, not booked revenue.
 | Fiduciary time valuation | CHF 160/h | Fiduciary minutes by mandate and activity |
 | SME/customer time valuation | CHF 120/h | SME minutes by entity and activity |
 | Operator minutes | **Not yet measured; no numeric estimate approved** | Per-account and per-entity setup and steady-state logs |
-| Per-mandate onboarding/fiduciary COGS | **Not yet measured; no numeric estimate approved** | Cash invoices plus onboarding, cleanup, review, support, reporting, and remediation records |
-| Direct pilot expenses | **Not yet measured; no numeric estimate approved** | Receipts/processor invoices for approved transfer/scanning, storage, alerts, billing, qualified review, and other direct pilot costs |
+| Per-mandate onboarding/fiduciary cash COGS (subset of direct pilot expenses) | **Not yet measured; no numeric estimate approved** | Cash invoices plus onboarding, cleanup, review, support, reporting, and remediation records; exclude any activity already valued as time |
+| Other direct pilot expenses | **Not yet measured; no numeric estimate approved** | Receipts/processor invoices for approved transfer/scanning, storage, alerts, billing, qualified review, and other external cash costs not already valued as time |
 
 Mandatory operator time categories are `onboarding`, `data cleanup`, `candidate review`, `clarification/support`, `reporting`, and `remediation`. Log one-time setup separately from steady-state work, but include both in the **300-minute all-in weekly program cap**.
 
 ## 5. Partner-Time Assumptions
 
-These ranges value partner effort; they are not measured telemetry.
+These ranges record partner effort, not measured telemetry. CHF valuations below apply only to unpaid time.
 
 | Participant | Baseline month | Recurring effort | Derived full-pilot effort |
 |---|---:|---:|---:|
@@ -98,13 +103,13 @@ These ranges value partner effort; they are not measured telemetry.
 | Fiduciary, 3-mandate bundle, Wave 1 | 2.5–3.5 h | 15–20 min/month/mandate × 3 × 5 | **6.25–8.50 h** |
 | Fiduciary, 3-mandate bundle, Wave 2 | 2.5–3.5 h | 15–20 min/month/mandate × 3 × 3 | **4.75–6.50 h** |
 
-Derived valuation examples, still assumptions:
+Derived unpaid-time valuation examples, still assumptions:
 
 - Wave-1 Direct SME time: **CHF 380–540 per entity** at CHF 120/h.
 - Wave-1 three-mandate fiduciary bundle time: **CHF 1,000–1,360** at CHF 160/h.
 - Default Wave-1 partner-time valuation across 3 Direct SMEs and one 3-mandate fiduciary bundle: **CHF 2,140–2,980**.
 
-Partner-time valuation is not automatically a cash COGS. Deduct it in the all-in net-benefit lens; deduct only evidenced cash amounts in operator delivery contribution.
+Partner-time valuation applies only to unpaid time. If the same activity is paid, use the evidenced cash amount in direct pilot expenses instead; never deduct both. Operator delivery contribution deducts direct pilot expenses exactly once.
 
 ## 6. Actual Pilot Register
 
@@ -118,7 +123,7 @@ Complete these registers from evidence during the pilot. “Not yet measured” 
 
 ### Time and COGS register
 
-| Account / entity | Activity category | Setup or steady-state | Operator min | Fiduciary min | SME min | Cash COGS / evidence |
+| Account / entity | Activity category | Setup or steady-state | Operator min | Fiduciary min | SME min | Direct expense / evidence |
 |---|---|---|---:|---:|---:|---|
 | Not yet measured | onboarding / data cleanup / candidate review / clarification/support / reporting / remediation | Separate setup from steady-state | — | — | — | — |
 
