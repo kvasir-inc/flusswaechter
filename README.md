@@ -31,6 +31,6 @@ Controls are **not operational until implemented and tested**. Real-data approva
 ## Active Documents
 
 - [MADR-0001](docs/adr/0001-gated-audit-first-pilot.md) · [PILOT_ECONOMICS](PILOT_ECONOMICS.md) · [TECHNICAL_ARCHITECTURE](TECHNICAL_ARCHITECTURE.md)
-- [FINANCIAL_MODEL — post-gate notice only](FINANCIAL_MODEL.md) · [VALIDATION_REPORT — historical audit trail](VALIDATION_REPORT.md)
+- [FINANCIAL_MODEL — post-gate notice only](FINANCIAL_MODEL.md) · [VALIDATION_REPORT — historical audit trail](VALIDATION_REPORT.md) · [Pilot partner brief — DRAFT — DO NOT DISTRIBUTE](PILOT_PARTNER_BRIEF.md)
 
 External partner material remains undistributed until the applicable [#12 pre-outreach gate](https://github.com/kvasir-inc/flusswaechter/issues/12), PO sign-off, and qualified privacy/legal and processor/claims reviews are complete.
